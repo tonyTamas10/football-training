@@ -6,7 +6,7 @@ namespace Flows.DAL.Context
     public class DatabaseContext : DbContext
     {
         #region Members
-        private static string ConnectionString = "Server=.;Database=Flows;Trusted_Connection=True;TrustServerCertificate=true;";
+        private static string ConnectionString = "Server=localhost\\SQLEXPRESS;Database=master;Trusted_Connection=True;TrustServerCertificate=true;";
         #endregion Members
 
         #region Properties

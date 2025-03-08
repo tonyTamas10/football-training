@@ -24,7 +24,6 @@ namespace Flows.API.Controllers
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER)]   
         public IActionResult GetAll()
         {
             try
@@ -41,7 +40,6 @@ namespace Flows.API.Controllers
         [Route("{userUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER)]
         public IActionResult GetUser([FromRoute] Guid userUid)
         {
             try
@@ -56,7 +54,6 @@ namespace Flows.API.Controllers
 
         [HttpGet]
         [Route("GetCurrentUser")]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public IActionResult GetCurrentUser()
         {
             try
@@ -89,7 +86,6 @@ namespace Flows.API.Controllers
         [Route("OwnersAndMembers")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER)]
         public IActionResult GetOwnersAndMembers()
         {
             try
@@ -106,7 +102,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult AddUser([FromBody] UserDTO user)
         {
             try
@@ -124,7 +119,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult UpdateUser([FromBody] UserDTO user)
         {
             try
@@ -142,7 +136,6 @@ namespace Flows.API.Controllers
         [Route("{userUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult DeleteUser([FromRoute] Guid userUid)
         {
             try
@@ -161,7 +154,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult DeleteBulkUsers([FromBody] List<Guid> userUids)
         {
             try

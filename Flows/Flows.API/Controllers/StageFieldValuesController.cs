@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Flows.API.Controllers
 {
-    [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
     [Route("api/[controller]")]
     public class StageFieldValuesController : ControllerBase
     {
