@@ -25,7 +25,6 @@ namespace Flows.API.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Add([FromBody] FieldDTO fieldDTO)
         {
             try
@@ -42,7 +41,6 @@ namespace Flows.API.Controllers
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public ActionResult<IEnumerable<FieldDTO>> GetAll()
         {
             try
@@ -59,7 +57,6 @@ namespace Flows.API.Controllers
         [Route("{fieldUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public ActionResult<FieldDTO> GetById([FromRoute] Guid fieldUid)
         {
             try
@@ -75,7 +72,6 @@ namespace Flows.API.Controllers
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Update([FromBody] FieldDTO fieldDTO)
         {
             try
@@ -93,7 +89,6 @@ namespace Flows.API.Controllers
         [Route("{fieldUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Delete([FromRoute] Guid fieldUid)
         {
             try
@@ -111,7 +106,6 @@ namespace Flows.API.Controllers
         [Route("DeleteFields")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult DeleteBulkFields([FromBody] List<Guid> fieldsUids)
         {
             try

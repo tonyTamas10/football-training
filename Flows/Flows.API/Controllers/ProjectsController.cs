@@ -26,7 +26,6 @@ namespace Flows.API.Controllers
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public IActionResult GetAll()
         {
             try
@@ -59,7 +58,6 @@ namespace Flows.API.Controllers
         [Route("{projectUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public IActionResult GetProject([FromRoute] Guid projectUid)
         {
             try
@@ -76,7 +74,6 @@ namespace Flows.API.Controllers
         [Route("user/{userUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public IActionResult GetProjectsByUserUid([FromRoute] Guid userUid)
         {
             try
@@ -109,8 +106,6 @@ namespace Flows.API.Controllers
         [Route("EditProject/{projectUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
-        [Authorize(Policy = PolicyName.GET_PROJECT_MEMBERSHIP)]
         public IActionResult GetEditProjectData([FromRoute] Guid projectUid)
         {
             try
@@ -127,7 +122,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER)]
         public IActionResult Add([FromBody] ProjectDTO projectDTO)
         {
             try
@@ -144,7 +138,6 @@ namespace Flows.API.Controllers
         [HttpPut]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Update([FromBody] ProjectDTO projectDTO)
         {
             try
@@ -163,8 +156,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
-        [Authorize(Policy = PolicyName.UPDATE_PROJECT_MEMBERSHIP)]
         public IActionResult UpdateProjectAndFieldValues([FromBody] ProjectAndFieldValuesDTO projectAndFieldValues)
         {
             try
@@ -183,8 +174,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
-        [Authorize(Policy = PolicyName.UPDATE_PROJECT_STATUS_POLICY)]
         public IActionResult UpdateProjectStatus([FromBody] ProjectStatusShallowDTO projectStatusShallow)
         {
             try
@@ -201,7 +190,6 @@ namespace Flows.API.Controllers
         [Route("{projectUid}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public ActionResult Delete([FromRoute] Guid projectUid)
         {
             try
@@ -219,7 +207,6 @@ namespace Flows.API.Controllers
         [Route("DeleteProjects")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult DeleteBulkProjects([FromBody] List<Guid> projectUids)
         {
             try

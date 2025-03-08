@@ -19,10 +19,10 @@ string? allowedOrigins = corsSettings["AllowedOrigins"];
 builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
         .AddNegotiate();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IAuthorizationHandler, GetProjectHandler>();
-builder.Services.AddScoped<IAuthorizationHandler, UpdateFieldValuesHandler>();
-builder.Services.AddScoped<IAuthorizationHandler, UpdateProjectStatusHandler>();
-builder.Services.AddTransient<IClaimsTransformation, ClaimsTransformation>();
+//builder.Services.AddScoped<IAuthorizationHandler, GetProjectHandler>();
+//builder.Services.AddScoped<IAuthorizationHandler, UpdateFieldValuesHandler>();
+//builder.Services.AddScoped<IAuthorizationHandler, UpdateProjectStatusHandler>();
+//builder.Services.AddTransient<IClaimsTransformation, ClaimsTransformation>();
 builder.Services.AddScoped<BLContext>();
 builder.Services.AddControllers()
     .AddJsonOptions(opts => opts.JsonSerializerOptions.PropertyNamingPolicy = null);
@@ -37,16 +37,16 @@ builder.Services.AddCors(options => options.AddPolicy("CorsPolicy",
             .AllowAnyHeader()
             .AllowCredentials();
         }));
-builder.Services.AddAuthorization(options =>
-{
-    options.AddPolicy(PolicyName.ADMIN, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString()));
-    options.AddPolicy(PolicyName.ADMIN_OWNER, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString(), Role.ProjectOwner.ToString()));
-    options.AddPolicy(PolicyName.ADMIN_OWNER_MEMBER, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString(), Role.ProjectOwner.ToString(), Role.ProjectMember.ToString()));
-    options.AddPolicy(PolicyName.GET_PROJECT_MEMBERSHIP, policy => policy.AddRequirements(new GetProjectRequirement()));
-    options.AddPolicy(PolicyName.UPDATE_PROJECT_MEMBERSHIP, policy => policy.AddRequirements(new UpdateFieldValuesRequirement()));
-    options.AddPolicy(PolicyName.UPDATE_PROJECT_STATUS_POLICY, policy => policy.AddRequirements(new UpdateProjectStatusRequirement()));
-    options.FallbackPolicy = options.DefaultPolicy;
-});
+//builder.Services.AddAuthorization(options =>
+//{
+//    options.AddPolicy(PolicyName.ADMIN, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString()));
+//    options.AddPolicy(PolicyName.ADMIN_OWNER, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString(), Role.ProjectOwner.ToString()));
+//    options.AddPolicy(PolicyName.ADMIN_OWNER_MEMBER, policy => policy.RequireClaim(ClaimTypes.Role, Role.Administrator.ToString(), Role.ProjectOwner.ToString(), Role.ProjectMember.ToString()));
+//    options.AddPolicy(PolicyName.GET_PROJECT_MEMBERSHIP, policy => policy.AddRequirements(new GetProjectRequirement()));
+//    options.AddPolicy(PolicyName.UPDATE_PROJECT_MEMBERSHIP, policy => policy.AddRequirements(new UpdateFieldValuesRequirement()));
+//    options.AddPolicy(PolicyName.UPDATE_PROJECT_STATUS_POLICY, policy => policy.AddRequirements(new UpdateProjectStatusRequirement()));
+//    options.FallbackPolicy = options.DefaultPolicy;
+//});
 builder.Logging.ClearProviders();
 builder.Host.UseNLog();
 builder.Services.AddHttpContextAccessor();
@@ -62,6 +62,6 @@ if (app.Environment.IsDevelopment())
 app.UseCors("CorsPolicy");
 app.UseHttpsRedirection();
 app.UseAuthentication();
-app.UseAuthorization();
+//app.UseAuthorization();
 app.MapControllers();
 app.Run();

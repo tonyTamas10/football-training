@@ -3,7 +3,7 @@ import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 import { HttpVerb } from "../Library/Enums/HttpVerb";
 
 export class BaseService {
-    private _localhost: string = "https://localhost:44339";
+    private _localhost: string = "https://localhost:7099";
     private _serviceUrl: string;
 
     constructor(serviceUrl: string) {

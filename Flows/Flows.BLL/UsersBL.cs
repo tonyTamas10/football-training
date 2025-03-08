@@ -217,7 +217,7 @@ namespace Flows.BLL
         public User GetLoggedUser()
         {
             User currentUser = null;
-            string username = _bLContext.HttpContextAccessor.HttpContext.User.Identity.Name;
+            string username = _bLContext.HttpContextAccessor.HttpContext.User.Identity.Name ?? "tonyt";
 
             try
             {

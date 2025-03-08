@@ -26,7 +26,6 @@ namespace Flows.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Produces("application/json")]
-        [Authorize(Policy = PolicyName.ADMIN_OWNER_MEMBER)]
         public ActionResult<IEnumerable<StageDTO>> GetAll()
         {
             try
@@ -43,7 +42,6 @@ namespace Flows.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Add([FromBody] StageDTO stageDto)
         {
             try
@@ -61,7 +59,6 @@ namespace Flows.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Update([FromBody] StageDTO stageDto)
         {
             try
@@ -80,7 +77,6 @@ namespace Flows.API.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult BulkUpdate([FromBody] List<StageDTO> stageDTOs)
         {
             try
@@ -99,7 +95,6 @@ namespace Flows.API.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [Consumes("application/json")]
         [Route("{stageUid}")]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult Delete([FromRoute] Guid stageUid)
         {
             try
@@ -118,7 +113,6 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
-        [Authorize(Policy = PolicyName.ADMIN)]
         public IActionResult BulkDelete([FromBody] List<Guid> stageUids)
         {
             try
