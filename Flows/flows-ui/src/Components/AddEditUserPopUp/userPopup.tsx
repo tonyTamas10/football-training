@@ -26,7 +26,7 @@ export const UsersPopup = (props: IUserPopupProps): JSX.Element => {
         UserUid: uuidv4(),
         Name: "",
         Username: "",
-        Role: Role.ProjectMember
+        Role: Role.Coach
     });
     const [errors, setErrors] = useState<Map<string, string[]>>(new Map<string, string[]>());
     const [hasChanges, setHasChanges] = useState<boolean>(false);

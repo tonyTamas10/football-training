@@ -23,4 +23,9 @@
     <ProjectReference Include="..\Flows.Library\Flows.Library.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+    <Folder Include="Repositories\" />
+  </ItemGroup>
+
 </Project>

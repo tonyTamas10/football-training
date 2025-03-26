@@ -5,20 +5,18 @@ using System.ComponentModel.DataAnnotations;
 namespace Flows.DAL.Models
 {
     [Index(nameof(Name), IsUnique = true)]
-    public class Field
+    public class Training
     {
-        #region Properties
         [Key]
-        public Guid FieldGUID { get; set; }
+        public Guid TrainingGUID { get; set; }
 
         [MaxLength(255)]
         public string Name { get; set; }
 
-        public string? Description { get; set; }
+        public string Description { get; set; }
 
-        public FieldType Type { get; set; }
+        public TrainingType TrainingType { get; set; }
 
-        public List<Stage> Stages { get; set; }
-        #endregion Properties
+        public Position Position { get; set; }
     }
 }

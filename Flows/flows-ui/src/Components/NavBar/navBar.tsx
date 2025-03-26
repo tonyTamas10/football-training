@@ -36,7 +36,7 @@ const navBarButtons: IButton[] = [
 		icon: <Projects className={iconsClassName} />,
 		value: PROJECTS_BUTTON_VALUE,
 		label: PROJECTS_BUTTON_NAVBAR,
-		roles: [Role.Administrator, Role.ProjectMember, Role.ProjectOwner],
+		roles: [Role.Administrator, Role.StaffMember, Role.Coach],
 		path: PROJECTS_NAVIGATION_PATH
 
 	},
@@ -44,7 +44,7 @@ const navBarButtons: IButton[] = [
 		icon: <Charts className={iconsClassName} />,
 		value: CHARTS_BUTTON_VALUE,
 		label: CHARTS_BUTTON_NAVBAR,
-		roles: [Role.Administrator, Role.ProjectMember, Role.ProjectOwner],
+		roles: [Role.Administrator, Role.StaffMember, Role.Coach],
 		path: CHARTS_NAVIGATION_PATH
 	},
 	{

@@ -104,9 +104,9 @@ export const EditProjectPage = (): JSX.Element => {
         switch (currentUser.Role) {
             case Role.Administrator:
                 return true;
-            case Role.ProjectOwner:
+            case Role.Coach:
                 return currentUser.UserUid === projectData?.Project.Owner?.UserUid;
-            case Role.ProjectMember:
+            case Role.StaffMember:
                 return false;
             default:
                 return false;
@@ -417,7 +417,7 @@ export const EditProjectPage = (): JSX.Element => {
                 return projectData?.Project!.Status !== ProjectStatus.Draft && projectData?.Project!.Status !== ProjectStatus.Rejected;
             case APPROVE_BUTTON_LABEL:
             case REJECT_BUTTON_LABEL:
-                return currentUser.Role !== Role.ProjectMember && projectData?.Project!.Status !== ProjectStatus.Submitted;
+                return currentUser.Role !== Role.StaffMember && projectData?.Project!.Status !== ProjectStatus.Submitted;
             default:
                 return true;
         }
@@ -438,7 +438,7 @@ export const EditProjectPage = (): JSX.Element => {
         <IconLabelButton label={REJECT_BUTTON_LABEL} iconName={REJECT_BUTTON_ICON} onClick={(): void => updateProjectStatus(ProjectStatus.Rejected, project!.Comments)} isDisabled={isButtonDisabled(REJECT_BUTTON_LABEL)} />
     ];
 
-    const filteredToolbarButton: JSX.Element[] = currentUser.Role === Role.ProjectMember
+    const filteredToolbarButton: JSX.Element[] = currentUser.Role === Role.StaffMember
         ? toolbarButton.filter((button: JSX.Element): boolean => button.props.label === SUBMIT_BUTTON_LABEL || button.props.label === SAVE_PROJECT_BUTTON_LABEL)
         : toolbarButton;
 

@@ -22,15 +22,6 @@ namespace Flows.API.Authorization.Handlers
         {
             HttpContext httpContext = _bLContext.HttpContextAccessor.HttpContext;
             httpContext.Request.EnableBuffering();
-
-            if (await _bLContext.UsersBL.IsCurrentUserAuthorizedForProjectStatusChange())
-            {
-                context.Succeed(requirement);
-            }
-            else
-            {
-                context.Fail();
-            }
         }
         #endregion Method
     }

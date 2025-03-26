@@ -17,18 +17,116 @@ namespace Flows.DAL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.6")
+                .HasAnnotation("ProductVersion", "9.0.2")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Flows.DAL.Models.Field", b =>
+            modelBuilder.Entity("Flows.DAL.Models.Player", b =>
                 {
-                    b.Property<Guid>("FieldGUID")
+                    b.Property<Guid>("PlayerGUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<int>("BaseFoot")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Height")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Nationality")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Weight")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerGUID");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Players");
+                });
+
+            modelBuilder.Entity("Flows.DAL.Models.PlayerStats", b =>
+                {
+                    b.Property<Guid>("PlayerStatsGUID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("PlayerGUID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Assists")
+                        .HasColumnType("int");
+
+                    b.Property<double>("AverageRating")
+                        .HasColumnType("float");
+
+                    b.Property<int>("GamesPlayed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Goals")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MinutesPlayed")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MissedTrainings")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RedCards")
+                        .HasColumnType("int");
+
+                    b.Property<int>("YellowCards")
+                        .HasColumnType("int");
+
+                    b.HasKey("PlayerStatsGUID", "PlayerGUID");
+
+                    b.HasIndex("PlayerGUID")
+                        .IsUnique();
+
+                    b.ToTable("PlayerStats");
+                });
+
+            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResult", b =>
+                {
+                    b.Property<Guid>("PlayerGUID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TrainingGUID")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<TimeSpan>("Duration")
+                        .HasColumnType("time");
+
+                    b.HasKey("PlayerGUID", "TrainingGUID");
+
+                    b.HasIndex("TrainingGUID");
+
+                    b.ToTable("TrainingResults");
+                });
+
+            modelBuilder.Entity("Flows.DAL.Models.Training", b =>
+                {
+                    b.Property<Guid>("TrainingGUID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
@@ -36,127 +134,18 @@ namespace Flows.DAL.Migrations
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
 
-                    b.Property<int>("Type")
+                    b.Property<int>("Position")
                         .HasColumnType("int");
 
-                    b.HasKey("FieldGUID");
+                    b.Property<int>("TrainingType")
+                        .HasColumnType("int");
+
+                    b.HasKey("TrainingGUID");
 
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Fields");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.Project", b =>
-                {
-                    b.Property<Guid>("ProjectGUID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Comments")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<Guid>("CurrentStageGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("EndDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.HasKey("ProjectGUID");
-
-                    b.HasIndex("CurrentStageGUID");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
-
-                    b.ToTable("Projects");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.ProjectMember", b =>
-                {
-                    b.Property<Guid>("UserGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("ProjectGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("UserGUID", "ProjectGUID");
-
-                    b.HasIndex("ProjectGUID");
-
-                    b.ToTable("ProjectMembers");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.Stage", b =>
-                {
-                    b.Property<Guid>("StageGUID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("Description")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<int>("Order")
-                        .HasColumnType("int");
-
-                    b.HasKey("StageGUID");
-
-                    b.HasIndex("Name")
-                        .IsUnique();
-
-                    b.ToTable("Stages");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.StageField", b =>
-                {
-                    b.Property<Guid>("StageGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("FieldGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("StageGUID", "FieldGUID");
-
-                    b.HasIndex("FieldGUID");
-
-                    b.ToTable("StageFields");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.StageFieldValue", b =>
-                {
-                    b.Property<Guid>("ProjectGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("FieldGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<object>("Value")
-                        .HasColumnType("sql_variant");
-
-                    b.HasKey("ProjectGUID", "FieldGUID");
-
-                    b.HasIndex("FieldGUID");
-
-                    b.ToTable("StageFieldValues");
+                    b.ToTable("Trainings");
                 });
 
             modelBuilder.Entity("Flows.DAL.Models.User", b =>
@@ -186,72 +175,40 @@ namespace Flows.DAL.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("Flows.DAL.Models.Project", b =>
+            modelBuilder.Entity("Flows.DAL.Models.PlayerStats", b =>
                 {
-                    b.HasOne("Flows.DAL.Models.Stage", "CurrentStage")
-                        .WithMany()
-                        .HasForeignKey("CurrentStageGUID")
+                    b.HasOne("Flows.DAL.Models.Player", "Player")
+                        .WithOne("PlayerStats")
+                        .HasForeignKey("Flows.DAL.Models.PlayerStats", "PlayerGUID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("CurrentStage");
+                    b.Navigation("Player");
                 });
 
-            modelBuilder.Entity("Flows.DAL.Models.ProjectMember", b =>
+            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResult", b =>
                 {
-                    b.HasOne("Flows.DAL.Models.Project", "Project")
+                    b.HasOne("Flows.DAL.Models.Player", "Player")
                         .WithMany()
-                        .HasForeignKey("ProjectGUID")
+                        .HasForeignKey("PlayerGUID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Flows.DAL.Models.User", "User")
+                    b.HasOne("Flows.DAL.Models.Training", "Training")
                         .WithMany()
-                        .HasForeignKey("UserGUID")
+                        .HasForeignKey("TrainingGUID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Project");
+                    b.Navigation("Player");
 
-                    b.Navigation("User");
+                    b.Navigation("Training");
                 });
 
-            modelBuilder.Entity("Flows.DAL.Models.StageField", b =>
+            modelBuilder.Entity("Flows.DAL.Models.Player", b =>
                 {
-                    b.HasOne("Flows.DAL.Models.Field", "Field")
-                        .WithMany()
-                        .HasForeignKey("FieldGUID")
-                        .OnDelete(DeleteBehavior.Cascade)
+                    b.Navigation("PlayerStats")
                         .IsRequired();
-
-                    b.HasOne("Flows.DAL.Models.Stage", "Stage")
-                        .WithMany()
-                        .HasForeignKey("StageGUID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Field");
-
-                    b.Navigation("Stage");
-                });
-
-            modelBuilder.Entity("Flows.DAL.Models.StageFieldValue", b =>
-                {
-                    b.HasOne("Flows.DAL.Models.Field", "Field")
-                        .WithMany()
-                        .HasForeignKey("FieldGUID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Flows.DAL.Models.Project", "Project")
-                        .WithMany()
-                        .HasForeignKey("ProjectGUID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Field");
-
-                    b.Navigation("Project");
                 });
 #pragma warning restore 612, 618
         }

@@ -18,8 +18,6 @@ namespace Flows.DAL.Models
         public string Name { get; set; }
 
         public Role Role { get; set; }
-
-        public List<Project> Projects { get; set; }
         #endregion Properties
     }
 }

@@ -1,6 +1,6 @@
 import { createTableColumn, TableCellLayout, TableColumnDefinition, Tooltip } from "@fluentui/react-components";
 import { tooltipContainerClassName, tooltipContentClassName } from "../classNameConstants";
-import { PROJECT_STATUS_APPROVED, PROJECT_STATUS_DRAFT, PROJECT_STATUS_REJECTED, PROJECT_STATUS_SUBMITTED, TOOLTIP_POSITIONING, TOOLTIP_RELATIONSHIP, USER_ROLE_ADMINISTRATOR, USER_ROLE_PROJECT_MEMBER, USER_ROLE_PROJECT_OWNER } from "../constants";
+import { PROJECT_STATUS_APPROVED, PROJECT_STATUS_DRAFT, PROJECT_STATUS_REJECTED, PROJECT_STATUS_SUBMITTED, TOOLTIP_POSITIONING, TOOLTIP_RELATIONSHIP, USER_ROLE_ADMINISTRATOR, USER_ROLE_COACH, USER_ROLE_STAFF_MEMBER } from "../constants";
 import { ColumnType } from "../Enums/ColumnType";
 import { ProjectStatus } from "../Enums/ProjectStatus";
 import { Role } from "../Enums/Role";
@@ -91,10 +91,10 @@ export const roleToString = (role: Role): string => {
     switch (role) {
         case Role.Administrator:
             return USER_ROLE_ADMINISTRATOR;
-        case Role.ProjectOwner:
-            return USER_ROLE_PROJECT_OWNER;
-        case Role.ProjectMember:
-            return USER_ROLE_PROJECT_MEMBER;
+        case Role.Coach:
+            return USER_ROLE_COACH;
+        case Role.StaffMember:
+            return USER_ROLE_STAFF_MEMBER;
         default:
             return "";
     }

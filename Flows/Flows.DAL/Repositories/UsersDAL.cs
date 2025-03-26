@@ -32,14 +32,6 @@ namespace Flows.DAL.Repositories
             return DatabaseContext.Users.FirstOrDefault(u => u.Username == username);
         }
 
-        public List<User> GetAssignedProjectOwners()
-        {
-            return DatabaseContext.ProjectMembers
-                .Select(pm => pm.User)
-                .Where(user => user.Role == Role.ProjectOwner)
-                .ToList();
-        }
-
         public List<User> GetTrackedUsers(List<User> untrackedUsers)
         {
             List<User> trackedUsers = new List<User>();

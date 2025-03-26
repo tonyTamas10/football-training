@@ -82,22 +82,6 @@ namespace Flows.API.Controllers
             }
         }
 
-        [HttpGet]
-        [Route("OwnersAndMembers")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult GetOwnersAndMembers()
-        {
-            try
-            {
-                return Ok(_blContext.UsersBL.GetOwnersAndMembers());
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-        }
-
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]

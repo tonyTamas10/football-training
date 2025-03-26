@@ -16,20 +16,20 @@ const routes: RouteObject[] = [
     {
         path: "",
         element:
-            <RoleGuard acceptedRoles={[Role.Administrator, Role.ProjectOwner, Role.ProjectMember]}>
+            <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                 <Root />
             </RoleGuard>,
         children: [
             {
                 path: "/",
                 element:
-                    <RoleGuard acceptedRoles={[Role.Administrator, Role.ProjectOwner, Role.ProjectMember]}>
+                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                         <LandingPage />
                     </RoleGuard>,
             },
             {
                 path: PROJECTS_NAVIGATION_PATH, element:
-                    <RoleGuard acceptedRoles={[Role.Administrator, Role.ProjectOwner, Role.ProjectMember]}>
+                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                         <ProjectsPage />
                     </RoleGuard>
             },
@@ -53,13 +53,13 @@ const routes: RouteObject[] = [
             },
             {
                 path: `${PROJECTS_NAVIGATION_PATH}${PROJECT_INFO_NAVIGATION_PATH}/:projectUid`, element:
-                    <RoleGuard acceptedRoles={[Role.Administrator, Role.ProjectOwner, Role.ProjectMember]}>
+                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                         <EditProjectPage />
                     </RoleGuard>
             },
             {
                 path: CHARTS_NAVIGATION_PATH, element:
-                    <RoleGuard acceptedRoles={[Role.Administrator, Role.ProjectOwner, Role.ProjectMember]}>
+                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                         <ChartsPage />
                     </RoleGuard>
             },

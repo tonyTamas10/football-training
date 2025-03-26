@@ -4,8 +4,8 @@ using Flows.BLL.Mappers;
 using Flows.DAL.Models;
 using Flows.Library.Enums;
 using Flows.Library.Models;
-using Microsoft.IdentityModel.Tokens;
 using Flows.Library.Utils;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Flows.BLL
 {
@@ -80,27 +80,9 @@ namespace Flows.BLL
             return new Dictionary<Role, int>
             {
                 { Role.Administrator, users.Count(user => user.Role == Role.Administrator) },
-                { Role.ProjectOwner, users.Count(user => user.Role == Role.ProjectOwner) },
-                { Role.ProjectMember, users.Count(user => user.Role == Role.ProjectMember) }
+                { Role.Coach, users.Count(user => user.Role == Role.Coach) },
+                { Role.StaffMember, users.Count(user => user.Role == Role.StaffMember) }
             };
-        }
-
-        public OwnersAndMembersDTO GetOwnersAndMembers()
-        {
-            try
-            {
-                return new OwnersAndMembersDTO
-                {
-                    Owners = _mapper.Map<List<UserDTO>>(_bLContext.DALContext.UsersDAL.GetUsersByRole(Role.ProjectOwner)),
-                    Members = _mapper.Map<List<UserDTO>>(_bLContext.DALContext.UsersDAL.GetUsersByRole(Role.ProjectMember))
-                };
-            }
-            catch (Exception ex)
-            {
-                LogAndThrowError(ex, $"There was an error while creating the OwnersAndMembersDTO.",
-                    $"There was an error while retrieving owners and members");
-                return null;
-            }
         }
 
         public void Add(UserDTO userDTO)
@@ -236,63 +218,6 @@ namespace Flows.BLL
             return currentUser;
         }
 
-        public bool IsCurrentUserAuthorizedForProjectFromRoute(IDictionary<string, object?> routeValues)
-        {
-            if (!routeValues.TryGetValue("projectUid", out var routeValue) || routeValue is not string projectUidString || !Guid.TryParse(projectUidString, out Guid projectUid))
-            {
-                return false;
-            }
-
-            Project? project = _bLContext.DALContext.ProjectsDAL.GetById(projectUid);
-            return IsMemberOfProject(GetLoggedUser(), project);
-        }
-
-        public async Task<bool> IsCurrentUserAuthorizedForProjectUpdate()
-        {
-            ProjectAndFieldValuesDTO projectAndFieldValues = await HttpRequestHelper.ReadFromBody<ProjectAndFieldValuesDTO>(_bLContext.HttpContextAccessor.HttpContext);
-            if (projectAndFieldValues?.Project == null && (projectAndFieldValues?.FieldValues == null || projectAndFieldValues.FieldValues.Count == 0))
-            {
-                return false;
-            }
-
-            Guid projectUid = projectAndFieldValues.Project != null ? projectAndFieldValues.Project.ProjectUid : projectAndFieldValues.FieldValues[0].ProjectUid;
-
-            Project? project = _bLContext.DALContext.ProjectsDAL.GetById(projectUid);
-            return IsMemberOfProject(GetLoggedUser(), project);
-        }
-
-        public async Task<bool> IsCurrentUserAuthorizedForProjectStatusChange()
-        {
-            ProjectStatusShallowDTO projectStatusShallow = await HttpRequestHelper.ReadFromBody<ProjectStatusShallowDTO>(_bLContext.HttpContextAccessor.HttpContext);
-            if (projectStatusShallow == null)
-            {
-                return false;
-            }
-
-            Project? project = _bLContext.DALContext.ProjectsDAL.GetById(projectStatusShallow.ProjectUid);
-            return IsMemberOfProject(GetLoggedUser(), project) && CanUserUpdateStatus(GetLoggedUser(), projectStatusShallow.Status);
-        }
-
-        private bool IsMemberOfProject(User user, Project? project)
-        {
-            if (project == null)
-            {
-                return false;
-            }
-
-            if (user.Role == Role.Administrator)
-            {
-                return true;
-            }
-
-            return project.Members.FirstOrDefault(u => u.UserGUID == user.UserGUID) != null;
-        }
-
-        private bool CanUserUpdateStatus(User user, Status newStatus)
-        {
-            return (user.Role != Role.ProjectMember || newStatus == Status.Submitted);
-        }
-
         protected override void ConfigureMapper()
         {
             MapperConfiguration mapperConfig = new MapperConfiguration(cfg =>
@@ -353,16 +278,10 @@ namespace Flows.BLL
         private void ValidateUserDeletion(List<Guid> userUids)
         {
             User currentUser = GetLoggedUser();
-            List<User> assignedProjectOwners = _bLContext.DALContext.UsersDAL.GetAssignedProjectOwners();
 
             if (userUids.Contains(currentUser.UserGUID))
             {
                 LogAndThrowValidationException($"You cannot delete yourself.");
-            }
-
-            if (assignedProjectOwners.Any(owner => userUids.Contains(owner.UserGUID)))
-            {
-                LogAndThrowValidationException($"A selected user that is assigned on a project as an owner cannot be deleted.");
             }
         }
         #endregion Methods

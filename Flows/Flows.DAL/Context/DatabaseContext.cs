@@ -12,17 +12,13 @@ namespace Flows.DAL.Context
         #region Properties
         public DbSet<User> Users { get; set; }
 
-        public DbSet<Project> Projects { get; set; }
+        public DbSet<Training> Trainings { get; set; }
 
-        public DbSet<ProjectMember> ProjectMembers { get; set; }
+        public DbSet<Player> Players { get; set; }
 
-        public DbSet<Stage> Stages { get; set; }
+        public DbSet<PlayerStats> PlayerStats { get; set; }
 
-        public DbSet<StageField> StageFields { get; set; }
-
-        public DbSet<StageFieldValue> StageFieldValues { get; set; }
-
-        public DbSet<Field> Fields { get; set; }
+        public DbSet<PlayerTrainingResult> TrainingResults { get; set; }
         #endregion Properties
 
         #region Constructor
@@ -37,20 +33,26 @@ namespace Flows.DAL.Context
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Project>()
-                 .HasMany(p => p.Members)
-                 .WithMany(u => u.Projects)
-                 .UsingEntity<ProjectMember>();
+            modelBuilder.Entity<PlayerStats>()
+                .HasKey(ps => new { ps.PlayerStatsGUID, ps.PlayerGUID });
 
-            modelBuilder.Entity<Stage>()
-                 .HasMany(s => s.Fields)
-                 .WithMany(f => f.Stages)
-                 .UsingEntity<StageField>();
+            modelBuilder.Entity<PlayerStats>()
+                .HasOne(ps => ps.Player)
+                .WithOne(p => p.PlayerStats)
+                .HasForeignKey<PlayerStats>(ps => ps.PlayerGUID);
 
-            modelBuilder.Entity<Project>()
-                .HasOne(p => p.CurrentStage)
+            modelBuilder.Entity<PlayerTrainingResult>()
+                .HasKey(ptr => new { ptr.PlayerGUID, ptr.TrainingGUID });
+
+            modelBuilder.Entity<PlayerTrainingResult>()
+                .HasOne(ptr => ptr.Player)
                 .WithMany()
-                .HasForeignKey(p => p.CurrentStageGUID);
+                .HasForeignKey(ptr => ptr.PlayerGUID);
+
+            modelBuilder.Entity<PlayerTrainingResult>()
+                .HasOne(ptr => ptr.Training)
+                .WithMany()
+                .HasForeignKey(ptr => ptr.TrainingGUID);
         }
         #endregion Methods
     }

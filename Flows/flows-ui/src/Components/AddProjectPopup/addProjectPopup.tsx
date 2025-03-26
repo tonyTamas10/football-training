@@ -35,7 +35,7 @@ export const AddProjectPopup = (props: IAddProjectPopupProps): JSX.Element => {
             UserUid: "",
             Username: "",
             Name: "",
-            Role: Role.ProjectOwner
+            Role: Role.Coach
         },
         CurrentStage: {
             StageUid: uuidv4(),

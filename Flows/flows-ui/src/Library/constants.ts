@@ -180,8 +180,8 @@ export const USER_POPUP_USERNAME_LABEL: string = "Username";
 export const USER_POPUP_ROLE_LABEL: string = "Role";
 export const USER_ROLE_COMBOBOX_PLACEHOLDER: string = "Select a role";
 export const USER_ROLE_ADMINISTRATOR: string = "Administrator";
-export const USER_ROLE_PROJECT_OWNER: string = "Project Owner";
-export const USER_ROLE_PROJECT_MEMBER: string = "Project Member";
+export const USER_ROLE_COACH: string = "Coach";
+export const USER_ROLE_STAFF_MEMBER: string = "Staff Member";
 export const USERS_POPUP_TITLE_ADD_USER: string = "Add a user";
 export const USERS_POPUP_TITLE_EDIT_USER: string = "Edit a user";
 //#endregion UserPopup
@@ -189,8 +189,8 @@ export const USERS_POPUP_TITLE_EDIT_USER: string = "Edit a user";
 //#region UserRole
 export const roleMap: { [key: string]: Role } = {
     [USER_ROLE_ADMINISTRATOR]: Role.Administrator,
-    [USER_ROLE_PROJECT_OWNER]: Role.ProjectOwner,
-    [USER_ROLE_PROJECT_MEMBER]: Role.ProjectMember
+    [USER_ROLE_COACH]: Role.Coach,
+    [USER_ROLE_STAFF_MEMBER]: Role.StaffMember
 };
 
 export const roleOptions: string[] = Object.keys(roleMap);

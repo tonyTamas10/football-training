@@ -19,18 +19,7 @@ namespace Flows.API.Authorization.Handlers
 
         #region Method
         protected override Task HandleRequirementAsync(AuthorizationHandlerContext context, GetProjectRequirement requirement)
-        {
-            IDictionary<string, object?> routeValues = _bLContext.HttpContextAccessor.HttpContext.Request.RouteValues;
-
-            if (_bLContext.UsersBL.IsCurrentUserAuthorizedForProjectFromRoute(routeValues))
-            {
-                context.Succeed(requirement);
-            }
-            else
-            {
-                context.Fail();
-            }
-            
+        {   
             return Task.CompletedTask;
         }
         #endregion Method

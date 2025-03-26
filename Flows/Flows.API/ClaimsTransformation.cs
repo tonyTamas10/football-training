@@ -46,14 +46,11 @@ namespace Flows.API
             {
                 claim = new Claim(ClaimTypes.Role, Role.Administrator.ToString());
             }
-            else if (currentUser.Role == Role.ProjectMember)
-            {
-                claim = new Claim(ClaimTypes.Role, Role.ProjectMember.ToString());
-            }
             else
             {
-                claim = new Claim(ClaimTypes.Role, Role.ProjectOwner.ToString());
+                claim = new Claim(ClaimTypes.Role, Role.StaffMember.ToString());
             }
+
             identity.AddClaim(claim);            
 
             return await Task.FromResult(principal);
