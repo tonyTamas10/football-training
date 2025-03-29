@@ -1,13 +1,12 @@
 import { UseMutationOptions, UseQueryOptions } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { IEditProjectData } from "../Models/IEditProjectData";
-import { IProject } from "../Models/IProject";
 import { IUpdateProjectOrFieldValues } from "../Models/IUpdateProjectOrFieldValues";
 import { BaseService } from "./baseService";
-import { IProjectStatusShallow } from "../Models/IProjectStatusShallow";
 import { ProjectStatus } from "../Library/Enums/ProjectStatus";
+import { IPlayer } from "../Models/IPlayer";
 
-export class ProjectsService extends BaseService {
+export class PlayersService extends BaseService {
     public constructor() {
         super("api/Projects");
     };
@@ -16,8 +15,8 @@ export class ProjectsService extends BaseService {
         return this.CreateGetQuery<IEditProjectData, AxiosError<string, any>>(`EditProject/${projectUid}`);
     };
 
-    public GetAll = (): UseQueryOptions<IProject[], AxiosError<string, any>> => {
-        return this.CreateGetQuery<IProject[], AxiosError<string, any>>("");
+    public GetAll = (): UseQueryOptions<IPlayer[], AxiosError<string, any>> => {
+        return this.CreateGetQuery<IPlayer[], AxiosError<string, any>>("");
     };
 
     public GetProjectStatusCount = (): UseQueryOptions<Map<ProjectStatus, number>, AxiosError<string, any>> => {
@@ -28,16 +27,12 @@ export class ProjectsService extends BaseService {
         return this.CreateGetQuery<Map<string, number>, AxiosError<string, any>>("GetProjectsPerStage");
     };
 
-    public AddProject = (): UseMutationOptions<string, AxiosError<string, any>, IProject> => {
-        return this.CreatePostQuery<string, IProject>("");
+    public AddProject = (): UseMutationOptions<string, AxiosError<string, any>, IPlayer> => {
+        return this.CreatePostQuery<string, IPlayer>("");
     };
 
-    public UpdateProjectStatus = (): UseMutationOptions<string, AxiosError<string, any>, IProjectStatusShallow> => {
-        return this.CreatePostQuery<string, IProjectStatusShallow>("UpdateProjectStatus");
-    };
-
-    public UpdateProject = (): UseMutationOptions<string, AxiosError<string, any>, IProject> => {
-        return this.CreatePutQuery<string, IProject>("");
+    public UpdateProject = (): UseMutationOptions<string, AxiosError<string, any>, IPlayer> => {
+        return this.CreatePutQuery<string, IPlayer>("");
     };
 
     public UpdateProjectAndFieldValues = (): UseMutationOptions<string, AxiosError<string, any>, IUpdateProjectOrFieldValues> => {

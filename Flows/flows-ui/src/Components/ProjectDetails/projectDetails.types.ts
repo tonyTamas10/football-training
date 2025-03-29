@@ -1,10 +1,10 @@
 import { FieldValue, IFieldsWithValue } from "../../Models/IFieldsWithValue";
-import { IProject } from "../../Models/IProject";
+import { IPlayer } from "../../Models/IPlayer";
 import { IUser } from "../../Models/IUser";
 import { InputDataTypes } from "../EditProjectPage/editProjectPage.types";
 
 export interface IProjectDetails {
-    project: IProject | undefined;
+    project: IPlayer | undefined;
     owners: IUser[] | undefined;
     members: IUser[] | undefined;
     stageFieldValues: IFieldsWithValue[] | undefined;

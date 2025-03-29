@@ -5,10 +5,10 @@ import { MessageBarIntent } from "@fluentui/react-message-bar";
 import { DataGridFocusMode } from "@fluentui/react-table";
 import { SelectionMode } from "@fluentui/react-utilities";
 import { GoogleChartWrapperChartType, GoogleVizEventName } from "react-google-charts";
-import { IProject } from "../Models/IProject";
 import { FieldType } from "./Enums/FieldType";
 import { Role } from "./Enums/Role";
 import { IStage } from "../Models/IStage";
+import { IPlayer } from "../Models/IPlayer";
 
 //#region Headers
 export const NAME_HEADER: string = "Name";
@@ -29,7 +29,7 @@ export const OWNER_TABLE_HEADER: string = "Owner";
 export const MEMBERS_TABLE_HEADER: string = "Members";
 export const CURRENT_STAGE_TABLE_HEADER: string = "Current Stage";
 export const STATUS_TABLE_HEADER: string = "Status";
-export const PROJECTS_PAGE_TITLE: string = "Projects";
+export const PLAYERS_PAGE_TITLE: string = "Projects";
 export const NAME_COLUMN_ID: string = "name";
 export const DESCRIPTION_COLUMN_ID: string = "description";
 export const START_DATE_COLUMN_ID: string = "startDate";
@@ -49,7 +49,7 @@ export const CHECKBOX_INDICATOR_SIZE: "medium" | "large" | undefined = "medium";
 //#endregion DataGrid
 
 //#region Navbar Buttons Label
-export const PROJECTS_BUTTON_NAVBAR: string = 'Projects';
+export const PLAYERS_BUTTON_NAVBAR: string = 'Projects';
 export const STAGES_BUTTON_NAVBAR: string = 'Stages';
 export const USERS_BUTTON_NAVBAR: string = 'Users';
 export const CHARTS_BUTTON_NAVBAR: string = 'Charts';
@@ -81,16 +81,16 @@ export const CONFIRMATION_TITLE: string = "Confirm exit";
 export const CONFIRMATION_CONTENT: string = "Are you sure you want to cancel? All changes will be lost.";
 export const COMMA_JOIN_STRING: string = ", ";
 export const TOAST_POSITION: ToastPosition = "top-end";
-export const PROJECT_INFO_TITLE: string = "Project Details";
-export const PROJECT_STARTDATE_PROPERTY_NAME: string = "StartDate";
-export const PROJECT_ENDDATE_PROPERTY_NAME: string = "EndDate";
+export const PLAYER_INFO_TITLE: string = "Project Details";
+export const PLAYER_STARTDATE_PROPERTY_NAME: string = "StartDate";
+export const PLAYER_ENDDATE_PROPERTY_NAME: string = "EndDate";
 export const NUMBER_WITH_MAX_2_DECIMALS_REGEX: RegExp = /^-?\d+(\.\d{1,2})?$/;
 export const DELETE_CONFIRMATION_MESSAGE: string = "Are you sure you want to delete these items? This action cannot be undone.";
 export const TOOLTIP_POSITIONING: PositioningShorthand = 'above-start';
 //#endregion Others
 
 //#region Button Values
-export const PROJECTS_BUTTON_VALUE: string = '1';
+export const PLAYERS_BUTTON_VALUE: string = '1';
 export const STAGES_BUTTON_VALUE: string = '2';
 export const USERS_BUTTON_VALUE: string = '3';
 export const CHARTS_BUTTON_VALUE: string = '4';
@@ -106,7 +106,7 @@ export const MAX_NUMBER_OF_STAGES_SHOWN: number = 7;
 export const MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE: number = 3;
 export const MAX_TOOLTIP_DESCRIPTION_LENGTH: number = 150;
 export const MORE_ICON_NAME: keyof typeof icons = "MoreHorizontalRegular";
-export const PROJECTSTAGE_INFO_TOOLTIP_RELATIONSHIP: "label" | "description" | "inaccessible" = "label";
+export const PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP: "label" | "description" | "inaccessible" = "label";
 export const TOOLTIP_STAGE_SEPARATOR: string = " -> \n";
 export const TOOLTIP_ELLIPSIS = "...";
 //#endregion ProjectStageInfo
@@ -127,7 +127,7 @@ export const EDIT_BUTTON_LABEL: string = "Edit";
 export const DELETE_BUTTON_LABEL: string = "Delete";
 export const MOVE_UP_BUTTON_LABEL: string = "MoveUp";
 export const MOVE_DOWN_BUTTON_LABEL: string = "MoveDown";
-export const SAVE_PROJECT_BUTTON_LABEL: string = "Save";
+export const SAVE_PLAYER_BUTTON_LABEL: string = "Save";
 export const SUBMIT_BUTTON_LABEL: string = "Submit";
 export const APPROVE_BUTTON_LABEL: string = "Approve";
 export const REJECT_BUTTON_LABEL: string = "Reject";
@@ -136,7 +136,7 @@ export const EDIT_BUTTON_ICON: keyof typeof icons = "EditRegular";
 export const DELETE_BUTTON_ICON: keyof typeof icons = "DeleteRegular";
 export const MOVE_UP_BUTTON_ICON: keyof typeof icons = "ArrowUpRegular";
 export const MOVE_DOWN_BUTTON_ICON: keyof typeof icons = "ArrowDownRegular";
-export const SAVE_PROJECT_BUTTON_ICON: keyof typeof icons = "SaveEditRegular";
+export const SAVE_PLAYER_BUTTON_ICON: keyof typeof icons = "SaveEditRegular";
 export const SUBMIT_BUTTON_ICON: keyof typeof icons = "SendRegular";
 export const APPROVE_BUTTON_ICON: keyof typeof icons = "CheckmarkRegular";
 export const REJECT_BUTTON_ICON: keyof typeof icons = "DismissRegular";
@@ -156,7 +156,7 @@ export const DATES_ERROR_KEY: string = "dates";
 export const UPDATE_ERROR_KEY: string = "update";
 export const ADD_ERROR_KEY: string = "add";
 export const LENGTH_ERROR_KEY: string = "length";
-export const EDIT_PROJECT_LOAD_ERROR_TITLE: string = "There was an error loading the data for editing the project";
+export const EDIT_PLAYER_LOAD_ERROR_TITLE: string = "There was an error loading the data for editing the player";
 export const START_DATE_ERROR_MESSAGE: string = "Start date must be later than or today";
 export const END_DATE_LATER_THAN_TODAY_ERROR_MESSAGE: string = "End date must be later than or today";
 export const END_DATE_ERROR_MESSAGE: string = "End date must be later than start date";
@@ -166,7 +166,7 @@ export const DATE_ERROR_TITLE: string = "Invalid date selection";
 export const LENGTH_ERROR_TITLE: string = "Invalid length";
 export const ERROR_MESSAGE_SEPARATOR: string = ", ";
 export const ERROR_LENGTH_MESSAGE_USER: string = " should not exceed 255 characters";
-export const ERROR_LENGTH_MESSAGE_PROJECT_NAME: string = "Project's name should not exceed 255 characters.";
+export const ERROR_LENGTH_MESSAGE_PLAYER_NAME: string = "Project's name should not exceed 255 characters.";
 export const ERROR_LENGTH_MESSAGE_STAGE_NAME: string = "Stage's name should not exceed 255 characters.";
 export const ERROR_LENGTH_MESSAGE_FIELD_NAME: string = "Field's name should not exceed 255 characters.";
 //#endregion Errors
@@ -214,8 +214,8 @@ export const fieldTypes: FieldType[] = Object.values(FieldType);
 //#endregion FieldPopup
 
 //#region NavBar Routing Paths
-export const PROJECTS_NAVIGATION_PATH: string = "/projects";
-export const PROJECT_INFO_NAVIGATION_PATH: string = "/edit-project";
+export const PLAYERS_NAVIGATION_PATH: string = "/players";
+export const PLAYER_INFO_NAVIGATION_PATH: string = "/edit-player";
 export const STAGES_NAVIGATION_PATH: string = "/stages";
 export const USERS_NAVIGATION_PATH: string = "/users";
 export const FIELDS_NAVIGATION_PATH: string = "/fields";
@@ -243,7 +243,7 @@ export const SELECT_FIELDS_PLACEHOLDER: string = "Select Fields...";
 //#region AddProjectPopup
 export const DEFAULT_SAVE_BUTTON_TEXT: string = "Save";
 export const CLOSE_BUTTON_TEXT: string = "Close";
-export const ADD_PROJECT_POPUP_TITLE: string = "Add Project";
+export const ADD_PLAYER_POPUP_TITLE: string = "Add Project";
 //#endregion AddProjectPopup
 
 //#region Add/Edit Popup Buttons
@@ -256,20 +256,20 @@ export const REQUIRED_FIELDS_TITLE: string = "The following fields are required:
 //#endregion MessageBar
 
 //#region Toaster Ids
-export const UPDATE_PROJECT_PAGE_TOASTER_ID: string = "updateProjectPageToasterId";
+export const UPDATE_PLAYER_PAGE_TOASTER_ID: string = "updateProjectPageToasterId";
 export const USERS_PAGE_TOASTER_ID: string = "usersPageToasterId"
-export const PROJECT_PAGE_TOASTER_ID: string = "projectPageToasterId";
+export const PLAYERS_PAGE_TOASTER_ID: string = "playersPageToasterId";
 export const STAGES_PAGE_TOASTER_ID: string = "stagesPageToasterId";
-export const ADD_PROJECT_POPUP_TOASTER_ID: string = "addProjectPopupToasterId";
+export const ADD_PLAYER_POPUP_TOASTER_ID: string = "addProjectPopupToasterId";
 export const CHARTS_PAGE_TOASTER_ID: string = "chartsPageToasterId";
-export const CHART_PROJECTS_PER_STAGES_TOASTER_ID: string = "chartProjectsPerStages";
-export const CHART_MEMBERS_PER_PROJECT_TOASTER_ID: string = "chartsMembersPerProjectToasterId";
+export const CHART_PLAYERS_PER_STAGES_TOASTER_ID: string = "chartProjectsPerStages";
+export const CHART_MEMBERS_PER_PLAYER_TOASTER_ID: string = "chartsMembersPerProjectToasterId";
 //#endregion Toaster Ids
 
 //#region Toast Titles
-export const PROJECT_UPDATE_SUCCESS_MESSAGE: string = "Project updated";
-export const PROJECT_UPDATE_FAIL_MESSAGE: string = "Project update failed";
-export const PROJECT_ADD_SUCCESS_MESSAGE: string = "Project added";
+export const PLAYER_UPDATE_SUCCESS_MESSAGE: string = "Project updated";
+export const PLAYER_UPDATE_FAIL_MESSAGE: string = "Project update failed";
+export const PLAYER_ADD_SUCCESS_MESSAGE: string = "Project added";
 export const FIELD_ADD_SUCCESS_MESSAGE: string = "Field added";
 export const FIELD_UPDATE_SUCCESS_MESSAGE: string = "Field updated";
 export const STAGE_ADD_SUCCESS_MESSAGE: string = "Stage added";
@@ -285,10 +285,10 @@ export const UNDEFINED_CONTEXT_ERROR_MESSAGE: string = "There was an error when 
 //#region LoadingList
 export const SPINNER_LABEL_POSITION: "above" | "below" | "before" | "after" | undefined = "below";
 export const SPINNER_LABEL: string = "Loading...";
-export const LOAD_PROJECT_STAGE_INFO_MESSAGE: string = "Loading stages info...";
-export const LOAD_PROJECT_DETAILS_MESSAGE: string = "Loading project details...";
+export const LOAD_PLAYER_STAGE_INFO_MESSAGE: string = "Loading stages info...";
+export const LOAD_PLAYER_DETAILS_MESSAGE: string = "Loading player details...";
 export const DEFAULT_SPINNER_SIZE: 'extra-tiny' | 'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | 'huge' = "medium";
-export const PROJECT_STAGES_INFO_SPINNER_SIZE: 'extra-tiny' | 'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | 'huge' = "extra-tiny";
+export const PLAYER_STAGES_INFO_SPINNER_SIZE: 'extra-tiny' | 'tiny' | 'extra-small' | 'small' | 'medium' | 'large' | 'extra-large' | 'huge' = "extra-tiny";
 //#endregion LoadingList
 
 //#region FieldsPage Error Message
@@ -305,13 +305,13 @@ export const TOAST_TIMEOUT_VALUE: number = 2000;
 //#region Toast Constants
 
 //#region Projects Page Error Message
-export const PROJECT_LOAD_DEFAULT_ERROR_MESSAGE: string = "There was an error when loading projects";
-export const PROJECT_ADD_DEFAULT_ERROR_MESSAGE: string = "There was an error when adding a project";
-export const PROJECT_DELETE_DEFAULT_ERROR_MESSAGE: string = "An error occurred while deleting a project.";
+export const PLAYER_LOAD_DEFAULT_ERROR_MESSAGE: string = "There was an error when loading players";
+export const PLAYER_ADD_DEFAULT_ERROR_MESSAGE: string = "There was an error when adding a player";
+export const PLAYER_DELETE_DEFAULT_ERROR_MESSAGE: string = "An error occurred while deleting a player.";
 //#endregion Projects Page Error Message
 
 //#region Add Project Popup Error Message
-export const ADD_PROJECT_POPUP_USERS_DEFAULT_ERROR_MESSAGE: string = "An error occured while loading owners and members.";
+export const ADD_PLAYER_POPUP_USERS_DEFAULT_ERROR_MESSAGE: string = "An error occured while loading owners and members.";
 //#enregion Add Project Popup Error Message
 
 //#region UsersPage Error Message
@@ -330,8 +330,8 @@ export const STAGES_DELETE_DEFAULT_ERROR_MESSAGE: string = "An error occurred wh
 //#endregion StagesPage Error Message
 
 //#region EditProjectPage Error Message
-export const UPDATE_PROJECT_DEFAULT_ERROR_MESSAGE: string = "An error occurred while updating the project.";
-export const LOAD_PROJECT_DEFAULT_ERROR_MESSAGE: string = "An error occurred while loading the project.";
+export const UPDATE_PLAYER_DEFAULT_ERROR_MESSAGE: string = "An error occurred while updating the player.";
+export const LOAD_PLAYER_DEFAULT_ERROR_MESSAGE: string = "An error occurred while loading the player.";
 //#endregion EditProjectPage Error Message
 
 //#region AccessDeniedPage
@@ -342,41 +342,41 @@ export const ACCESS_DENIED_PAGE_SUBTITLE2: string = "Please check your credentia
 //#endregion AccessDeniedPage
 
 //#region Project property keys
-export const PROJECT_OWNER_KEY: keyof IProject = "Owner";
-export const PROJECT_MEMBERS_KEY: keyof IProject = "Members";
-export const PROJECT_NAME_KEY: keyof IProject = "Name";
-export const PROJECT_START_DATE_KEY: keyof IProject = "StartDate";
-export const PROJECT_END_DATE_KEY: keyof IProject = "EndDate";
-export const PROJECT_DESCRIPTION_KEY: keyof IProject = "Description";
+export const PLAYER_AGE_KEY: keyof IPlayer = "Age";
+export const PLAYER_NATIONALITY_KEY: keyof IPlayer = "Nationality";
+export const PLAYER_NAME_KEY: keyof IPlayer = "Name";
+export const PLAYER_POSITION_KEY: keyof IPlayer = "Position";
+export const PLAYER_HEIGHT_KEY: keyof IPlayer = "Height";
+export const PLAYER_WEIGHT_KEY: keyof IPlayer = "Weight";
 //#endregion Project property keys
 
 //#region ProjectsList
-export const PROJECT_STATUS_DRAFT: string = "Draft";
-export const PROJECT_STATUS_APPROVED: string = "Approved";
-export const PROJECT_STATUS_REJECTED: string = "Rejected";
-export const PROJECT_STATUS_SUBMITTED: string = "Submitted";
+export const PLAYER_STATUS_DRAFT: string = "Draft";
+export const PLAYER_STATUS_APPROVED: string = "Approved";
+export const PLAYER_STATUS_REJECTED: string = "Rejected";
+export const PLAYER_STATUS_SUBMITTED: string = "Submitted";
 //#endregion ProjectsList
 
 //#region TabList
 export const USERS_PER_ROLE_TAB_TITLE: string = "Users per role";
 export const USERS_PER_ROLE_TAB_VALUE: string = "userPerRole";
-export const PROJECT_PER_STAGE_TAB_TITLE: string = "Projects per stage";
-export const PROJECT_PER_STAGE_TAB_VALUE: string = "projectsPerStage";
-export const MEMBERS_PER_PROJECT_TITLE: string = "Members per project";
-export const MEMBERS_PER_PROJECT_VALUE: string = "membersPerProject";
-export const PROJECTS_TIMELINE_STATUS_TAB_TITLE: string = "Projects timeline";
-export const PROJECTS_TIMELINE_STATUS_TAB_VALUE: string = "projectsTimelineStatus";
+export const PLAYER_PER_STAGE_TAB_TITLE: string = "Projects per stage";
+export const PLAYER_PER_STAGE_TAB_VALUE: string = "playersPerStage";
+export const MEMBERS_PER_PLAYER_TITLE: string = "Members per player";
+export const MEMBERS_PER_PLAYER_VALUE: string = "membersPerProject";
+export const PLAYERS_TIMELINE_STATUS_TAB_TITLE: string = "Projects timeline";
+export const PLAYERS_TIMELINE_STATUS_TAB_VALUE: string = "playersTimelineStatus";
 //#endregion TabList
 
 //#region ChartLegend
-export const PROJECT_STATUS_CHART_TITLE: string = "Projects by status";
-export const PROJECT_STATUS_DATA_HEADER: (string | number)[] = ['Status', 'Number of Projects for each status'];
-export const PROJECT_STATUS_CHART_TYPE: GoogleChartWrapperChartType | undefined = "PieChart";
-export const PROJECT_TIMELINE_CHART_TYPE: GoogleChartWrapperChartType | undefined = "Timeline";
+export const PLAYER_STATUS_CHART_TITLE: string = "Projects by status";
+export const PLAYER_STATUS_DATA_HEADER: (string | number)[] = ['Status', 'Number of Projects for each status'];
+export const PLAYER_STATUS_CHART_TYPE: GoogleChartWrapperChartType | undefined = "PieChart";
+export const PLAYER_TIMELINE_CHART_TYPE: GoogleChartWrapperChartType | undefined = "Timeline";
 export const CHART_LEGEND_ADMINISTRATOR: string = "Administrator";
-export const CHART_LEGEND_PROJECT_OWNER: string = "Project Owner";
-export const CHART_LEGEND_PROJECT_MEMBER: string = "Project Member";
-export const CHART_MEMBERS_PER_PROJECT_DROPDOWN_PLACEHOLDER: string = "Select a project";
+export const CHART_LEGEND_PLAYER_OWNER: string = "Project Owner";
+export const CHART_LEGEND_PLAYER_MEMBER: string = "Project Member";
+export const CHART_MEMBERS_PER_PLAYER_DROPDOWN_PLACEHOLDER: string = "Select a player";
 //#endregion ChartLegend
 
 //#region LandingPage
@@ -393,7 +393,7 @@ export const teamImagePaths: string[] = [RAUL_IMAGE_SRC, DENISA_IMAGE_SRC, DARIA
 //#endregion LandingPage
 
 //#region Projects Timeline Chart
-export const CHART_PROJECTS_TIMELINE_PLACEHOLDER: string = "Select projects...";
+export const CHART_PLAYERS_TIMELINE_PLACEHOLDER: string = "Select players...";
 export const CHART_COLUMN_STRING_TYPE: string = "string";
 export const CHART_COLUMN_DATE_TYPE: string = "date";
 export const CHART_NAME_COLUMN_ID: string = "Project Name";

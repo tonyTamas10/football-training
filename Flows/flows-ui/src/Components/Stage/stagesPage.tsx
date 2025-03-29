@@ -2,7 +2,7 @@ import { TableRowId, Title2, Toaster, useId, useToastController } from "@fluentu
 import { QueryClient, useMutation, UseMutationResult, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
-import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, MOVE_DOWN_BUTTON_ICON, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_ICON, MOVE_UP_BUTTON_LABEL, SAVE_BUTTON_LABEL_TOOLBAR, SAVE_PROJECT_BUTTON_ICON, STAGE_ADD_SUCCESS_MESSAGE, STAGE_UPDATE_SUCCESS_MESSAGE, STAGES_DELETE_DEFAULT_ERROR_MESSAGE, STAGES_LOAD_DEFAULT_ERROR_MESSAGE, STAGES_PAGE_TITLE, STAGES_PAGE_TOASTER_ID, STAGES_UPDATE_BULK_DEFAULT_ERROR_MESSAGE, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
+import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, MOVE_DOWN_BUTTON_ICON, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_ICON, MOVE_UP_BUTTON_LABEL, SAVE_BUTTON_LABEL_TOOLBAR, SAVE_PLAYER_BUTTON_ICON, STAGE_ADD_SUCCESS_MESSAGE, STAGE_UPDATE_SUCCESS_MESSAGE, STAGES_DELETE_DEFAULT_ERROR_MESSAGE, STAGES_LOAD_DEFAULT_ERROR_MESSAGE, STAGES_PAGE_TITLE, STAGES_PAGE_TOASTER_ID, STAGES_UPDATE_BULK_DEFAULT_ERROR_MESSAGE, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
 import { DialogState } from "../../Library/Enums/DialogState";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
@@ -189,7 +189,7 @@ export const StagesPage = (): JSX.Element => {
         <IconLabelButton label={EDIT_BUTTON_LABEL} iconName={EDIT_BUTTON_ICON} onClick={onOpenEditPopup} isDisabled={isButtonDisabled(EDIT_BUTTON_LABEL)} />,
         <IconLabelButton label={""} iconName={MOVE_UP_BUTTON_ICON} onClick={(): void => onChangeSelectedStageOrderClick(-1)} isDisabled={isButtonDisabled(MOVE_UP_BUTTON_LABEL)} />,
         <IconLabelButton label={""} iconName={MOVE_DOWN_BUTTON_ICON} onClick={(): void => onChangeSelectedStageOrderClick(1)} isDisabled={isButtonDisabled(MOVE_DOWN_BUTTON_LABEL)} />,
-        <IconLabelButton label={SAVE_BUTTON_LABEL_TOOLBAR} iconName={SAVE_PROJECT_BUTTON_ICON} onClick={onSave} isDisabled={isButtonDisabled(SAVE_BUTTON_LABEL_TOOLBAR)} />,
+        <IconLabelButton label={SAVE_BUTTON_LABEL_TOOLBAR} iconName={SAVE_PLAYER_BUTTON_ICON} onClick={onSave} isDisabled={isButtonDisabled(SAVE_BUTTON_LABEL_TOOLBAR)} />,
         <ConfirmationDialog
             content={DELETE_CONFIRMATION_MESSAGE}
             confirmButtonLabel={DELETE_BUTTON_LABEL}

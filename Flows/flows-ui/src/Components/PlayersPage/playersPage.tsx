@@ -4,12 +4,12 @@ import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { NavigateFunction, useNavigate, useOutletContext } from "react-router-dom";
 import { JSX } from "react/jsx-runtime";
-import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PROJECT_ADD_SUCCESS_MESSAGE, PROJECT_DELETE_DEFAULT_ERROR_MESSAGE, PROJECT_INFO_NAVIGATION_PATH, PROJECT_PAGE_TOASTER_ID, PROJECTS_NAVIGATION_PATH, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
+import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PLAYER_ADD_SUCCESS_MESSAGE, PLAYER_DELETE_DEFAULT_ERROR_MESSAGE, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, PLAYERS_PAGE_TOASTER_ID, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { ADD_BUTTON_ICON, DELETE_BUTTON_ICON, EDIT_BUTTON_ICON } from "../../Library/styleConstants";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
-import { IProject } from "../../Models/IProject";
+import { IPlayer } from "../../Models/IPlayer";
 import { IUser } from "../../Models/IUser";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
@@ -17,24 +17,24 @@ import { IServices } from "../../Services/ServicesContext/servicesContext.types"
 import { AddProjectPopup } from "../AddProjectPopup/addProjectPopup";
 import { ConfirmationDialog } from "../ConfirmationDialog/confirmationDialog";
 import { IconLabelButton } from "../IconLabelButton/iconLabelButton";
-import ProjectsList from "../ProjectsList/projectsList";
 import { ToolBar } from "../ToolBar/toolBar";
-import { elementsContainerClassName } from "./projectsPage.style";
+import PlayersList from "../PlayersList/playersList";
+import { elementsContainerClassName } from "./playersPage.style";
 
-export const ProjectsPage = (): JSX.Element => {
-	const toasterId: string = useId(PROJECT_PAGE_TOASTER_ID);
+export const PlayersPage = (): JSX.Element => {
+	const toasterId: string = useId(PLAYERS_PAGE_TOASTER_ID);
 	const { dispatchToast } = useToastController(toasterId);
 
 	const queryClient: QueryClient = useQueryClient();
 	const context: IServices = useServicesContext();
 	const currentUser: IUser = useOutletContext();
 
-	const [selectedProjects, setSelectedProjects] = useState<IProject[]>([]);
-	const [selectedProject, setSelectedProject] = useState<IProject>(selectedProjects[0]);
+	const [selectedPlayers, setSelectedPlayers] = useState<IPlayer[]>([]);
+	const [selectedPlayer, setSelectedPlayer] = useState<IPlayer>(selectedPlayers[0]);
 	const [isAddPopupOpen, setIsAddPopupOpen] = useState<boolean>(false);
 	const [shouldClearSelection, setShouldClearSelection] = useState<boolean>(false);
 
-	const { data: projects = [], queryKey: getProjectsQueryKey, isLoading, error } = useFetchQuery(context.projectsService.GetAll());
+	const { data: players = [], queryKey: getPlayersQueryKey, isLoading, error } = useFetchQuery(context.playersService.GetAll());
 
 	const navigate: NavigateFunction = useNavigate();
 
@@ -50,11 +50,11 @@ export const ProjectsPage = (): JSX.Element => {
 		});
 	}, [error]);
 
-	const projectsDeleteMutation: UseMutationResult<void, AxiosError<string, any>, string[], unknown> = useMutation({
-		...context.projectsService.BulkDelete(),
+	const playersDeleteMutation: UseMutationResult<void, AxiosError<string, any>, string[], unknown> = useMutation({
+		...context.playersService.BulkDelete(),
 		onSuccess: (): void => {
 			queryClient.invalidateQueries({
-				queryKey: getProjectsQueryKey
+				queryKey: getPlayersQueryKey
 			});
 		},
 		onError: (error: AxiosError<string>): void => {
@@ -63,7 +63,7 @@ export const ProjectsPage = (): JSX.Element => {
 			notifyMessage({
 				intent: ToastIntentValues.Error,
 				title: ERROR_TITLE,
-				messages: [errorMessage ?? PROJECT_DELETE_DEFAULT_ERROR_MESSAGE],
+				messages: [errorMessage ?? PLAYER_DELETE_DEFAULT_ERROR_MESSAGE],
 				dispatchToast: dispatchToast
 			});
 		}
@@ -73,30 +73,30 @@ export const ProjectsPage = (): JSX.Element => {
 		setIsAddPopupOpen(!isAddPopupOpen);
 	};
 
-	const onAddProject = (): void => {
+	const onAddPlayer = (): void => {
 		toggleAddPopup();
 
 		notifyMessage({
 			intent: ToastIntentValues.Success,
-			title: PROJECT_ADD_SUCCESS_MESSAGE,
+			title: PLAYER_ADD_SUCCESS_MESSAGE,
 			messages: [],
 			dispatchToast: dispatchToast
 		});
 	};
 
 	const onSelectionChange = (selectedItemsIds: Set<TableRowId>): void => {
-		const selectedProjectFromList: IProject[] = (projects ?? []).filter((project: IProject): boolean => selectedItemsIds.has(project.ProjectUid));
-		setSelectedProjects(selectedProjectFromList);
-		setSelectedProject(selectedProjectFromList[0]);
+		const selectedPlayerFromList: IPlayer[] = (players ?? []).filter((player: IPlayer): boolean => selectedItemsIds.has(player.PlayerUid));
+		setSelectedPlayers(selectedPlayerFromList);
+		setSelectedPlayer(selectedPlayerFromList[0]);
 		setShouldClearSelection(false);
 	};
 
 	const onEdit = (): void => {
-		navigate(`${PROJECTS_NAVIGATION_PATH}${PROJECT_INFO_NAVIGATION_PATH}/${selectedProject.ProjectUid}`);
+		navigate(`${PLAYERS_NAVIGATION_PATH}${PLAYER_INFO_NAVIGATION_PATH}/${selectedPlayer.PlayerUid}`);
 	};
 
 	const handleDelete = async (): Promise<void> => {
-		projectsDeleteMutation.mutate(selectedProjects.map((selectedProject: IProject): string => selectedProject.ProjectUid));
+		playersDeleteMutation.mutate(selectedPlayers.map((selectedProject: IPlayer): string => selectedProject.PlayerUid));
 		setShouldClearSelection(true);
 	};
 
@@ -105,9 +105,9 @@ export const ProjectsPage = (): JSX.Element => {
 			case ADD_BUTTON_LABEL:
 				return currentUser.Role !== Role.Administrator;
 			case EDIT_BUTTON_LABEL:
-				return selectedProjects.length !== 1;
+				return selectedPlayers.length !== 1;
 			case DELETE_BUTTON_LABEL:
-				return selectedProjects.length === 0 || currentUser.Role !== Role.Administrator;
+				return selectedPlayers.length === 0 || currentUser.Role !== Role.Administrator;
 			default:
 				return true;
 		};
@@ -132,10 +132,10 @@ export const ProjectsPage = (): JSX.Element => {
 				position={TOAST_POSITION}
 				timeout={TOAST_TIMEOUT_VALUE}
 			/>
-			<Title2>Projects</Title2>
+			<Title2>Players</Title2>
 			<ToolBar items={toolbarButtons}></ToolBar>
-			<ProjectsList
-				projects={projects}
+			<PlayersList
+				players={players}
 				isLoading={isLoading}
 				onSelectionChange={onSelectionChange}
 				shouldClearSelection={shouldClearSelection}
@@ -143,8 +143,8 @@ export const ProjectsPage = (): JSX.Element => {
 			{isAddPopupOpen &&
 				<AddProjectPopup
 					onClose={toggleAddPopup}
-					onSuccess={onAddProject}
-					loadQueryKey={getProjectsQueryKey}
+					onSuccess={onAddPlayer}
+					loadQueryKey={getPlayersQueryKey}
 				/>
 			}
 		</div>

@@ -1,10 +1,10 @@
 import { IFieldsWithValue } from "./IFieldsWithValue";
-import { IProject } from "./IProject";
+import { IPlayer } from "./IPlayer";
 import { IStage } from "./IStage";
 import { IUser } from "./IUser";
 
 export interface IEditProjectData {
-    Project: IProject;
+    Project: IPlayer;
     Members: IUser[];
     Owners: IUser[];
     Stages: IStage[];

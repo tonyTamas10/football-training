@@ -1,7 +1,7 @@
 import { Body1, Button, Card, CardHeader, Tooltip } from "@fluentui/react-components";
 import * as icons from "@fluentui/react-icons";
 import { FC, Fragment, useEffect, useState } from "react";
-import { LOAD_PROJECT_STAGE_INFO_MESSAGE, MAX_NUMBER_OF_STAGES_SHOWN, MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE, MAX_TOOLTIP_DESCRIPTION_LENGTH, MORE_ICON_NAME, PROJECT_STAGES_INFO_SPINNER_SIZE, PROJECTSTAGE_INFO_TOOLTIP_RELATIONSHIP, TOOLTIP_ELLIPSIS, TOOLTIP_STAGE_SEPARATOR } from "../../Library/constants";
+import { LOAD_PLAYER_STAGE_INFO_MESSAGE, MAX_NUMBER_OF_STAGES_SHOWN, MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE, MAX_TOOLTIP_DESCRIPTION_LENGTH, MORE_ICON_NAME, PLAYER_STAGES_INFO_SPINNER_SIZE, PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP, TOOLTIP_ELLIPSIS, TOOLTIP_STAGE_SEPARATOR } from "../../Library/constants";
 import { BUTTON_APPEARANCE_TRANSPARENT_STYLE } from "../../Library/styleConstants";
 import { IStage } from "../../Models/IStage";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
@@ -15,16 +15,6 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
     const [stagesAfterCurrent, setStagesAfterCurrent] = useState<IStage[]>([]);
     const [stagesShownBeforeCurrent, setStagesShownBeforeCurrent] = useState<IStage[]>([]);
     const [stagesShownAfterCurrent, setStagesShownAfterCurrent] = useState<IStage[]>([]);
-
-    useEffect((): void => {
-        if (props.project) {
-            const beforeCurrent: IStage[] = props.stages!.filter((stage: IStage): boolean => stage.Order < props.project!.CurrentStage.Order);
-            setStagesBeforeCurrent([...beforeCurrent]);
-
-            const afterCurrent: IStage[] = props.stages!.filter((stage: IStage): boolean => stage.Order > props.project!.CurrentStage.Order);
-            setStagesAfterCurrent([...afterCurrent]);
-        }
-    }, [props.stages, props.project?.CurrentStage]);
 
     useEffect((): void => {
         if (stagesBeforeCurrent.length < MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE) {
@@ -53,7 +43,7 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
                                 ? stage.Description
                                 : stage.Description.substring(0, MAX_TOOLTIP_DESCRIPTION_LENGTH) + TOOLTIP_ELLIPSIS
                             }
-                            relationship={PROJECTSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                            relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
                         >
                             <Card
                                 key={stage.StageUid}
@@ -99,14 +89,14 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
         <div className={stageCardContainerClassName}>
             {props.isLoading
                 ?
-                <LoadingSpinner message={LOAD_PROJECT_STAGE_INFO_MESSAGE} size={PROJECT_STAGES_INFO_SPINNER_SIZE}/>
+                <LoadingSpinner message={LOAD_PLAYER_STAGE_INFO_MESSAGE} size={PLAYER_STAGES_INFO_SPINNER_SIZE}/>
                 :
                 <Fragment>
                     {
                         stagesBeforeCurrent.length - stagesShownBeforeCurrent.length > 0 && 
                             <Tooltip
                                 content={renderHiddenStagesToolTip(stagesBeforeCurrent.slice(0, stagesBeforeCurrent.length - stagesShownBeforeCurrent.length))}
-                                relationship={PROJECTSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                                relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
                             >
                                 <Button
                                     appearance={BUTTON_APPEARANCE_TRANSPARENT_STYLE}
@@ -115,12 +105,12 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
                             </Tooltip>
                     }
                     {renderStagesCards(stagesShownBeforeCurrent)}
-                    {renderStagesCards(props.project? props.project.CurrentStage : [])}
+                    {renderStagesCards([])}
                     {renderStagesCards(stagesShownAfterCurrent)}
                     {stagesAfterCurrent.length - stagesShownAfterCurrent.length > 0 && (
                         <Tooltip
                             content={renderHiddenStagesToolTip(stagesAfterCurrent.slice(stagesShownAfterCurrent.length))}
-                            relationship={PROJECTSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                            relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
                         >
                             <Button
                                 appearance={BUTTON_APPEARANCE_TRANSPARENT_STYLE}

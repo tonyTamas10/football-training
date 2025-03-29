@@ -3,7 +3,7 @@ import { Board20Filled, Board20Regular, DataArea20Filled, DataArea20Regular, Flu
 import { NavDrawer, NavDrawerHeader, NavItem } from "@fluentui/react-nav-preview";
 import { Fragment, MouseEvent, useCallback, useState } from "react";
 import { Location, NavigateFunction, useLocation, useNavigate } from "react-router-dom";
-import { CHARTS_BUTTON_NAVBAR, CHARTS_BUTTON_VALUE, CHARTS_NAVIGATION_PATH, FIELDS_BUTTON_NAVBAR, FIELDS_BUTTON_VALUE, FIELDS_NAVIGATION_PATH, PROJECTS_BUTTON_NAVBAR, PROJECTS_BUTTON_VALUE, PROJECTS_NAVIGATION_PATH, STAGES_BUTTON_NAVBAR, STAGES_BUTTON_VALUE, STAGES_NAVIGATION_PATH, USERS_BUTTON_NAVBAR, USERS_BUTTON_VALUE, USERS_NAVIGATION_PATH } from '../../Library/constants';
+import { CHARTS_BUTTON_NAVBAR, CHARTS_BUTTON_VALUE, CHARTS_NAVIGATION_PATH, FIELDS_BUTTON_NAVBAR, FIELDS_BUTTON_VALUE, FIELDS_NAVIGATION_PATH, PLAYERS_BUTTON_NAVBAR, PLAYERS_BUTTON_VALUE, PLAYERS_NAVIGATION_PATH, STAGES_BUTTON_NAVBAR, STAGES_BUTTON_VALUE, STAGES_NAVIGATION_PATH, USERS_BUTTON_NAVBAR, USERS_BUTTON_VALUE, USERS_NAVIGATION_PATH } from '../../Library/constants';
 import { Role } from '../../Library/Enums/Role';
 import { NAVWDRAWER_TYPE, TOOLTIP_RELATIONSHIP } from '../../Library/styleConstants';
 import { hamburgerButtonClassName, iconsClassName, useNavBarStylesClassName } from '../NavBar/navBar.styles';
@@ -34,10 +34,10 @@ const navBarButtons: IButton[] = [
 	},
 	{
 		icon: <Projects className={iconsClassName} />,
-		value: PROJECTS_BUTTON_VALUE,
-		label: PROJECTS_BUTTON_NAVBAR,
+		value: PLAYERS_BUTTON_VALUE,
+		label: PLAYERS_BUTTON_NAVBAR,
 		roles: [Role.Administrator, Role.StaffMember, Role.Coach],
-		path: PROJECTS_NAVIGATION_PATH
+		path: PLAYERS_NAVIGATION_PATH
 
 	},
 	{

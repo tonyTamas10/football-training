@@ -1,8 +1,8 @@
 import { TableRowId } from "@fluentui/react-components";
-import { IProject } from "../../Models/IProject";
+import { IPlayer } from "../../Models/IPlayer";
 
-export interface IProjectsListProps {
-	projects: IProject[];
+export interface IPlayersListProps {
+	players: IPlayer[];
 	isLoading: boolean;
 	onSelectionChange: (selectedItems: Set<TableRowId>) => void;
 	shouldClearSelection: boolean;

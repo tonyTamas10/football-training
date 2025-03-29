@@ -1,12 +1,11 @@
 import { createBrowserRouter, RouteObject } from "react-router-dom";
-import { ACCESS_DENIED_NAVIGATION_PATH, CHARTS_NAVIGATION_PATH, FIELDS_NAVIGATION_PATH, PROJECT_INFO_NAVIGATION_PATH, PROJECTS_NAVIGATION_PATH, STAGES_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
+import { ACCESS_DENIED_NAVIGATION_PATH, FIELDS_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, STAGES_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { AccessDeniedPage } from "../AccessDeniedPage/accessDeniedPage";
-import { ChartsPage } from "../ChartsPage/chartsPage";
 import { EditProjectPage } from "../EditProjectPage/editProjectPage";
 import { FieldsPage } from "../FieldsPage/fieldsPage";
 import { LandingPage } from "../LandingPage/landingPage";
-import { ProjectsPage } from "../ProjectsPage/projectsPage";
+import { PlayersPage } from "../PlayersPage/playersPage";
 import { RoleGuard } from "../RoleGuard/roleGuard";
 import { Root } from "../Root/root";
 import { StagesPage } from "../Stage/stagesPage";
@@ -28,9 +27,9 @@ const routes: RouteObject[] = [
                     </RoleGuard>,
             },
             {
-                path: PROJECTS_NAVIGATION_PATH, element:
+                path: PLAYERS_NAVIGATION_PATH, element:
                     <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
-                        <ProjectsPage />
+                        <PlayersPage />
                     </RoleGuard>
             },
             {
@@ -52,18 +51,11 @@ const routes: RouteObject[] = [
                     </RoleGuard>
             },
             {
-                path: `${PROJECTS_NAVIGATION_PATH}${PROJECT_INFO_NAVIGATION_PATH}/:projectUid`, element:
+                path: `${PLAYERS_NAVIGATION_PATH}${PLAYER_INFO_NAVIGATION_PATH}/:playerUid`, element:
                     <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
                         <EditProjectPage />
                     </RoleGuard>
             },
-            {
-                path: CHARTS_NAVIGATION_PATH, element:
-                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
-                        <ChartsPage />
-                    </RoleGuard>
-            },
-
         ]
     },
     {

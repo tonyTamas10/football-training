@@ -1,7 +1,7 @@
 import { IFieldsWithValue } from "./IFieldsWithValue";
-import { IProject } from "./IProject";
+import { IPlayer } from "./IPlayer";
 
 export interface IUpdateProjectOrFieldValues {
-    Project?: IProject;
+    Project?: IPlayer;
     FieldValues?: IFieldsWithValue[]; 
 };

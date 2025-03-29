@@ -2,14 +2,14 @@ import { Avatar, DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridH
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { ColumnType } from "../../Library/Enums/ColumnType";
-import { getTableColumns, statusToString } from "../../Library/Utils/listColumnUtils";
+import { getTableColumns } from "../../Library/Utils/listColumnUtils";
 import { CURRENT_STAGE_COLUMN_ID, CURRENT_STAGE_TABLE_HEADER, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, END_DATE_COLUMN_ID, END_DATE_TABLE_HEADER, MEMBERS_COLUMN_ID, MEMBERS_TABLE_HEADER, NAME_HEADER, NAME_HEADER_ID, OWNER_COLUMN_ID, OWNER_TABLE_HEADER, START_DATE_COLUMN_ID, START_DATE_TABLE_HEADER, STATUS_COLUMN_ID, STATUS_TABLE_HEADER } from "../../Library/constants";
 import { DATA_GRID_FOCUS_MODE, DATA_GRID_SELECTION_MODE, dataGridRowSelectionCell } from "../../Library/styleConstants";
 import { IColumnData, ItemModel } from "../../Library/types";
-import { IProject } from "../../Models/IProject";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
-import { columnSizingOptions, tableContainerClassName } from "./projectsList.styles";
-import { IProjectsListProps } from "./projectsList.types";
+import { columnSizingOptions, tableContainerClassName } from "./playersList.styles";
+import { IPlayer } from "../../Models/IPlayer";
+import { IPlayersListProps } from "./playersList.types";
 
 const columnArray: IColumnData[] = [
 	{
@@ -17,40 +17,38 @@ const columnArray: IColumnData[] = [
 		name: NAME_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
-		getValue: (item: ItemModel): string => (item as IProject).Name
+		getValue: (item: ItemModel): string => (item as IPlayer).Name
 	},
 	{
 		columnId: DESCRIPTION_HEADER_ID,
 		name: DESCRIPTION_HEADER,
 		type: ColumnType.String,
 		isSortable: false,
-		getValue: (item: ItemModel): string => (item as IProject).Description ?? '',
+		getValue: (item: ItemModel): string => '',
 	},
 	{
 		columnId: START_DATE_COLUMN_ID,
 		name: START_DATE_TABLE_HEADER,
 		type: ColumnType.Date,
 		isSortable: true,
-		getValue: (item: ItemModel): Date => new Date((item as IProject).StartDate)
+		getValue: (item: ItemModel): Date => new Date()
 	},
 	{
 		columnId: END_DATE_COLUMN_ID,
 		name: END_DATE_TABLE_HEADER,
 		type: ColumnType.Date,
 		isSortable: true,
-		getValue: (item: ItemModel): Date => new Date((item as IProject).EndDate)
+		getValue: (item: ItemModel): Date => new Date()
 	},
 	{
 		columnId: OWNER_COLUMN_ID,
 		name: OWNER_TABLE_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
-		getValue: (item: ItemModel): string => (item as IProject)?.Owner?.Name ?? "",
+		getValue: (item: ItemModel): string => "",
 		media: (item: ItemModel): Slot<"span"> => {
-			const project = item as IProject;
-			return project?.Owner
-				? <Avatar aria-label={project.Owner.Name} name={project.Owner.Name} />
-				: "";
+			const project = item as IPlayer;
+			return "";
 		}
 	},
 	{
@@ -58,26 +56,26 @@ const columnArray: IColumnData[] = [
 		name: MEMBERS_TABLE_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
-		getValue: (item: ItemModel): string => (item as IProject).Members.map(({ Name }) => Name).join(", ")
+		getValue: (item: ItemModel): string => ""
 	},
 	{
 		columnId: CURRENT_STAGE_COLUMN_ID,
 		name: CURRENT_STAGE_TABLE_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
-		getValue: (item: ItemModel): string => (item as IProject).CurrentStage.Name
+		getValue: (item: ItemModel): string => ""
 	},
 	{
 		columnId: STATUS_COLUMN_ID,
 		name: STATUS_TABLE_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
-		getValue: (item: ItemModel): string => statusToString((item as IProject).Status)
+		getValue: (item: ItemModel): string => ""
 	}
 ];
 
-const ProjectsList: React.FC<IProjectsListProps> = (props: IProjectsListProps): JSX.Element => {
-	const columns: TableColumnDefinition<IProject>[] = getTableColumns(columnArray);
+const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX.Element => {
+	const columns: TableColumnDefinition<IPlayer>[] = getTableColumns(columnArray);
 
 	const [selectedItemsIds, setSelectedItemsIds] = useState<Set<TableRowId>>(new Set<TableRowId>());
 
@@ -99,12 +97,12 @@ const ProjectsList: React.FC<IProjectsListProps> = (props: IProjectsListProps): 
 				props.isLoading
 					? <LoadingSpinner />
 					: <DataGrid
-						items={props.projects}
+						items={props.players}
 						onSelectionChange={onSelectionChange}
 						columns={columns}
 						sortable
 						selectionMode={DATA_GRID_SELECTION_MODE}
-						getRowId={(project: IProject): string => project.ProjectUid}
+						getRowId={(player: IPlayer): string => player.PlayerUid}
 						focusMode={DATA_GRID_FOCUS_MODE}
 						selectedItems={selectedItemsIds}
 						columnSizingOptions={columnSizingOptions}
@@ -120,10 +118,10 @@ const ProjectsList: React.FC<IProjectsListProps> = (props: IProjectsListProps): 
 								)}
 							</DataGridRow>
 						</DataGridHeader>
-						<DataGridBody<IProject>>
-							{({ item, rowId }: { item: IProject; rowId: string | number; }) => (
-								<DataGridRow<IProject> key={rowId} selectionCell={dataGridRowSelectionCell}>
-									{({ renderCell }: { renderCell: (item: IProject) => React.ReactNode; }) => (
+						<DataGridBody<IPlayer>>
+							{({ item, rowId }: { item: IPlayer; rowId: string | number; }) => (
+								<DataGridRow<IPlayer> key={rowId} selectionCell={dataGridRowSelectionCell}>
+									{({ renderCell }: { renderCell: (item: IPlayer) => React.ReactNode; }) => (
 										<DataGridCell>{renderCell(item)}</DataGridCell>
 									)}
 								</DataGridRow>
@@ -136,4 +134,4 @@ const ProjectsList: React.FC<IProjectsListProps> = (props: IProjectsListProps): 
 	);
 };
 
-export default ProjectsList;
+export default PlayersList;

@@ -1,8 +1,8 @@
-import { IProject } from "../../Models/IProject";
+import { IPlayer } from "../../Models/IPlayer";
 import { IStage } from "../../Models/IStage";
 
 export interface IProjectStageInfoProps {
-    project: IProject | undefined;
+    project: IPlayer | undefined;
     stages: IStage[] | undefined;
     isLoading: boolean;
 };
