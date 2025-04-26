@@ -3,7 +3,7 @@ import { Context, createContext, useContext } from "react";
 import { UNDEFINED_CONTEXT_ERROR_MESSAGE } from "../../Library/constants";
 import { FieldsService } from "../fieldsService";
 import { PlayersService } from "../playersService";
-import { StagesService } from "../stagesService";
+import { TrainingsService } from "../trainingsService";
 import { UsersService } from "../usersService";
 import { IServices, IServicesProviderProps } from "./servicesContext.types";
 
@@ -11,13 +11,13 @@ const queryClient: QueryClient = new QueryClient();
 const playersService: PlayersService = new PlayersService();
 const fieldsService: FieldsService = new FieldsService();
 const usersService: UsersService = new UsersService();
-const stagesService: StagesService = new StagesService();
+const trainingsService: TrainingsService = new TrainingsService();
 
 const services: IServices = {
     fieldsService: fieldsService,
     playersService: playersService,
     usersService: usersService,
-    stagesService: stagesService
+    trainingsService: trainingsService
 };
 
 const ServicesContext: Context<IServices | undefined> = createContext<IServices | undefined>(undefined);

@@ -1,11 +1,11 @@
 import { FluentProvider } from "@fluentui/react-components";
 import { Outlet } from "react-router-dom";
-import { FLOWS_TITLE } from "../../Library/constants";
-import { TopBar } from "../TopBar/topBar";
-import { containerClassName, navbarContainerClassName, navbarTheme, topBarPageContainerClassName } from "./root.styles";
+import { TEAM_NAME } from "../../Library/constants";
 import { useCurrentUserContext } from "../CurrentUserContext/currentUserContext";
 import { ICurrentUser } from "../CurrentUserContext/currentUserContext.types";
 import { NavBar } from "../NavBar/navBar";
+import { TopBar } from "../TopBar/topBar";
+import { containerClassName, navbarContainerClassName, navbarTheme, topBarPageContainerClassName } from "./root.styles";
 
 export const Root = (): JSX.Element => {
     const context: ICurrentUser = useCurrentUserContext();
@@ -18,7 +18,7 @@ export const Root = (): JSX.Element => {
                 </FluentProvider>
             </div>
             <div className={topBarPageContainerClassName}>
-                <TopBar title={FLOWS_TITLE} currentUser={context.currentUser!} />
+                <TopBar title={TEAM_NAME} currentUser={context.currentUser!} />
                 <Outlet context={context.currentUser} />
             </div>
         </div>

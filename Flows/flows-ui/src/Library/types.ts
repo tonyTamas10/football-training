@@ -1,12 +1,12 @@
 import { Slot } from "@fluentui/react-components";
 import { IField } from "../Models/IField";
-import { IStage } from "../Models/IStage";
+import { IPlayer } from "../Models/IPlayer";
+import { ITraining } from "../Models/ITraining";
 import { IUser } from "../Models/IUser";
 import { ColumnType } from "./Enums/ColumnType";
 import { FieldType } from "./Enums/FieldType";
-import { IPlayer } from "../Models/IPlayer";
 
-export type ItemModel = IUser | IStage | IPlayer | IField;
+export type ItemModel = IUser | ITraining | IPlayer | IField;
 
 export interface IColumnData {
     name: string;

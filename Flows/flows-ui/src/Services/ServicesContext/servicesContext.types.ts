@@ -1,12 +1,12 @@
 import { FieldsService } from "../fieldsService";
 import { PlayersService } from "../playersService";
-import { StagesService } from "../stagesService";
+import { TrainingsService } from "../trainingsService";
 import { UsersService } from "../usersService";
 
 export interface IServices {
     fieldsService: FieldsService;
     usersService: UsersService;
-    stagesService: StagesService
+    trainingsService: TrainingsService
     playersService: PlayersService;
 };
 

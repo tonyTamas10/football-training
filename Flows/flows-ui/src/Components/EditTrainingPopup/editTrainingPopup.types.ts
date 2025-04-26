@@ -1,9 +1,9 @@
 import { QueryKey } from "@tanstack/react-query";
-import { IStage } from "../../Models/IStage";
+import { ITraining } from "../../Models/ITraining";
 
-export interface IStagePopupProps {
+export interface ITrainingPopupProps {
     onClose: () => void;
-    currentStage?: IStage;
+    currentTraining?: ITraining;
     queryKey: QueryKey;
     onSaveSuccess: () => void;
 };

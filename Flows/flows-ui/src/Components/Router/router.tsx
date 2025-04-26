@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouteObject } from "react-router-dom";
-import { ACCESS_DENIED_NAVIGATION_PATH, FIELDS_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, STAGES_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
+import { ACCESS_DENIED_NAVIGATION_PATH, FIELDS_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, TRAININGS_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { AccessDeniedPage } from "../AccessDeniedPage/accessDeniedPage";
 import { EditProjectPage } from "../EditProjectPage/editProjectPage";
@@ -8,7 +8,7 @@ import { LandingPage } from "../LandingPage/landingPage";
 import { PlayersPage } from "../PlayersPage/playersPage";
 import { RoleGuard } from "../RoleGuard/roleGuard";
 import { Root } from "../Root/root";
-import { StagesPage } from "../Stage/stagesPage";
+import { TrainingsPage } from "../Trainings/trainingsPage";
 import { UsersPage } from "../UsersPage/usersPage";
 
 const routes: RouteObject[] = [
@@ -33,9 +33,9 @@ const routes: RouteObject[] = [
                     </RoleGuard>
             },
             {
-                path: STAGES_NAVIGATION_PATH, element:
+                path: TRAININGS_NAVIGATION_PATH, element:
                     <RoleGuard acceptedRoles={[Role.Administrator]}>
-                        <StagesPage />
+                        <TrainingsPage />
                     </RoleGuard>
             },
             {

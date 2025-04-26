@@ -1,9 +1,9 @@
 import { TableRowId } from "@fluentui/react-components";
-import { IStage } from "../../Models/IStage";
+import { ITraining } from "../../Models/ITraining";
 
-export interface IStagesListProps {
+export interface ITrainingsListProps {
     shouldClearSelection: boolean;
-    stages: IStage[];
+    trainings: ITraining[];
     isLoading: boolean;
     onSelectionChange: (selectedItems: Set<TableRowId>) => void;
 };

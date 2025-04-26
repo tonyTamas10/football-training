@@ -1,7 +1,7 @@
 import { Body1, Button, Card, CardHeader, Tooltip } from "@fluentui/react-components";
 import * as icons from "@fluentui/react-icons";
 import { FC, Fragment, useEffect, useState } from "react";
-import { LOAD_PLAYER_STAGE_INFO_MESSAGE, MAX_NUMBER_OF_STAGES_SHOWN, MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE, MAX_TOOLTIP_DESCRIPTION_LENGTH, MORE_ICON_NAME, PLAYER_STAGES_INFO_SPINNER_SIZE, PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP, TOOLTIP_ELLIPSIS, TOOLTIP_STAGE_SEPARATOR } from "../../Library/constants";
+import { LOAD_PLAYER_TRAINING_INFO_MESSAGE, MAX_NUMBER_OF_TRAININGS_SHOWN, MAX_NUMBER_OF_TRAININGS_SHOWN_ON_ONE_SIDE, MAX_TOOLTIP_DESCRIPTION_LENGTH, MORE_ICON_NAME, PLAYER_TRAININGS_INFO_SPINNER_SIZE, PLAYERTRAINING_INFO_TOOLTIP_RELATIONSHIP, TOOLTIP_ELLIPSIS, TOOLTIP_TRAINING_SEPARATOR } from "../../Library/constants";
 import { BUTTON_APPEARANCE_TRANSPARENT_STYLE } from "../../Library/styleConstants";
 import { IStage } from "../../Models/IStage";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
@@ -17,15 +17,15 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
     const [stagesShownAfterCurrent, setStagesShownAfterCurrent] = useState<IStage[]>([]);
 
     useEffect((): void => {
-        if (stagesBeforeCurrent.length < MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE) {
+        if (stagesBeforeCurrent.length < MAX_NUMBER_OF_TRAININGS_SHOWN_ON_ONE_SIDE) {
             setStagesShownBeforeCurrent([...stagesBeforeCurrent]);
-            setStagesShownAfterCurrent(stagesAfterCurrent.slice(0, MAX_NUMBER_OF_STAGES_SHOWN - 1 - stagesBeforeCurrent.length));
-        } else if (stagesAfterCurrent.length < MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE) {
+            setStagesShownAfterCurrent(stagesAfterCurrent.slice(0, MAX_NUMBER_OF_TRAININGS_SHOWN - 1 - stagesBeforeCurrent.length));
+        } else if (stagesAfterCurrent.length < MAX_NUMBER_OF_TRAININGS_SHOWN_ON_ONE_SIDE) {
             setStagesShownAfterCurrent(stagesAfterCurrent);
-            setStagesShownBeforeCurrent(stagesBeforeCurrent.slice(-(MAX_NUMBER_OF_STAGES_SHOWN - 1 - stagesAfterCurrent.length)));
+            setStagesShownBeforeCurrent(stagesBeforeCurrent.slice(-(MAX_NUMBER_OF_TRAININGS_SHOWN - 1 - stagesAfterCurrent.length)));
         } else {
-            setStagesShownBeforeCurrent(stagesBeforeCurrent.slice(-MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE));
-            setStagesShownAfterCurrent(stagesAfterCurrent.slice(0, MAX_NUMBER_OF_STAGES_SHOWN_ON_ONE_SIDE));
+            setStagesShownBeforeCurrent(stagesBeforeCurrent.slice(-MAX_NUMBER_OF_TRAININGS_SHOWN_ON_ONE_SIDE));
+            setStagesShownAfterCurrent(stagesAfterCurrent.slice(0, MAX_NUMBER_OF_TRAININGS_SHOWN_ON_ONE_SIDE));
         }
     }, [stagesBeforeCurrent, stagesAfterCurrent]);
 
@@ -43,7 +43,7 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
                                 ? stage.Description
                                 : stage.Description.substring(0, MAX_TOOLTIP_DESCRIPTION_LENGTH) + TOOLTIP_ELLIPSIS
                             }
-                            relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                            relationship={PLAYERTRAINING_INFO_TOOLTIP_RELATIONSHIP}
                         >
                             <Card
                                 key={stage.StageUid}
@@ -82,21 +82,21 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
     const renderHiddenStagesToolTip = (hiddenStages: IStage[]): string => {
         return hiddenStages
             .map((stage: IStage): string => stage.Name)
-            .join(TOOLTIP_STAGE_SEPARATOR);
+            .join(TOOLTIP_TRAINING_SEPARATOR);
     };
 
     return (
         <div className={stageCardContainerClassName}>
             {props.isLoading
                 ?
-                <LoadingSpinner message={LOAD_PLAYER_STAGE_INFO_MESSAGE} size={PLAYER_STAGES_INFO_SPINNER_SIZE}/>
+                <LoadingSpinner message={LOAD_PLAYER_TRAINING_INFO_MESSAGE} size={PLAYER_TRAININGS_INFO_SPINNER_SIZE}/>
                 :
                 <Fragment>
                     {
                         stagesBeforeCurrent.length - stagesShownBeforeCurrent.length > 0 && 
                             <Tooltip
                                 content={renderHiddenStagesToolTip(stagesBeforeCurrent.slice(0, stagesBeforeCurrent.length - stagesShownBeforeCurrent.length))}
-                                relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                                relationship={PLAYERTRAINING_INFO_TOOLTIP_RELATIONSHIP}
                             >
                                 <Button
                                     appearance={BUTTON_APPEARANCE_TRANSPARENT_STYLE}
@@ -110,7 +110,7 @@ export const ProjectStageInfo = (props: IProjectStageInfoProps): JSX.Element => 
                     {stagesAfterCurrent.length - stagesShownAfterCurrent.length > 0 && (
                         <Tooltip
                             content={renderHiddenStagesToolTip(stagesAfterCurrent.slice(stagesShownAfterCurrent.length))}
-                            relationship={PLAYERSTAGE_INFO_TOOLTIP_RELATIONSHIP}
+                            relationship={PLAYERTRAINING_INFO_TOOLTIP_RELATIONSHIP}
                         >
                             <Button
                                 appearance={BUTTON_APPEARANCE_TRANSPARENT_STYLE}

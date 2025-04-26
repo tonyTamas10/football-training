@@ -15,6 +15,8 @@ namespace Flows.DAL.Models
 
         public string Description { get; set; }
 
+        public int Duration { get; set; }
+
         public TrainingType TrainingType { get; set; }
 
         public Position Position { get; set; }

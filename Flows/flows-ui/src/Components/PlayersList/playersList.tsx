@@ -3,7 +3,7 @@ import * as React from "react";
 import { useEffect, useState } from "react";
 import { ColumnType } from "../../Library/Enums/ColumnType";
 import { getTableColumns } from "../../Library/Utils/listColumnUtils";
-import { CURRENT_STAGE_COLUMN_ID, CURRENT_STAGE_TABLE_HEADER, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, END_DATE_COLUMN_ID, END_DATE_TABLE_HEADER, MEMBERS_COLUMN_ID, MEMBERS_TABLE_HEADER, NAME_HEADER, NAME_HEADER_ID, OWNER_COLUMN_ID, OWNER_TABLE_HEADER, START_DATE_COLUMN_ID, START_DATE_TABLE_HEADER, STATUS_COLUMN_ID, STATUS_TABLE_HEADER } from "../../Library/constants";
+import { CURRENT_TRAINING_COLUMN_ID, CURRENT_TRAINING_TABLE_HEADER, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, END_DATE_COLUMN_ID, END_DATE_TABLE_HEADER, MEMBERS_COLUMN_ID, MEMBERS_TABLE_HEADER, NAME_HEADER, NAME_HEADER_ID, OWNER_COLUMN_ID, OWNER_TABLE_HEADER, START_DATE_COLUMN_ID, START_DATE_TABLE_HEADER, STATUS_COLUMN_ID, STATUS_TABLE_HEADER } from "../../Library/constants";
 import { DATA_GRID_FOCUS_MODE, DATA_GRID_SELECTION_MODE, dataGridRowSelectionCell } from "../../Library/styleConstants";
 import { IColumnData, ItemModel } from "../../Library/types";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
@@ -59,8 +59,8 @@ const columnArray: IColumnData[] = [
 		getValue: (item: ItemModel): string => ""
 	},
 	{
-		columnId: CURRENT_STAGE_COLUMN_ID,
-		name: CURRENT_STAGE_TABLE_HEADER,
+		columnId: CURRENT_TRAINING_COLUMN_ID,
+		name: CURRENT_TRAINING_TABLE_HEADER,
 		type: ColumnType.String,
 		isSortable: true,
 		getValue: (item: ItemModel): string => ""
