@@ -1,17 +1,17 @@
 import { TagPickerOnOptionSelectData, Toaster, useId, useToastController } from "@fluentui/react-components";
-import { QueryClient, useMutation, UseMutationResult, useQueryClient } from "@tanstack/react-query";
-import { AxiosError } from "axios";
-import { FC, Fragment, ReactElement, useEffect, useState } from "react";
+import { QueryClient, useQueryClient } from "@tanstack/react-query";
+import { FC, ReactElement, useEffect, useState } from "react";
 import { NavigateFunction, useNavigate, useOutletContext, useParams } from "react-router-dom";
-import { ACCES_DENIED_ERROR_CODE, ACCESS_DENIED_NAVIGATION_PATH, APPROVE_BUTTON_ICON, APPROVE_BUTTON_LABEL, DATE_ERROR_TITLE, END_DATE_ERROR_MESSAGE, END_DATE_LATER_THAN_TODAY_ERROR_MESSAGE, ERROR_LENGTH_MESSAGE_PLAYER_NAME, ERROR_TITLE, LENGTH_ERROR_TITLE, LOAD_PLAYER_DEFAULT_ERROR_MESSAGE, MEMBERS_TABLE_HEADER, OWNER_TABLE_HEADER, PLAYER_UPDATE_SUCCESS_MESSAGE, REJECT_BUTTON_ICON, REJECT_BUTTON_LABEL, REQUIRED_FIELD_ERRORS_TITLE, REQUIRED_FIELD_NAME_MESSAGE, REQUIRED_FIELD_OWNER_MESSAGE, SAVE_PLAYER_BUTTON_ICON, SAVE_PLAYER_BUTTON_LABEL, SINGLE_LINE_TEXT_FIELD_MAX_LENGTH, START_DATE_ERROR_MESSAGE, SUBMIT_BUTTON_ICON, SUBMIT_BUTTON_LABEL, TOAST_POSITION, UPDATE_PLAYER_DEFAULT_ERROR_MESSAGE, UPDATE_PLAYER_PAGE_TOASTER_ID } from "../../Library/constants";
+import { ACCES_DENIED_ERROR_CODE, ACCESS_DENIED_NAVIGATION_PATH, APPROVE_BUTTON_ICON, APPROVE_BUTTON_LABEL, DATE_ERROR_TITLE, ERROR_TITLE, LENGTH_ERROR_TITLE, LOAD_PLAYER_DEFAULT_ERROR_MESSAGE, MEMBERS_TABLE_HEADER, OWNER_TABLE_HEADER, REJECT_BUTTON_ICON, REJECT_BUTTON_LABEL, REQUIRED_FIELD_ERRORS_TITLE, REQUIRED_FIELD_NAME_MESSAGE, SAVE_PLAYER_BUTTON_ICON, SAVE_PLAYER_BUTTON_LABEL, SUBMIT_BUTTON_ICON, SUBMIT_BUTTON_LABEL, TOAST_POSITION, UPDATE_PLAYER_PAGE_TOASTER_ID } from "../../Library/constants";
 import { ProjectStatus } from "../../Library/Enums/ProjectStatus";
 import { Role } from "../../Library/Enums/Role";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { getDate, isSameDate } from "../../Library/Utils/dateUtils";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
-import { IEditProjectData } from "../../Models/IEditProjectData";
+import { isNullUndefinedOrEmpty } from "../../Library/Utils/validationUtils";
+import { IEditPlayerData } from "../../Models/IEditProjectData";
 import { FieldValue, IFieldsWithValue } from "../../Models/IFieldsWithValue";
-import { IProjectStatusShallow } from "../../Models/IProjectStatusShallow";
+import { IPlayer } from "../../Models/IPlayer";
 import { IUpdateProjectOrFieldValues } from "../../Models/IUpdateProjectOrFieldValues";
 import { IUser } from "../../Models/IUser";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
@@ -21,10 +21,8 @@ import { IconLabelButton } from "../IconLabelButton/iconLabelButton";
 import { ProjectDetails } from "../ProjectDetails/projectDetails";
 import { ProjectStageInfo } from "../ProjectStageInfo/projectStageInfo";
 import { ToolBar } from "../ToolBar/toolBar";
-import { displayStatusClassName, editProjectContainerClassName, editProjectPageClassName, toolBarContainerClassName } from "./editProjectPage.style";
+import { editProjectContainerClassName, editProjectPageClassName, toolBarContainerClassName } from "./editProjectPage.style";
 import { IFieldDisabledState, InputDataTypes, IPageState, statusIconsList } from "./editProjectPage.types";
-import { isNullUndefinedOrEmpty } from "../../Library/Utils/validationUtils";
-import { IPlayer } from "../../Models/IPlayer";
 
 export const EditProjectPage = (): JSX.Element => {
     const { projectUid } = useParams();
@@ -50,7 +48,7 @@ export const EditProjectPage = (): JSX.Element => {
         isFieldsError: false
     });
 
-    const { data: projectData, queryKey, isLoading, isError, error } = useFetchQuery<IEditProjectData>(context.playersService.GetEditProject(projectUid!));
+    const { data: projectData, queryKey, isLoading, isError, error } = useFetchQuery<IEditPlayerData>(context.playersService.GetEditPlayer(projectUid!));
 
     useEffect((): void => {
         if (!error)

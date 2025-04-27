@@ -9,6 +9,7 @@ namespace Flows.DAL.Context
 
         private Lazy<UsersDAL> _usersDAL;
         private Lazy<TrainingsDAL> _trainingsDAL;
+        private Lazy<PlayersDAL> _playersDAL;
         #endregion Members
 
         #region Constructor
@@ -17,6 +18,7 @@ namespace Flows.DAL.Context
             _databaseContext = new Lazy<DatabaseContext>(() => new DatabaseContext());
             _usersDAL = new Lazy<UsersDAL>(() => new UsersDAL(_databaseContext.Value));
             _trainingsDAL = new Lazy<TrainingsDAL>(() => new TrainingsDAL(_databaseContext.Value));
+            _playersDAL = new Lazy<PlayersDAL>(() => new PlayersDAL(_databaseContext.Value));
         }
         #endregion Constructor
 
@@ -24,6 +26,7 @@ namespace Flows.DAL.Context
         public DatabaseContext DatabaseContext => _databaseContext.Value;
         public UsersDAL UsersDAL => _usersDAL.Value;
         public TrainingsDAL TrainingsDAL => _trainingsDAL.Value;
+        public PlayersDAL PlayersDAL => _playersDAL.Value;
         #endregion Properties
 
         #region Methods
@@ -47,6 +50,11 @@ namespace Flows.DAL.Context
             if (_trainingsDAL.IsValueCreated)
             {
                 _trainingsDAL = null;
+            }
+
+            if (_playersDAL.IsValueCreated)
+            {
+                _playersDAL = null;
             }
         }
         #endregion Methods

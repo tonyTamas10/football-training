@@ -2,10 +2,10 @@ import { OptionOnSelectData, TagPickerOnOptionSelectData } from "@fluentui/react
 import { QueryKey } from "@tanstack/react-query";
 import { IUser } from "../../Models/IUser";
 
-export interface IAddProjectPopupProps {
+export interface IAddPlayerPopupProps {
     onClose: () => void;
     onSuccess: () => void;
     loadQueryKey?: QueryKey;
 };
 
-export type AddProjectInputValue = number | string | Date | IUser[] | IUser | TagPickerOnOptionSelectData | OptionOnSelectData;
+export type AddPlayerInputValue = number | string | Date | IUser[] | IUser | TagPickerOnOptionSelectData | OptionOnSelectData;

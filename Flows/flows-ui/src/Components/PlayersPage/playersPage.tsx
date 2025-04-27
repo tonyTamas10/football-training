@@ -14,12 +14,12 @@ import { IUser } from "../../Models/IUser";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
 import { IServices } from "../../Services/ServicesContext/servicesContext.types";
-import { AddProjectPopup } from "../AddProjectPopup/addProjectPopup";
 import { ConfirmationDialog } from "../ConfirmationDialog/confirmationDialog";
 import { IconLabelButton } from "../IconLabelButton/iconLabelButton";
 import { ToolBar } from "../ToolBar/toolBar";
 import PlayersList from "../PlayersList/playersList";
 import { elementsContainerClassName } from "./playersPage.style";
+import { AddPlayerPopup } from "../AddPlayerPopup/addPlayerPopup";
 
 export const PlayersPage = (): JSX.Element => {
 	const toasterId: string = useId(PLAYERS_PAGE_TOASTER_ID);
@@ -141,7 +141,7 @@ export const PlayersPage = (): JSX.Element => {
 				shouldClearSelection={shouldClearSelection}
 			/>
 			{isAddPopupOpen &&
-				<AddProjectPopup
+				<AddPlayerPopup
 					onClose={toggleAddPopup}
 					onSuccess={onAddPlayer}
 					loadQueryKey={getPlayersQueryKey}

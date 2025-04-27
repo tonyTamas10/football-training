@@ -10,6 +10,7 @@ namespace Flows.BLL.Context
         private Lazy<DALContext> _dalContext;
         private Lazy<UsersBL> _usersBL;
         private Lazy<TrainingsBL> _trainingsBL;
+        private Lazy<PlayersBL> _playersBL;
         private Lazy<Logger> _logger;
         private readonly Lazy<IHttpContextAccessor> _httpContextAccessor;
         #endregion Members
@@ -20,6 +21,7 @@ namespace Flows.BLL.Context
             _dalContext = new Lazy<DALContext>(() => new DALContext());
             _usersBL = new Lazy<UsersBL>(() => new UsersBL(this));
             _trainingsBL = new Lazy<TrainingsBL>(() => new TrainingsBL(this));
+            _playersBL = new Lazy<PlayersBL>(() => new PlayersBL(this));
             _logger = new Lazy<Logger>(() => LogManager.GetCurrentClassLogger());
             _httpContextAccessor = new Lazy<IHttpContextAccessor>(httpContextAccessor);
         }
@@ -30,6 +32,7 @@ namespace Flows.BLL.Context
 
         public UsersBL UsersBL => _usersBL.Value;
         public TrainingsBL TrainingsBL => _trainingsBL.Value;
+        public PlayersBL PlayersBL => _playersBL.Value;
         public Logger Logger => _logger.Value;
 
         public IHttpContextAccessor HttpContextAccessor => _httpContextAccessor.Value;
@@ -56,6 +59,11 @@ namespace Flows.BLL.Context
             if (_trainingsBL.IsValueCreated)
             {
                 _trainingsBL = null;
+            }
+
+            if (_playersBL.IsValueCreated)
+            {
+                _playersBL = null;
             }
 
             if (_logger.IsValueCreated)

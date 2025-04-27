@@ -3,7 +3,7 @@ import { IPlayer } from "./IPlayer";
 import { IStage } from "./IStage";
 import { IUser } from "./IUser";
 
-export interface IEditProjectData {
+export interface IEditPlayerData {
     Project: IPlayer;
     Members: IUser[];
     Owners: IUser[];

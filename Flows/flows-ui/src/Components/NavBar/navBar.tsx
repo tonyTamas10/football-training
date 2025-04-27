@@ -1,5 +1,5 @@
 import { Button, Tooltip } from "@fluentui/react-components";
-import { Board20Filled, Board20Regular, DataArea20Filled, DataArea20Regular, FluentIcon, Navigation20Filled, Navigation20Regular, People20Filled, People20Regular, PreviewLink20Filled, PreviewLink20Regular, SlideTextEdit20Filled, SlideTextEdit20Regular, bundleIcon } from "@fluentui/react-icons";
+import { Board20Filled, Board20Regular, DataArea20Filled, DataArea20Regular, FluentIcon, Navigation20Filled, Navigation20Regular, People20Filled, People20Regular, PeopleCommunity20Regular, PersonBoard20Regular, PreviewLink20Filled, PreviewLink20Regular, RoadCone20Regular, SlideTextEdit20Filled, SlideTextEdit20Regular, bundleIcon } from "@fluentui/react-icons";
 import { NavDrawer, NavDrawerHeader, NavItem } from "@fluentui/react-nav-preview";
 import { Fragment, MouseEvent, useCallback, useState } from "react";
 import { Location, NavigateFunction, useLocation, useNavigate } from "react-router-dom";
@@ -9,9 +9,9 @@ import { NAVWDRAWER_TYPE, TOOLTIP_RELATIONSHIP } from '../../Library/styleConsta
 import { hamburgerButtonClassName, iconsClassName, useNavBarStylesClassName } from '../NavBar/navBar.styles';
 import { IButton, INavBarProps, navBarElements } from './navbar.types';
 
-const Projects: FluentIcon = bundleIcon(Board20Filled, Board20Regular);
-const Stages: FluentIcon = bundleIcon(PreviewLink20Filled, PreviewLink20Regular);
-const Users: FluentIcon = bundleIcon(People20Filled, People20Regular);
+const Players: FluentIcon = bundleIcon(PeopleCommunity20Regular, PeopleCommunity20Regular);
+const Trainings: FluentIcon = bundleIcon(RoadCone20Regular, RoadCone20Regular);
+const Users: FluentIcon = bundleIcon(PersonBoard20Regular, PersonBoard20Regular);
 const Charts: FluentIcon = bundleIcon(DataArea20Filled, DataArea20Regular);
 const Fields: FluentIcon = bundleIcon(SlideTextEdit20Filled, SlideTextEdit20Regular);
 const Hamburger: FluentIcon = bundleIcon(Navigation20Filled, Navigation20Regular);
@@ -26,14 +26,14 @@ const navBarButtons: IButton[] = [
 
 	},
 	{
-		icon: <Stages className={iconsClassName} />,
+		icon: <Trainings className={iconsClassName} />,
 		value: TRAININGS_BUTTON_VALUE,
 		label: TRAININGS_BUTTON_NAVBAR,
 		roles: [Role.Administrator],
 		path: TRAININGS_NAVIGATION_PATH
 	},
 	{
-		icon: <Projects className={iconsClassName} />,
+		icon: <Players className={iconsClassName} />,
 		value: PLAYERS_BUTTON_VALUE,
 		label: PLAYERS_BUTTON_NAVBAR,
 		roles: [Role.Administrator, Role.StaffMember, Role.Coach],

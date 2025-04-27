@@ -157,13 +157,5 @@ namespace Flows.BLL
                 LogAndThrowValidationException("Training name must not exceed 255 characters.");
             }
         }
-
-        private void ValidateTrainingOrder(List<TrainingDTO> dtos)
-        {
-            if (dtos == null || !dtos.Any())
-            {
-                LogAndThrowValidationException("At least one training must be provided for bulk update.");
-            }
-        }
     }
 }

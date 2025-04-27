@@ -244,7 +244,7 @@ export const SELECT_FIELDS_PLACEHOLDER: string = "Select Fields...";
 //#region AddProjectPopup
 export const DEFAULT_SAVE_BUTTON_TEXT: string = "Save";
 export const CLOSE_BUTTON_TEXT: string = "Close";
-export const ADD_PLAYER_POPUP_TITLE: string = "Add Project";
+export const ADD_PLAYER_POPUP_TITLE: string = "Add Player";
 //#endregion AddProjectPopup
 
 //#region Add/Edit Popup Buttons
@@ -257,11 +257,11 @@ export const REQUIRED_FIELDS_TITLE: string = "The following fields are required:
 //#endregion MessageBar
 
 //#region Toaster Ids
-export const UPDATE_PLAYER_PAGE_TOASTER_ID: string = "updateProjectPageToasterId";
+export const UPDATE_PLAYER_PAGE_TOASTER_ID: string = "updatePlayerPageToasterId";
 export const USERS_PAGE_TOASTER_ID: string = "usersPageToasterId"
 export const PLAYERS_PAGE_TOASTER_ID: string = "playersPageToasterId";
-export const TRAININGS_PAGE_TOASTER_ID: string = "stagesPageToasterId";
-export const ADD_PLAYER_POPUP_TOASTER_ID: string = "addProjectPopupToasterId";
+export const TRAININGS_PAGE_TOASTER_ID: string = "trainingsPageToasterId";
+export const ADD_PLAYER_POPUP_TOASTER_ID: string = "addPlayerPopupToasterId";
 export const CHARTS_PAGE_TOASTER_ID: string = "chartsPageToasterId";
 export const CHART_PLAYERS_PER_TRAININGS_TOASTER_ID: string = "chartProjectsPerStages";
 export const CHART_MEMBERS_PER_PLAYER_TOASTER_ID: string = "chartsMembersPerProjectToasterId";
