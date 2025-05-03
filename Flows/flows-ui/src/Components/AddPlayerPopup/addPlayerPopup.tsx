@@ -110,6 +110,10 @@ export const AddPlayerPopup = forwardRef((props: IAddPlayerPopupProps, ref: Forw
                     <DialogContent>
                         <div className={popupContentContainerClassName}>
                             <div className={popupContentItemClassName}>
+                                {renderErrorMessageBar(errors, REQUIRED_FIELD_ERRORS_TITLE, true, REQUIRED_FIELD_ERRORS_TITLE)}
+                                {renderErrorMessageBar(errors, UPDATE_ERROR_KEY)}
+                            </div>
+                            <div className={popupContentItemClassName}>
                                 <Label required>{NAME_LABEL}</Label>
                                 <Field validationMessage={playerToAdd.Name.length > SINGLE_LINE_TEXT_FIELD_MAX_LENGTH ? TEXT_INPUT_LENGTH_EXCEEDED_ERROR_MESSAGE : ''}>
                                     <Input value={playerToAdd.Name} onChange={(_, data) => handleInputChange('Name', data)} />
@@ -146,10 +150,6 @@ export const AddPlayerPopup = forwardRef((props: IAddPlayerPopupProps, ref: Forw
                                         <Option key={option}>{option}</Option>
                                     ))}
                                 </Combobox>
-                            </div>
-                            <div className={popupContentItemClassName}>
-                                {renderErrorMessageBar(errors, REQUIRED_FIELD_ERRORS_TITLE, true, REQUIRED_FIELD_ERRORS_TITLE)}
-                                {renderErrorMessageBar(errors, UPDATE_ERROR_KEY)}
                             </div>
                         </div>
                     </DialogContent>

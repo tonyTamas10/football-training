@@ -1,8 +1,10 @@
 import { DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, TableRowId } from "@fluentui/react-components";
 import { useEffect, useState } from "react";
 import { ColumnType } from "../../Library/Enums/ColumnType";
+import { Position } from "../../Library/Enums/Position";
+import { TrainingType } from "../../Library/Enums/TrainingType";
 import { getTableColumns } from "../../Library/Utils/listColumnUtils";
-import { DATAGRID_FOCUSMODE_COMPOSITE, DATAGRID_SELECTIONMODE_MULTISELECT, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, NAME_HEADER, NAME_HEADER_ID } from "../../Library/constants";
+import { DATAGRID_FOCUSMODE_COMPOSITE, DATAGRID_SELECTIONMODE_MULTISELECT, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, NAME_HEADER, NAME_HEADER_ID, POSITION_HEADER, POSITION_HEADER_ID, TRAINING_TYPE_HEADER, TRAINING_TYPE_HEADER_ID } from "../../Library/constants";
 import { dataGridRowSelectionCell } from "../../Library/styleConstants";
 import { IColumnData, ItemModel } from "../../Library/types";
 import { ITraining } from "../../Models/ITraining";
@@ -33,6 +35,20 @@ export const TrainingsList = (props: ITrainingsListProps): JSX.Element => {
             name: DESCRIPTION_HEADER,
             columnId: DESCRIPTION_HEADER_ID,
             getValue: (item: ItemModel): string => (item as ITraining).Description ?? '',
+            isSortable: false
+        },
+        {
+            type: ColumnType.String,
+            name: POSITION_HEADER,
+            columnId: POSITION_HEADER_ID,
+            getValue: (item: ItemModel): string => Position[(item as ITraining).Position],
+            isSortable: false
+        },
+        {
+            type: ColumnType.String,
+            name: TRAINING_TYPE_HEADER,
+            columnId: TRAINING_TYPE_HEADER_ID,
+            getValue: (item: ItemModel): string => TrainingType[(item as ITraining).TrainingType],
             isSortable: false
         }
     ];

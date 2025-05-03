@@ -1,9 +1,9 @@
 import { createBrowserRouter, RouteObject } from "react-router-dom";
-import { ACCESS_DENIED_NAVIGATION_PATH, FIELDS_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, TRAININGS_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
+import { ACCESS_DENIED_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, SCHEDULE_NAVIGATION_PATH, TRAININGS_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { AccessDeniedPage } from "../AccessDeniedPage/accessDeniedPage";
 import { EditProjectPage } from "../EditProjectPage/editProjectPage";
-import { FieldsPage } from "../FieldsPage/fieldsPage";
+import { SchedulePage } from "../SchedulePage/schedulePage";
 import { LandingPage } from "../LandingPage/landingPage";
 import { PlayersPage } from "../PlayersPage/playersPage";
 import { RoleGuard } from "../RoleGuard/roleGuard";
@@ -45,9 +45,9 @@ const routes: RouteObject[] = [
                     </RoleGuard>
             },
             {
-                path: FIELDS_NAVIGATION_PATH, element:
+                path: SCHEDULE_NAVIGATION_PATH, element:
                     <RoleGuard acceptedRoles={[Role.Administrator]}>
-                        <FieldsPage />
+                        <SchedulePage />
                     </RoleGuard>
             },
             {

@@ -10,7 +10,7 @@ import { columnSizingOptions, fieldListContainerClassName } from "./fieldsList.s
 import { IFieldsListProps } from "./fieldsList.types";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 
-export const FieldsList = (props: IFieldsListProps): JSX.Element => {
+export const ScheduleList = (props: IFieldsListProps): JSX.Element => {
     const dataGridRowSelectionCell: object = {
         checkboxIndicator: {
             size: CHECKBOX_INDICATOR_SIZE

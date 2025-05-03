@@ -4,10 +4,10 @@ import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { NavigateFunction, useNavigate, useOutletContext } from "react-router-dom";
 import { JSX } from "react/jsx-runtime";
-import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PLAYER_ADD_SUCCESS_MESSAGE, PLAYER_DELETE_DEFAULT_ERROR_MESSAGE, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, PLAYERS_PAGE_TOASTER_ID, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
+import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PLAYER_ADD_SUCCESS_MESSAGE, PLAYER_DELETE_DEFAULT_ERROR_MESSAGE, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, PLAYERS_PAGE_TOASTER_ID, SEND_TO_TRAINING_BUTTON_LABEL, TOAST_POSITION, TOAST_TIMEOUT_VALUE, UPDATE_ERROR_KEY } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
-import { ADD_BUTTON_ICON, DELETE_BUTTON_ICON, EDIT_BUTTON_ICON } from "../../Library/styleConstants";
+import { ADD_BUTTON_ICON, DELETE_BUTTON_ICON, EDIT_BUTTON_ICON, SEND_TO_TRAINING_BUTTON_ICON } from "../../Library/styleConstants";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
 import { IPlayer } from "../../Models/IPlayer";
 import { IUser } from "../../Models/IUser";
@@ -20,6 +20,7 @@ import { ToolBar } from "../ToolBar/toolBar";
 import PlayersList from "../PlayersList/playersList";
 import { elementsContainerClassName } from "./playersPage.style";
 import { AddPlayerPopup } from "../AddPlayerPopup/addPlayerPopup";
+import { SendToTrainingPopup } from "../SendToTrainingPopup/sendToTrainingPopup";
 
 export const PlayersPage = (): JSX.Element => {
 	const toasterId: string = useId(PLAYERS_PAGE_TOASTER_ID);
@@ -29,9 +30,10 @@ export const PlayersPage = (): JSX.Element => {
 	const context: IServices = useServicesContext();
 	const currentUser: IUser = useOutletContext();
 
-	const [selectedPlayers, setSelectedPlayers] = useState<IPlayer[]>([]);
-	const [selectedPlayer, setSelectedPlayer] = useState<IPlayer>(selectedPlayers[0]);
+	const [selectedPlayers, setSelectedPlayers] = useState<string[]>([]);
+	const [selectedPlayer, setSelectedPlayer] = useState<IPlayer>();
 	const [isAddPopupOpen, setIsAddPopupOpen] = useState<boolean>(false);
+	const [isSendToTrainingPopupOpen, setIsSendToTrainingPopupOpen] = useState<boolean>(false);
 	const [shouldClearSelection, setShouldClearSelection] = useState<boolean>(false);
 
 	const { data: players = [], queryKey: getPlayersQueryKey, isLoading, error } = useFetchQuery(context.playersService.GetAll());
@@ -49,6 +51,23 @@ export const PlayersPage = (): JSX.Element => {
 			dispatchToast: dispatchToast
 		});
 	}, [error]);
+
+	const assignMutation: UseMutationResult<void, AxiosError<string>, { playerUids: string[]; trainingUid: string }> = useMutation({
+		...context.playersService.AssignToTraining(),
+		onSuccess: (): void => {
+			queryClient.invalidateQueries({ queryKey: getPlayersQueryKey });
+		},
+		onError: (error: AxiosError<string>): void => {
+			const errorMessage: string | undefined = error.response?.data;
+
+			notifyMessage({
+				intent: ToastIntentValues.Error,
+				title: ERROR_TITLE,
+				messages: [errorMessage ?? PLAYER_DELETE_DEFAULT_ERROR_MESSAGE],
+				dispatchToast: dispatchToast
+			});
+		}
+	});
 
 	const playersDeleteMutation: UseMutationResult<void, AxiosError<string, any>, string[], unknown> = useMutation({
 		...context.playersService.BulkDelete(),
@@ -73,6 +92,10 @@ export const PlayersPage = (): JSX.Element => {
 		setIsAddPopupOpen(!isAddPopupOpen);
 	};
 
+	const toggleSendToTrainingPopup = (): void => {
+		setIsSendToTrainingPopupOpen(!isSendToTrainingPopupOpen);
+	};
+
 	const onAddPlayer = (): void => {
 		toggleAddPopup();
 
@@ -86,17 +109,17 @@ export const PlayersPage = (): JSX.Element => {
 
 	const onSelectionChange = (selectedItemsIds: Set<TableRowId>): void => {
 		const selectedPlayerFromList: IPlayer[] = (players ?? []).filter((player: IPlayer): boolean => selectedItemsIds.has(player.PlayerUid));
-		setSelectedPlayers(selectedPlayerFromList);
+		setSelectedPlayers(selectedPlayerFromList.map((player: IPlayer): string => player.PlayerUid));
 		setSelectedPlayer(selectedPlayerFromList[0]);
 		setShouldClearSelection(false);
 	};
 
 	const onEdit = (): void => {
-		navigate(`${PLAYERS_NAVIGATION_PATH}${PLAYER_INFO_NAVIGATION_PATH}/${selectedPlayer.PlayerUid}`);
+		navigate(`${PLAYERS_NAVIGATION_PATH}${PLAYER_INFO_NAVIGATION_PATH}/${selectedPlayer!.PlayerUid}`);
 	};
 
 	const handleDelete = async (): Promise<void> => {
-		playersDeleteMutation.mutate(selectedPlayers.map((selectedProject: IPlayer): string => selectedProject.PlayerUid));
+		playersDeleteMutation.mutate(selectedPlayers);
 		setShouldClearSelection(true);
 	};
 
@@ -106,6 +129,8 @@ export const PlayersPage = (): JSX.Element => {
 				return currentUser.Role !== Role.Administrator;
 			case EDIT_BUTTON_LABEL:
 				return selectedPlayers.length !== 1;
+			case SEND_TO_TRAINING_BUTTON_LABEL:
+				return selectedPlayers.length === 0;
 			case DELETE_BUTTON_LABEL:
 				return selectedPlayers.length === 0 || currentUser.Role !== Role.Administrator;
 			default:
@@ -116,6 +141,7 @@ export const PlayersPage = (): JSX.Element => {
 	const toolbarButtons: JSX.Element[] = [
 		<IconLabelButton label={ADD_BUTTON_LABEL} iconName={ADD_BUTTON_ICON} onClick={toggleAddPopup} isDisabled={isButtonDisabled(ADD_BUTTON_LABEL)} />,
 		<IconLabelButton label={EDIT_BUTTON_LABEL} iconName={EDIT_BUTTON_ICON} onClick={onEdit} isDisabled={isButtonDisabled(EDIT_BUTTON_LABEL)} />,
+		<IconLabelButton label={SEND_TO_TRAINING_BUTTON_LABEL} iconName={SEND_TO_TRAINING_BUTTON_ICON} onClick={toggleSendToTrainingPopup} isDisabled={isButtonDisabled(SEND_TO_TRAINING_BUTTON_LABEL)} />,
 		<ConfirmationDialog
 			content={DELETE_CONFIRMATION_MESSAGE}
 			confirmButtonLabel={DELETE_BUTTON_LABEL}
@@ -145,6 +171,15 @@ export const PlayersPage = (): JSX.Element => {
 					onClose={toggleAddPopup}
 					onSuccess={onAddPlayer}
 					loadQueryKey={getPlayersQueryKey}
+				/>
+			}
+			{isSendToTrainingPopupOpen &&
+				<SendToTrainingPopup
+					playersUids={selectedPlayers}
+					loadQueryKey={getPlayersQueryKey}
+					onClose={toggleSendToTrainingPopup}
+					onSuccess={onAddPlayer}
+					onSendToTraining={assignMutation}
 				/>
 			}
 		</div>

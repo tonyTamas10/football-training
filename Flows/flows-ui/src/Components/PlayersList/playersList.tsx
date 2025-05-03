@@ -1,76 +1,67 @@
-import { Avatar, DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, Slot, TableColumnDefinition, TableRowId } from "@fluentui/react-components";
+import { DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, TableColumnDefinition, TableRowId } from "@fluentui/react-components";
 import * as React from "react";
 import { useEffect, useState } from "react";
+import { BaseFoot } from "../../Library/Enums/BaseFoot";
 import { ColumnType } from "../../Library/Enums/ColumnType";
 import { getTableColumns } from "../../Library/Utils/listColumnUtils";
-import { CURRENT_TRAINING_COLUMN_ID, CURRENT_TRAINING_TABLE_HEADER, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, END_DATE_COLUMN_ID, END_DATE_TABLE_HEADER, MEMBERS_COLUMN_ID, MEMBERS_TABLE_HEADER, NAME_HEADER, NAME_HEADER_ID, OWNER_COLUMN_ID, OWNER_TABLE_HEADER, START_DATE_COLUMN_ID, START_DATE_TABLE_HEADER, STATUS_COLUMN_ID, STATUS_TABLE_HEADER } from "../../Library/constants";
+import { AGE_HEADER, AGE_HEADER_ID, BASE_FOOT_HEADER, BASE_FOOT_HEADER_ID, HEIGHT_HEADER, HEIGHT_HEADER_ID, NAME_HEADER, NAME_HEADER_ID, NATIONALITY_HEADER, NATIONALITY_HEADER_ID, POSITION_HEADER, POSITION_HEADER_ID, WEIGHT_HEADER, WEIGHT_HEADER_ID } from "../../Library/constants";
 import { DATA_GRID_FOCUS_MODE, DATA_GRID_SELECTION_MODE, dataGridRowSelectionCell } from "../../Library/styleConstants";
 import { IColumnData, ItemModel } from "../../Library/types";
+import { IPlayer } from "../../Models/IPlayer";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 import { columnSizingOptions, tableContainerClassName } from "./playersList.styles";
-import { IPlayer } from "../../Models/IPlayer";
 import { IPlayersListProps } from "./playersList.types";
+import { Position } from "../../Library/Enums/Position";
 
-const columnArray: IColumnData[] = [
+export const columnArray: IColumnData[] = [
 	{
 		columnId: NAME_HEADER_ID,
 		name: NAME_HEADER,
 		type: ColumnType.String,
-		isSortable: true,
+		isSortable: false,
 		getValue: (item: ItemModel): string => (item as IPlayer).Name
 	},
 	{
-		columnId: DESCRIPTION_HEADER_ID,
-		name: DESCRIPTION_HEADER,
+		columnId: AGE_HEADER_ID,
+		name: AGE_HEADER,
 		type: ColumnType.String,
 		isSortable: false,
-		getValue: (item: ItemModel): string => '',
+		getValue: (item: ItemModel): string => (item as IPlayer).Age.toString()
 	},
 	{
-		columnId: START_DATE_COLUMN_ID,
-		name: START_DATE_TABLE_HEADER,
-		type: ColumnType.Date,
-		isSortable: true,
-		getValue: (item: ItemModel): Date => new Date()
-	},
-	{
-		columnId: END_DATE_COLUMN_ID,
-		name: END_DATE_TABLE_HEADER,
-		type: ColumnType.Date,
-		isSortable: true,
-		getValue: (item: ItemModel): Date => new Date()
-	},
-	{
-		columnId: OWNER_COLUMN_ID,
-		name: OWNER_TABLE_HEADER,
+		columnId: NATIONALITY_HEADER_ID,
+		name: NATIONALITY_HEADER,
 		type: ColumnType.String,
-		isSortable: true,
-		getValue: (item: ItemModel): string => "",
-		media: (item: ItemModel): Slot<"span"> => {
-			const project = item as IPlayer;
-			return "";
-		}
+		isSortable: false,
+		getValue: (item: ItemModel): string => (item as IPlayer).Nationality
 	},
 	{
-		columnId: MEMBERS_COLUMN_ID,
-		name: MEMBERS_TABLE_HEADER,
 		type: ColumnType.String,
-		isSortable: true,
-		getValue: (item: ItemModel): string => ""
+		name: POSITION_HEADER,
+		columnId: POSITION_HEADER_ID,
+		getValue: (item: ItemModel): string => Position[(item as IPlayer).Position],
+		isSortable: false
 	},
 	{
-		columnId: CURRENT_TRAINING_COLUMN_ID,
-		name: CURRENT_TRAINING_TABLE_HEADER,
+		columnId: HEIGHT_HEADER_ID,
+		name: HEIGHT_HEADER,
 		type: ColumnType.String,
-		isSortable: true,
-		getValue: (item: ItemModel): string => ""
+		isSortable: false,
+		getValue: (item: ItemModel): string => (item as IPlayer).Height.toString()
 	},
 	{
-		columnId: STATUS_COLUMN_ID,
-		name: STATUS_TABLE_HEADER,
+		columnId: WEIGHT_HEADER_ID,
+		name: WEIGHT_HEADER,
 		type: ColumnType.String,
-		isSortable: true,
-		getValue: (item: ItemModel): string => ""
+		isSortable: false,
+		getValue: (item: ItemModel): string => (item as IPlayer).Weight.toString()
+	},
+	{
+		columnId: BASE_FOOT_HEADER_ID,
+		name: BASE_FOOT_HEADER,
+		type: ColumnType.String,
+		isSortable: false,
+		getValue: (item: ItemModel): string => BaseFoot[(item as IPlayer).BaseFoot]
 	}
 ];
 
@@ -128,7 +119,6 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 							)}
 						</DataGridBody>
 					</DataGrid>
-
 			}
 		</div>
 	);

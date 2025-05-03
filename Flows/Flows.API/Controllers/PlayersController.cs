@@ -113,5 +113,22 @@ namespace Flows.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpPost("AssignToTraining")]
+        [Consumes("application/json")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public IActionResult AssignToTraining([FromBody] PlayerTrainingDTO playerTrainingDTO)
+        {
+            try
+            {
+                _blContext.PlayersBL.SendToTraining(playerTrainingDTO);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

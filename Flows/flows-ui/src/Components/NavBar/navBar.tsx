@@ -1,9 +1,9 @@
 import { Button, Tooltip } from "@fluentui/react-components";
-import { Board20Filled, Board20Regular, DataArea20Filled, DataArea20Regular, FluentIcon, Navigation20Filled, Navigation20Regular, People20Filled, People20Regular, PeopleCommunity20Regular, PersonBoard20Regular, PreviewLink20Filled, PreviewLink20Regular, RoadCone20Regular, SlideTextEdit20Filled, SlideTextEdit20Regular, bundleIcon } from "@fluentui/react-icons";
+import { ClipboardBulletList20Regular, DataArea20Filled, DataArea20Regular, FluentIcon, Navigation20Filled, Navigation20Regular, PeopleCommunity20Regular, PersonBoard20Regular, RoadCone20Regular, bundleIcon } from "@fluentui/react-icons";
 import { NavDrawer, NavDrawerHeader, NavItem } from "@fluentui/react-nav-preview";
 import { Fragment, MouseEvent, useCallback, useState } from "react";
 import { Location, NavigateFunction, useLocation, useNavigate } from "react-router-dom";
-import { CHARTS_BUTTON_NAVBAR, CHARTS_BUTTON_VALUE, CHARTS_NAVIGATION_PATH, FIELDS_BUTTON_NAVBAR, FIELDS_BUTTON_VALUE, FIELDS_NAVIGATION_PATH, PLAYERS_BUTTON_NAVBAR, PLAYERS_BUTTON_VALUE, PLAYERS_NAVIGATION_PATH, TRAININGS_BUTTON_NAVBAR, TRAININGS_BUTTON_VALUE, TRAININGS_NAVIGATION_PATH, USERS_BUTTON_NAVBAR, USERS_BUTTON_VALUE, USERS_NAVIGATION_PATH } from '../../Library/constants';
+import { CHARTS_BUTTON_NAVBAR, CHARTS_BUTTON_VALUE, CHARTS_NAVIGATION_PATH, PLAYERS_BUTTON_NAVBAR, PLAYERS_BUTTON_VALUE, PLAYERS_NAVIGATION_PATH, SCHEDULE_BUTTON_NAVBAR, SCHEDULE_BUTTON_VALUE, SCHEDULE_NAVIGATION_PATH, TRAININGS_BUTTON_NAVBAR, TRAININGS_BUTTON_VALUE, TRAININGS_NAVIGATION_PATH, USERS_BUTTON_NAVBAR, USERS_BUTTON_VALUE, USERS_NAVIGATION_PATH } from '../../Library/constants';
 import { Role } from '../../Library/Enums/Role';
 import { NAVWDRAWER_TYPE, TOOLTIP_RELATIONSHIP } from '../../Library/styleConstants';
 import { hamburgerButtonClassName, iconsClassName, useNavBarStylesClassName } from '../NavBar/navBar.styles';
@@ -13,16 +13,16 @@ const Players: FluentIcon = bundleIcon(PeopleCommunity20Regular, PeopleCommunity
 const Trainings: FluentIcon = bundleIcon(RoadCone20Regular, RoadCone20Regular);
 const Users: FluentIcon = bundleIcon(PersonBoard20Regular, PersonBoard20Regular);
 const Charts: FluentIcon = bundleIcon(DataArea20Filled, DataArea20Regular);
-const Fields: FluentIcon = bundleIcon(SlideTextEdit20Filled, SlideTextEdit20Regular);
+const Schedule: FluentIcon = bundleIcon(ClipboardBulletList20Regular, ClipboardBulletList20Regular);
 const Hamburger: FluentIcon = bundleIcon(Navigation20Filled, Navigation20Regular);
 
 const navBarButtons: IButton[] = [
 	{
-		icon: <Fields className={iconsClassName} />,
-		value: FIELDS_BUTTON_VALUE,
-		label: FIELDS_BUTTON_NAVBAR,
+		icon: <Schedule className={iconsClassName} />,
+		value: SCHEDULE_BUTTON_VALUE,
+		label: SCHEDULE_BUTTON_NAVBAR,
 		roles: [Role.Administrator],
-		path: FIELDS_NAVIGATION_PATH
+		path: SCHEDULE_NAVIGATION_PATH
 
 	},
 	{

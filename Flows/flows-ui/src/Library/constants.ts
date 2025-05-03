@@ -15,6 +15,12 @@ export const NAME_HEADER: string = "Name";
 export const NAME_HEADER_ID: string = "name";
 export const DESCRIPTION_HEADER: string = "Description";
 export const DESCRIPTION_HEADER_ID: string = "description";
+export const POSITION_HEADER: string = "Position";
+export const POSITION_HEADER_ID: string = "position";
+export const TRAINING_TYPE_HEADER: string = "Training Type";
+export const TRAINING_TYPE_HEADER_ID: string = "trainingType";
+export const BASE_FOOT_HEADER: string = "Base Foot";
+export const BASE_FOOT_HEADER_ID: string = "baseFoot";
 export const ORDER_HEADER: string = "Order";
 export const ORDER_HEADER_ID: string = "order";
 export const ROLE_HEADER: string = "Role";
@@ -40,6 +46,14 @@ export const CURRENT_TRAINING_COLUMN_ID: string = "currentStage";
 export const STATUS_COLUMN_ID: string = "status";
 export const COMMENTS_INPUT_ID: string = "comments";
 export const COMMENTS_HEADER: string = "Comments";
+export const AGE_HEADER_ID = 'age';
+export const AGE_HEADER = 'Age';
+export const NATIONALITY_HEADER_ID = 'nationality';
+export const NATIONALITY_HEADER = 'Nationality';
+export const HEIGHT_HEADER_ID = 'height';
+export const HEIGHT_HEADER = 'Height';
+export const WEIGHT_HEADER_ID = 'weight';
+export const WEIGHT_HEADER = 'Weight';
 //#endregion Headers
 
 //#region DataGrid
@@ -53,7 +67,7 @@ export const PLAYERS_BUTTON_NAVBAR: string = 'Players';
 export const TRAININGS_BUTTON_NAVBAR: string = 'Trainings';
 export const USERS_BUTTON_NAVBAR: string = 'Users';
 export const CHARTS_BUTTON_NAVBAR: string = 'Charts';
-export const FIELDS_BUTTON_NAVBAR: string = 'Fields';
+export const SCHEDULE_BUTTON_NAVBAR: string = 'Schedule';
 //#endregion Navbar Buttons Label
 
 //#region Others
@@ -94,7 +108,7 @@ export const PLAYERS_BUTTON_VALUE: string = '1';
 export const TRAININGS_BUTTON_VALUE: string = '2';
 export const USERS_BUTTON_VALUE: string = '3';
 export const CHARTS_BUTTON_VALUE: string = '4';
-export const FIELDS_BUTTON_VALUE: string = '5';
+export const SCHEDULE_BUTTON_VALUE: string = '5';
 export const BAR_WIDTH_VALUE: number = 30;
 export const X_AXIS_INNER_PADDING_VALUE: number = 10;
 export const X_AXIS_OUTER_PADDING_VALUE: number = 20;
@@ -124,6 +138,7 @@ export const FIELDS_VALUE_INPUT_ID: string = "fieldsValueId";
 export const ADD_BUTTON_LABEL: string = "Add";
 export const SAVE_BUTTON_LABEL_TOOLBAR: string = "Save";
 export const EDIT_BUTTON_LABEL: string = "Edit";
+export const SEND_TO_TRAINING_BUTTON_LABEL: string = "Send to training";
 export const DELETE_BUTTON_LABEL: string = "Delete";
 export const MOVE_UP_BUTTON_LABEL: string = "MoveUp";
 export const MOVE_DOWN_BUTTON_LABEL: string = "MoveDown";
@@ -219,7 +234,7 @@ export const PLAYERS_NAVIGATION_PATH: string = "/players";
 export const PLAYER_INFO_NAVIGATION_PATH: string = "/edit-player";
 export const TRAININGS_NAVIGATION_PATH: string = "/trainings";
 export const USERS_NAVIGATION_PATH: string = "/users";
-export const FIELDS_NAVIGATION_PATH: string = "/fields";
+export const SCHEDULE_NAVIGATION_PATH: string = "/schedule";
 export const CHARTS_NAVIGATION_PATH: string = "/charts";
 export const ACCESS_DENIED_NAVIGATION_PATH: string = "/access-denied";
 //#endregion NavBar Routing Paths

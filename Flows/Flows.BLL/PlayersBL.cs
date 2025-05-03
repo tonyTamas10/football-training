@@ -137,6 +137,34 @@ namespace Flows.BLL
             }
         }
 
+        public void SendToTraining(PlayerTrainingDTO dto)
+        {
+            if (dto.PlayerUids.Count() == 0 || dto.TrainingUid == Guid.Empty)
+            {
+                LogAndThrowValidationException("Both PlayerUid and TrainingUid must be specified.");
+            }
+
+            try
+            {
+                var results = dto.PlayerUids
+                .Select(playerUid => new PlayerTrainingResult
+                {
+                    PlayerGUID = playerUid,
+                    Player = _bLContext.DALContext.PlayersDAL.GetById(playerUid),
+                    TrainingGUID = dto.TrainingUid,
+                    Training = _bLContext.DALContext.TrainingsDAL.GetById(dto.TrainingUid),
+                })
+                .ToList();
+
+                _bLContext.DALContext.PlayerTrainingResultsDAL.AddTrainingResult(results);
+            }
+            catch (Exception ex)
+            {
+                LogAndThrowError(ex,
+                    $"A player has already been assigned to this training.");
+            }
+        }
+
         protected override void ConfigureMapper()
         {
             var config = new MapperConfiguration(cfg =>
@@ -164,11 +192,11 @@ namespace Flows.BLL
             {
                 LogAndThrowValidationException("Player nationality is required.");
             }
-            if (dto.Position == default)
+            if (dto.Position.Equals(""))
             {
                 LogAndThrowValidationException("Player position is required.");
             }
-            if (dto.BaseFoot == default)
+            if (dto.BaseFoot.Equals(""))
             {
                 LogAndThrowValidationException("Player base foot is required.");
             }

@@ -32,4 +32,8 @@ export class PlayersService extends BaseService {
     public BulkDelete = (): UseMutationOptions<void, unknown, string[]> => {
         return this.CreateBulkDeleteQuery<void, string[]>("DeletePlayers");
     };
+
+    public AssignToTraining = (): UseMutationOptions<void, AxiosError<string, any>, { playerUids: string[]; trainingUid: string }> => {
+        return this.CreatePostQuery<void, { playerUids: string[]; trainingUid: string }>("AssignToTraining");
+    };
 };

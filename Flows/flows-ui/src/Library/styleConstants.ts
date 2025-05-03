@@ -47,6 +47,7 @@ export const PRIMARY_BUTTON_APPEARANCE: "primary" | "secondary" | "outline" | "s
 export const SECONDARY_BUTTON_APPEARANCE: "primary" | "secondary" | "outline" | "subtle" | "transparent" | undefined = "secondary";
 export const ADD_BUTTON_ICON: keyof typeof icons = "AddRegular";
 export const EDIT_BUTTON_ICON: keyof typeof icons = "EditRegular";
+export const SEND_TO_TRAINING_BUTTON_ICON: keyof typeof icons = "SendPersonRegular";
 export const DELETE_BUTTON_ICON: keyof typeof icons = "DeleteRegular";
 export const BUTTON_APPEARANCE_TRANSPARENT_STYLE: IconAppearance = "transparent";
 export const BUTTON_APPEARANCE_SECONDARY_STYLE: IconAppearance = "secondary";
