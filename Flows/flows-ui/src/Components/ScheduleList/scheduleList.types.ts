@@ -1,8 +1,8 @@
 import { TableRowId } from "@fluentui/react-components";
-import { IField } from "../../Models/IField";
+import { ITraining } from "../../Models/ITraining";
 
-export interface IFieldsListProps {
-    fields: IField[];
+export interface IScheduleListProps {
+    trainings: ITraining[];
     selectedItems: Set<TableRowId>;
     isLoading: boolean;
     isFetching: boolean;

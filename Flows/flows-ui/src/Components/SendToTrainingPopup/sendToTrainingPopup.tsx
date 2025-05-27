@@ -1,36 +1,31 @@
 import { Button, Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, DialogTrigger, Dropdown, Label, Option, OptionOnSelectData } from "@fluentui/react-components";
+import { DatePicker } from "@fluentui/react-datepicker-compat";
+import { TimePicker, TimeSelectionData, TimeSelectionEvents } from "@fluentui/react-timepicker-compat";
+import { UseMutationResult, useMutation } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import React from "react";
 import { popupContentContainerClassName, popupContentItemClassName } from "../../Library/classNameConstants";
-import { DIALOG_MODAL_TYPE, TRAINING_TYPE_HEADER } from "../../Library/constants";
+import { ASSIGN_BUTTON_TEXT, CLOSE_BUTTON_TEXT, DIALOG_MODAL_TYPE, ERROR_TITLE, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE, REQUIRED_FIELDS_TITLE, REQUIRED_SELECT_ERROR_KEY, REQUIRED_SELECT_MESSAGE, SEND_TO_TRAINING_TITLE, TRAINING_DATE_FIELD_LABEL, TRAINING_LABEL, TRAINING_TIME_FIELD_LABEL, TRAINING_TYPE_HEADER } from "../../Library/constants";
 import { TrainingType } from "../../Library/Enums/TrainingType";
 import { renderErrorMessageBar } from "../../Library/Utils/errorUtils/errorUtils";
 import { ITraining } from "../../Models/ITraining";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
 import { IServices } from "../../Services/ServicesContext/servicesContext.types";
-import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
-
-export interface ISendToTrainingPopupProps {
-    playersUids: string[];
-    loadQueryKey: unknown;
-    onClose: () => void;
-    onSuccess: () => void;
-    onSendToTraining: {
-        mutate: (data: { playerUids: string[]; trainingUid: string }) => void;
-    };
-}
+import { ISendToTrainingPopupProps } from "./sendToTrainingPopup.types";
 
 export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopupProps, ref: React.ForwardedRef<any>): JSX.Element => {
     const trainingTypeKeys: string[] = Object.keys(TrainingType).filter((key: string): boolean => isNaN(Number(key)));
     const defaultType: string = trainingTypeKeys[0];
-
+    
     const services: IServices = useServicesContext();
-
+    
     const [errors, setErrors] = React.useState<Map<string, string[]>>(new Map());
     const [selectedTrainingId, setSelectedTrainingId] = React.useState<string>("");
     const [filteredTrainings, setFilteredTrainings] = React.useState<ITraining[]>([]);
     const [selectedTrainingType, setSelectedTrainingType] = React.useState<string>(defaultType);
-
+    const [selectedTrainingTime, setSelectedTrainingTime] = React.useState<Date>(new Date());
+    
     const { data: trainings, isLoading } = useFetchQuery(services.trainingsService.GetAll());
 
     React.useEffect((): void => {
@@ -55,6 +50,21 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
         }
     }, [selectedTrainingId]);
 
+    const sendToTrainingMutation: UseMutationResult<void, AxiosError<string>, { playerUids: string[]; trainingUid: string }> = useMutation({
+		...services.playersService.AssignToTraining(),
+		onSuccess: (): void => {
+			props.onClose();
+		},
+		onError: (error: AxiosError<string>): void => {
+			const errorMessage: string | undefined = error.response?.data;
+
+			setErrors((prev: Map<string, string[]>): Map<string, string[]> => {
+                prev.set(PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, [PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE]);
+                return prev;
+            });
+		}
+	});
+
     const validate = (): boolean => {
         if (!selectedTrainingId) {
             const newErrors: Map<string, string[]> = new Map();
@@ -70,7 +80,7 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
         if (!validate())
             return;
 
-        props.onSendToTraining.mutate({ playerUids: props.playersUids, trainingUid: selectedTrainingId });
+        sendToTrainingMutation.mutate({ playerUids: props.playersUids, trainingUid: selectedTrainingId });
     };
 
     const getTrainingNameById = React.useCallback((id: string): string => {
@@ -78,6 +88,13 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
 
         return training ? training.Name : "";
     }, [trainings]);
+
+    const handleTrainingTimeChange = (_: TimeSelectionEvents, data: TimeSelectionData): void => {
+        if (data.errorType)
+            return;
+
+        setSelectedTrainingTime(data.selectedTime!);
+    };
 
     return (
         <Dialog
@@ -91,7 +108,7 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
                         <div className={popupContentContainerClassName}>
                             <div className={popupContentItemClassName}>
                                 {renderErrorMessageBar(errors, REQUIRED_SELECT_ERROR_KEY, true, REQUIRED_FIELDS_TITLE)}
-                                {renderErrorMessageBar(errors, UPDATE_ERROR_KEY)}
+                                {renderErrorMessageBar(errors, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, true, ERROR_TITLE)}
                             </div>
                             <div className={popupContentItemClassName}>
                                 <Label required htmlFor="trainingTypeCombo">
@@ -123,6 +140,27 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
                                     ))}
                                 </Dropdown>
                             </div>
+                            <div className={popupContentItemClassName}>
+                                <Label required htmlFor="trainingDate">
+                                    {TRAINING_DATE_FIELD_LABEL}
+                                </Label>
+                                <DatePicker
+                                    id="trainingDate"
+                                    value={new Date()}
+                                />
+                            </div>
+                            <div className={popupContentItemClassName}>
+                                <Label required htmlFor="trainingTime">
+                                    {TRAINING_TIME_FIELD_LABEL}
+                                </Label>
+                                <TimePicker
+                                    id="trainingTime"
+                                    selectedTime={selectedTrainingTime}
+                                    startHour={5}
+                                    endHour={18}
+                                    onTimeChange={handleTrainingTimeChange}
+                                />
+                            </div>
                         </div>
                     </DialogContent>
                     <DialogActions>
@@ -143,13 +181,3 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
         </Dialog>
     );
 });
-
-const SEND_TO_TRAINING_TITLE: string = "Choose a training";
-const TRAINING_LABEL: string = "Training";
-const ASSIGN_BUTTON_TEXT: string = "Assign";
-const REQUIRED_FIELDS_TITLE: string = "Validation Errors";
-const REQUIRED_SELECT_ERROR_KEY: string = "requiredSelect";
-const REQUIRED_SELECT_MESSAGE: string = "Please select a training.";
-const DEFAULT_ASSIGN_ERROR: string = "Failed to assign player to training.";
-const UPDATE_ERROR_KEY: string = "updateError";
-const CLOSE_BUTTON_TEXT: string = "Close";

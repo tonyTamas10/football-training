@@ -147,7 +147,7 @@ namespace Flows.BLL
             try
             {
                 var results = dto.PlayerUids
-                .Select(playerUid => new PlayerTrainingResult
+                .Select(playerUid => new PlayerTrainingResults
                 {
                     PlayerGUID = playerUid,
                     Player = _bLContext.DALContext.PlayersDAL.GetById(playerUid),

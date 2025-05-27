@@ -1,16 +1,19 @@
 import { DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, TableColumnDefinition, TableRowId } from "@fluentui/react-components";
 import { ReactNode, useEffect, useState } from "react";
-import { CHECKBOX_INDICATOR_SIZE, DATAGRID_SELECTIONMODE_MULTISELECT, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, NAME_HEADER, NAME_HEADER_ID, TYPE_HEADER, TYPE_HEADER_ID } from "../../Library/constants";
+import { CHECKBOX_INDICATOR_SIZE, DATAGRID_SELECTIONMODE_MULTISELECT, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, NAME_HEADER, NAME_HEADER_ID, PLAYERS_COUNT_HEADER, PLAYERS_COUNT_HEADER_ID, TIME_HEADER, TIME_HEADER_ID, TYPE_HEADER, TYPE_HEADER_ID } from "../../Library/constants";
 import { ColumnType } from "../../Library/Enums/ColumnType";
 import { FieldType } from "../../Library/Enums/FieldType";
 import { IColumnData, ItemModel } from "../../Library/types";
 import { getTableColumns } from "../../Library/Utils/listColumnUtils";
 import { IField } from "../../Models/IField";
-import { columnSizingOptions, fieldListContainerClassName } from "./fieldsList.styles";
-import { IFieldsListProps } from "./fieldsList.types";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
+import { columnSizingOptions, fieldListContainerClassName } from "./scheduleList.styles";
+import { IScheduleListProps } from "./scheduleList.types";
+import { ITraining } from "../../Models/ITraining";
+import { ITrainingResults } from "../../Models/ITrainingResults";
+import { TrainingType } from "../../Library/Enums/TrainingType";
 
-export const ScheduleList = (props: IFieldsListProps): JSX.Element => {
+export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
     const dataGridRowSelectionCell: object = {
         checkboxIndicator: {
             size: CHECKBOX_INDICATOR_SIZE
@@ -23,25 +26,32 @@ export const ScheduleList = (props: IFieldsListProps): JSX.Element => {
             type: ColumnType.String,
             name: NAME_HEADER,
             isSortable: true,
-            getValue: (item: ItemModel): string => (item as IField).Name
+            getValue: (item: ItemModel): string => (item as ITrainingResults).Name
+        },
+        {
+            columnId: TIME_HEADER_ID,
+            type: ColumnType.String,
+            name: TIME_HEADER,
+            isSortable: false,
+            getValue: (item: ItemModel): string => (item as ITrainingResults).StartTime.toLocaleString()
         },
         {
             columnId: TYPE_HEADER_ID,
             type: ColumnType.String,
             name: TYPE_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): FieldType => (item as IField).Type
+            getValue: (item: ItemModel): string => TrainingType[(item as ITraining).TrainingType]
         },
         {
-            columnId: DESCRIPTION_HEADER_ID,
-            type: ColumnType.String,
-            name: DESCRIPTION_HEADER,
+            columnId: PLAYERS_COUNT_HEADER_ID,
+            type: ColumnType.Number,
+            name: PLAYERS_COUNT_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): string => (item as IField).Description ?? ""
+            getValue: (item: ItemModel): string => (item as ITraining).Duration.toString()
         }
     ];
 
-    const columns: TableColumnDefinition<IField>[] = getTableColumns(columnsData);
+    const columns: TableColumnDefinition<ITrainingResults>[] = getTableColumns(columnsData);
 
     const [selectedItemsIds, setSelectedItemsIds] = useState<Set<TableRowId>>(new Set<TableRowId>());
 
@@ -62,7 +72,7 @@ export const ScheduleList = (props: IFieldsListProps): JSX.Element => {
             {props.isLoading || props.isFetching
                 ? <LoadingSpinner />
                 : <DataGrid
-                    items={props.fields}
+                    items={props.trainings}
                     selectedItems={selectedItemsIds}
                     columns={columns}
                     sortable

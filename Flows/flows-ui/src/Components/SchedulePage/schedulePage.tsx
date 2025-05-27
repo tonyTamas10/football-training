@@ -1,7 +1,7 @@
 import { Title2, Toaster, useToastController } from "@fluentui/react-components";
 import { QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useId } from "react";
-import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, FIELDS_PAGE_TITLE, MOVE_DOWN_BUTTON_ICON, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_ICON, MOVE_UP_BUTTON_LABEL, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
+import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, MOVE_DOWN_BUTTON_ICON, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_ICON, MOVE_UP_BUTTON_LABEL, SCHEDULE_PAGE_TITLE, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
@@ -12,6 +12,7 @@ import { IconLabelButton } from "../IconLabelButton/iconLabelButton";
 import { ToolBar } from "../ToolBar/toolBar";
 import { TrainingsList } from "../TrainingsList/trainingsList";
 import { pageContentContainerClassName } from "./schedulePage.styles";
+import { ScheduleList } from "../ScheduleList/scheduleList";
 
 export const SchedulePage = (): JSX.Element => {
 	const toasterId: string = useId();
@@ -68,13 +69,15 @@ export const SchedulePage = (): JSX.Element => {
 				position={TOAST_POSITION}
 				timeout={TOAST_TIMEOUT_VALUE}
 			/>
-			<Title2>{FIELDS_PAGE_TITLE}</Title2>
+			<Title2>{SCHEDULE_PAGE_TITLE}</Title2>
 			<ToolBar items={toolBarButtons} />
-			<TrainingsList
+			<ScheduleList
 				isLoading={isLoading}
 				trainings={[]}
 				onSelectionChange={() => { }}
 				shouldClearSelection={false}
+				selectedItems={new Set()}
+				isFetching={isFetching}
 			/>
 		</div>
 	);

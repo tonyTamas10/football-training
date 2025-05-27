@@ -29,6 +29,12 @@ export const USERNAME_HEADER: string = "Username";
 export const USERNAME_HEADER_ID: string = "username";
 export const TYPE_HEADER: string = "Type";
 export const TYPE_HEADER_ID: string = "type";
+export const PLAYERS_COUNT_HEADER: string = "Players count";
+export const PLAYERS_COUNT_HEADER_ID: string = "playersCount";
+export const TIME_HEADER: string = "Time";
+export const TIME_HEADER_ID: string = "time";
+export const TRAINING_HEADER: string = "Training";
+export const TRAINING_HEADER_ID: string = "training";
 export const START_DATE_TABLE_HEADER: string = "Start Date";
 export const END_DATE_TABLE_HEADER: string = "End Date";
 export const OWNER_TABLE_HEADER: string = "Owner";
@@ -76,7 +82,7 @@ export const TEAM_NAME: string = "FC Barcelona";
 export const ADD_TRAINING_TITLE: string = "Add a training";
 export const EDIT_TRAINING_TITLE: string = "Edit a training";
 export const TRAININGS_PAGE_TITLE: string = "Trainings";
-export const FIELDS_PAGE_TITLE: string = "Fields";
+export const SCHEDULE_PAGE_TITLE: string = "Schedule";
 export const USERS_PAGE_TITLE: string = "Users";
 export const TOOLTIP_RELATIONSHIP: "description" | "label" | "inaccessible" = "description";
 export const USERS_COLUMN_NAME_IDEAL_WIDTH: number = 260;
@@ -101,6 +107,8 @@ export const PLAYER_ENDDATE_PROPERTY_NAME: string = "EndDate";
 export const NUMBER_WITH_MAX_2_DECIMALS_REGEX: RegExp = /^-?\d+(\.\d{1,2})?$/;
 export const DELETE_CONFIRMATION_MESSAGE: string = "Are you sure you want to delete these items? This action cannot be undone.";
 export const TOOLTIP_POSITIONING: PositioningShorthand = 'above-start';
+export const TRAINING_DATE_FIELD_LABEL: string = "Training day";
+export const TRAINING_TIME_FIELD_LABEL: string = "Training time";
 //#endregion Others
 
 //#region Button Values
@@ -171,6 +179,8 @@ export const DATES_ERROR_KEY: string = "dates";
 export const UPDATE_ERROR_KEY: string = "update";
 export const ADD_ERROR_KEY: string = "add";
 export const LENGTH_ERROR_KEY: string = "length";
+export const PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY: string = "playerAlreadyAssignedToTraining";
+export const PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE: string = "This player is already assigned to the selected training.";
 export const EDIT_PLAYER_LOAD_ERROR_TITLE: string = "There was an error loading the data for editing the player";
 export const START_DATE_ERROR_MESSAGE: string = "Start date must be later than or today";
 export const END_DATE_LATER_THAN_TODAY_ERROR_MESSAGE: string = "End date must be later than or today";
@@ -421,3 +431,10 @@ export const CHART_READY_EVENTNAME: GoogleVizEventName = "ready";
 //#region Users List
 export const SORT_DIRECTION: SortDirection = "ascending";
 //#endregion Users List
+
+export const SEND_TO_TRAINING_TITLE: string = "Choose a training";
+export const TRAINING_LABEL: string = "Training";
+export const ASSIGN_BUTTON_TEXT: string = "Assign";
+export const REQUIRED_SELECT_ERROR_KEY: string = "requiredSelect";
+export const REQUIRED_SELECT_MESSAGE: string = "Please select a training.";
+export const DEFAULT_ASSIGN_ERROR: string = "Failed to assign player to training.";

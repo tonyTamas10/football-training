@@ -18,7 +18,7 @@ namespace Flows.DAL.Context
 
         public DbSet<PlayerStats> PlayerStats { get; set; }
 
-        public DbSet<PlayerTrainingResult> TrainingResults { get; set; }
+        public DbSet<PlayerTrainingResults> TrainingResults { get; set; }
         #endregion Properties
 
         #region Constructor
@@ -41,15 +41,15 @@ namespace Flows.DAL.Context
                 .WithOne(p => p.PlayerStats)
                 .HasForeignKey<PlayerStats>(ps => ps.PlayerGUID);
 
-            modelBuilder.Entity<PlayerTrainingResult>()
+            modelBuilder.Entity<PlayerTrainingResults>()
                 .HasKey(ptr => new { ptr.PlayerGUID, ptr.TrainingGUID });
 
-            modelBuilder.Entity<PlayerTrainingResult>()
+            modelBuilder.Entity<PlayerTrainingResults>()
                 .HasOne(ptr => ptr.Player)
                 .WithMany()
                 .HasForeignKey(ptr => ptr.PlayerGUID);
 
-            modelBuilder.Entity<PlayerTrainingResult>()
+            modelBuilder.Entity<PlayerTrainingResults>()
                 .HasOne(ptr => ptr.Training)
                 .WithMany()
                 .HasForeignKey(ptr => ptr.TrainingGUID);

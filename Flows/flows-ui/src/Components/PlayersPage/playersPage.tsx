@@ -52,23 +52,6 @@ export const PlayersPage = (): JSX.Element => {
 		});
 	}, [error]);
 
-	const assignMutation: UseMutationResult<void, AxiosError<string>, { playerUids: string[]; trainingUid: string }> = useMutation({
-		...context.playersService.AssignToTraining(),
-		onSuccess: (): void => {
-			queryClient.invalidateQueries({ queryKey: getPlayersQueryKey });
-		},
-		onError: (error: AxiosError<string>): void => {
-			const errorMessage: string | undefined = error.response?.data;
-
-			notifyMessage({
-				intent: ToastIntentValues.Error,
-				title: ERROR_TITLE,
-				messages: [errorMessage ?? PLAYER_DELETE_DEFAULT_ERROR_MESSAGE],
-				dispatchToast: dispatchToast
-			});
-		}
-	});
-
 	const playersDeleteMutation: UseMutationResult<void, AxiosError<string, any>, string[], unknown> = useMutation({
 		...context.playersService.BulkDelete(),
 		onSuccess: (): void => {
@@ -179,7 +162,6 @@ export const PlayersPage = (): JSX.Element => {
 					loadQueryKey={getPlayersQueryKey}
 					onClose={toggleSendToTrainingPopup}
 					onSuccess={onAddPlayer}
-					onSendToTraining={assignMutation}
 				/>
 			}
 		</div>

@@ -9,7 +9,7 @@ namespace Flows.DAL.Repositories
             : base(databaseContext)
         { }
 
-        public void AddTrainingResult(List<PlayerTrainingResult> trainingResult)
+        public void AddTrainingResult(List<PlayerTrainingResults> trainingResult)
         {
             DatabaseContext.TrainingResults.AddRange(trainingResult);
             DatabaseContext.SaveChanges();
