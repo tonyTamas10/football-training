@@ -101,7 +101,7 @@ namespace Flows.DAL.Migrations
                     b.ToTable("PlayerStats");
                 });
 
-            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResult", b =>
+            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResults", b =>
                 {
                     b.Property<Guid>("PlayerGUID")
                         .HasColumnType("uniqueidentifier");
@@ -129,6 +129,9 @@ namespace Flows.DAL.Migrations
 
                     b.Property<decimal>("MaxSpeed")
                         .HasColumnType("decimal(5,2)");
+
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("TotalDistance")
                         .HasColumnType("decimal(9,2)");
@@ -213,7 +216,7 @@ namespace Flows.DAL.Migrations
                     b.Navigation("Player");
                 });
 
-            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResult", b =>
+            modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResults", b =>
                 {
                     b.HasOne("Flows.DAL.Models.Player", "Player")
                         .WithMany()

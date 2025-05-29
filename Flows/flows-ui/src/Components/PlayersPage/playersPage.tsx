@@ -4,7 +4,7 @@ import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { NavigateFunction, useNavigate, useOutletContext } from "react-router-dom";
 import { JSX } from "react/jsx-runtime";
-import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PLAYER_ADD_SUCCESS_MESSAGE, PLAYER_DELETE_DEFAULT_ERROR_MESSAGE, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, PLAYERS_PAGE_TOASTER_ID, SEND_TO_TRAINING_BUTTON_LABEL, TOAST_POSITION, TOAST_TIMEOUT_VALUE, UPDATE_ERROR_KEY } from "../../Library/constants";
+import { ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_LABEL, ERROR_TITLE, PLAYER_ADD_SUCCESS_MESSAGE, PLAYER_DELETE_DEFAULT_ERROR_MESSAGE, PLAYER_HAS_BEEN_ASSIGNED_TO_TRAINING_MESSAGE, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, PLAYERS_PAGE_TOASTER_ID, SEND_TO_TRAINING_BUTTON_LABEL, TOAST_POSITION, TOAST_TIMEOUT_VALUE, UPDATE_ERROR_KEY } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { ADD_BUTTON_ICON, DELETE_BUTTON_ICON, EDIT_BUTTON_ICON, SEND_TO_TRAINING_BUTTON_ICON } from "../../Library/styleConstants";
@@ -90,6 +90,17 @@ export const PlayersPage = (): JSX.Element => {
 		});
 	};
 
+	const onSendToTraining = (): void => {
+		toggleSendToTrainingPopup();
+
+		notifyMessage({
+			intent: ToastIntentValues.Success,
+			title: PLAYER_HAS_BEEN_ASSIGNED_TO_TRAINING_MESSAGE,
+			messages: [],
+			dispatchToast: dispatchToast
+		});
+	};
+
 	const onSelectionChange = (selectedItemsIds: Set<TableRowId>): void => {
 		const selectedPlayerFromList: IPlayer[] = (players ?? []).filter((player: IPlayer): boolean => selectedItemsIds.has(player.PlayerUid));
 		setSelectedPlayers(selectedPlayerFromList.map((player: IPlayer): string => player.PlayerUid));
@@ -161,7 +172,7 @@ export const PlayersPage = (): JSX.Element => {
 					playersUids={selectedPlayers}
 					loadQueryKey={getPlayersQueryKey}
 					onClose={toggleSendToTrainingPopup}
-					onSuccess={onAddPlayer}
+					onSendToTrainingSuccess={onSendToTraining}
 				/>
 			}
 		</div>

@@ -50,20 +50,20 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
         }
     }, [selectedTrainingId]);
 
-    const sendToTrainingMutation: UseMutationResult<void, AxiosError<string>, { playerUids: string[]; trainingUid: string }> = useMutation({
-		...services.playersService.AssignToTraining(),
-		onSuccess: (): void => {
-			props.onClose();
-		},
-		onError: (error: AxiosError<string>): void => {
-			const errorMessage: string | undefined = error.response?.data;
+    const sendToTrainingMutation: UseMutationResult<void, AxiosError<string>, { playerUids: string[]; trainingUid: string, startTime: Date }> = useMutation({
+        ...services.playersService.AssignToTraining(),
+        onSuccess: (): void => {
+            props.onSendToTrainingSuccess();
+        },
+        onError: (error: AxiosError<string>): void => {
+            const errorMessage: string | undefined = error.response?.data;
 
-			setErrors((prev: Map<string, string[]>): Map<string, string[]> => {
+            setErrors((prev: Map<string, string[]>): Map<string, string[]> => {
                 prev.set(PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, [PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE]);
                 return prev;
             });
-		}
-	});
+        }
+    });
 
     const validate = (): boolean => {
         if (!selectedTrainingId) {
@@ -80,7 +80,7 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
         if (!validate())
             return;
 
-        sendToTrainingMutation.mutate({ playerUids: props.playersUids, trainingUid: selectedTrainingId });
+        sendToTrainingMutation.mutate({ playerUids: props.playersUids, trainingUid: selectedTrainingId, startTime: selectedTrainingTime });
     };
 
     const getTrainingNameById = React.useCallback((id: string): string => {

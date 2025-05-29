@@ -7,14 +7,14 @@ export interface ITrainingResults {
     Name: string;
     Duration: number;
     StartTime: Date;
-    TrainingType: TrainingType;
-    Position: Position;
-    TotalDistance: number;
-    MaxSpeed: number;
-    AverageSpeed: number;
-    AverageHeartRate: number;
-    MaxHeartRate: number;
-    CaloriesBurned: number;
-    BodyTemperature: number;
-    Vo2Max: number;
+    TrainingType?: TrainingType;
+    Position?: Position;
+    TotalDistance?: number;
+    MaxSpeed?: number;
+    AverageSpeed?: number;
+    AverageHeartRate?: number;
+    MaxHeartRate?: number;
+    CaloriesBurned?: number;
+    BodyTemperature?: number;
+    Vo2Max?: number;
 }

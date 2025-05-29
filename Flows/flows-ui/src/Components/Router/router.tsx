@@ -23,7 +23,7 @@ const routes: RouteObject[] = [
                 path: "/",
                 element:
                     <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
-                        <LandingPage />
+                        <SchedulePage />
                     </RoleGuard>,
             },
             {

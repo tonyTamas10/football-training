@@ -137,22 +137,23 @@ namespace Flows.BLL
             }
         }
 
-        public void SendToTraining(PlayerTrainingDTO dto)
+        public void SendToTraining(PlayerTrainingDTO playerTrainingDto)
         {
-            if (dto.PlayerUids.Count() == 0 || dto.TrainingUid == Guid.Empty)
+            if (playerTrainingDto.PlayerUids.Count() == 0 || playerTrainingDto.TrainingUid == Guid.Empty)
             {
                 LogAndThrowValidationException("Both PlayerUid and TrainingUid must be specified.");
             }
 
             try
             {
-                var results = dto.PlayerUids
+                var results = playerTrainingDto.PlayerUids
                 .Select(playerUid => new PlayerTrainingResults
                 {
                     PlayerGUID = playerUid,
                     Player = _bLContext.DALContext.PlayersDAL.GetById(playerUid),
-                    TrainingGUID = dto.TrainingUid,
-                    Training = _bLContext.DALContext.TrainingsDAL.GetById(dto.TrainingUid),
+                    TrainingGUID = playerTrainingDto.TrainingUid,
+                    Training = _bLContext.DALContext.TrainingsDAL.GetById(playerTrainingDto.TrainingUid),
+                    StartTime = playerTrainingDto.StartTime.ToLocalTime()
                 })
                 .ToList();
 
@@ -178,7 +179,7 @@ namespace Flows.BLL
         {
             if (string.IsNullOrWhiteSpace(dto.Name))
             {
-                LogAndThrowValidationException("The Name of the player is required.");
+                LogAndThrowValidationException("The name of the player is required.");
             }
             if (dto.Name.Length > 255)
             {

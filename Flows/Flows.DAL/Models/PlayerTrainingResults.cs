@@ -15,6 +15,8 @@ namespace Flows.DAL.Models
 
         public Training Training { get; set; }
 
+        public DateTime StartTime { get; set; }
+
         [Column(TypeName = "decimal(9,2)")]
         public decimal TotalDistance { get; set; }
 
