@@ -14,5 +14,10 @@ namespace Flows.DAL.Repositories
             DatabaseContext.TrainingResults.AddRange(trainingResult);
             DatabaseContext.SaveChanges();
         }
+
+        public List<PlayerTrainingResults> GetAll()
+        {
+            return DatabaseContext.TrainingResults.ToList();
+        }
     }
 }

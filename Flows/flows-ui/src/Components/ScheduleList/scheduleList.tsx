@@ -1,17 +1,16 @@
 import { DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, TableColumnDefinition, TableRowId } from "@fluentui/react-components";
 import { ReactNode, useEffect, useState } from "react";
-import { CHECKBOX_INDICATOR_SIZE, DATAGRID_SELECTIONMODE_MULTISELECT, DESCRIPTION_HEADER, DESCRIPTION_HEADER_ID, NAME_HEADER, NAME_HEADER_ID, PLAYERS_COUNT_HEADER, PLAYERS_COUNT_HEADER_ID, TIME_HEADER, TIME_HEADER_ID, TYPE_HEADER, TYPE_HEADER_ID } from "../../Library/constants";
+import { CHECKBOX_INDICATOR_SIZE, NAME_HEADER, NAME_HEADER_ID, PLAYERS_COUNT_HEADER, PLAYERS_COUNT_HEADER_ID, TIME_HEADER, TIME_HEADER_ID, TYPE_HEADER, TYPE_HEADER_ID } from "../../Library/constants";
 import { ColumnType } from "../../Library/Enums/ColumnType";
-import { FieldType } from "../../Library/Enums/FieldType";
+import { TrainingType } from "../../Library/Enums/TrainingType";
 import { IColumnData, ItemModel } from "../../Library/types";
 import { getTableColumns } from "../../Library/Utils/listColumnUtils";
 import { IField } from "../../Models/IField";
+import { ITraining } from "../../Models/ITraining";
+import { ITrainingResults } from "../../Models/ITrainingResults";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 import { columnSizingOptions, fieldListContainerClassName } from "./scheduleList.styles";
 import { IScheduleListProps } from "./scheduleList.types";
-import { ITraining } from "../../Models/ITraining";
-import { ITrainingResults } from "../../Models/ITrainingResults";
-import { TrainingType } from "../../Library/Enums/TrainingType";
 
 export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
     const dataGridRowSelectionCell: object = {
@@ -33,7 +32,7 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
             type: ColumnType.String,
             name: TIME_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): string => (item as ITrainingResults).StartTime.toLocaleString()
+            getValue: (item: ItemModel): string => new Date((item as ITrainingResults).StartTime).toLocaleTimeString()
         },
         {
             columnId: TYPE_HEADER_ID,
@@ -77,17 +76,13 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
                     columns={columns}
                     sortable
                     getRowId={(field: IField): TableRowId => field.FieldUid}
-                    onSelectionChange={onSelectionChange}
-                    selectionMode={DATAGRID_SELECTIONMODE_MULTISELECT}
                     resizableColumns
                     columnSizingOptions={columnSizingOptions}
                     resizableColumnsOptions={{
                         autoFitColumns: false
                     }}>
                     <DataGridHeader>
-                        <DataGridRow
-                            selectionCell={dataGridRowSelectionCell}
-                        >
+                        <DataGridRow>
                             {({ renderHeaderCell }): ReactNode => (
                                 <DataGridHeaderCell>
                                     {renderHeaderCell()}
@@ -95,11 +90,11 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
                             )}
                         </DataGridRow>
                     </DataGridHeader>
-                    <DataGridBody<IField>>
+                    <DataGridBody<ITrainingResults>>
                         {({ item, rowId }) => (
-                            <DataGridRow<IField>
+                            <DataGridRow<ITrainingResults>
                                 key={rowId}
-                                selectionCell={dataGridRowSelectionCell}
+                                onClick={() => props.onOpenPlayerTrainingResults(item)}
                             >
                                 {({ renderCell }): ReactNode => (
                                     <DataGridCell>

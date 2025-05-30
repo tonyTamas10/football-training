@@ -10,6 +10,7 @@ import { RoleGuard } from "../RoleGuard/roleGuard";
 import { Root } from "../Root/root";
 import { TrainingsPage } from "../Trainings/trainingsPage";
 import { UsersPage } from "../UsersPage/usersPage";
+import { ScheduledTrainingDetails } from "../ScheduledTrainingDetails/scheduledTrainingDetails";
 
 const routes: RouteObject[] = [
     {
@@ -56,6 +57,12 @@ const routes: RouteObject[] = [
                         <EditProjectPage />
                     </RoleGuard>
             },
+            {
+                path: `${SCHEDULE_NAVIGATION_PATH}/:trainingUid`, element:
+                    <RoleGuard acceptedRoles={[Role.Administrator]}>
+                        <ScheduledTrainingDetails />
+                    </RoleGuard>
+            }
         ]
     },
     {

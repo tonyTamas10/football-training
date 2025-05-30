@@ -1,6 +1,6 @@
 ﻿namespace Flows.Library.Models
 {
-    public class PlayerTrainingDTO
+    public class PlayersTrainingDTO
     {
         #region Properties
         public List<Guid> PlayerUids { get; set; }

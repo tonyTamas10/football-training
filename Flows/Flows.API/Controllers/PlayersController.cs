@@ -118,11 +118,11 @@ namespace Flows.API.Controllers
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public IActionResult AssignToTraining([FromBody] PlayerTrainingDTO playerTrainingDTO)
+        public IActionResult AssignToTraining([FromBody] PlayersTrainingDTO playersTrainingDTO)
         {
             try
             {
-                _blContext.PlayersBL.SendToTraining(playerTrainingDTO);
+                _blContext.PlayersBL.SendToTraining(playersTrainingDTO);
                 return Ok();
             }
             catch (Exception ex)

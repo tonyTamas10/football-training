@@ -6,18 +6,21 @@ import { PlayersService } from "../playersService";
 import { TrainingsService } from "../trainingsService";
 import { UsersService } from "../usersService";
 import { IServices, IServicesProviderProps } from "./servicesContext.types";
+import { PlayerTrainingResultsService } from "../playerTrainingResultsService";
 
 const queryClient: QueryClient = new QueryClient();
 const playersService: PlayersService = new PlayersService();
 const fieldsService: FieldsService = new FieldsService();
 const usersService: UsersService = new UsersService();
 const trainingsService: TrainingsService = new TrainingsService();
+const playerTrainingResultsService: PlayerTrainingResultsService = new PlayerTrainingResultsService();
 
 const services: IServices = {
     fieldsService: fieldsService,
     playersService: playersService,
     usersService: usersService,
-    trainingsService: trainingsService
+    trainingsService: trainingsService,
+    playerTrainingResultsService: playerTrainingResultsService,
 };
 
 const ServicesContext: Context<IServices | undefined> = createContext<IServices | undefined>(undefined);

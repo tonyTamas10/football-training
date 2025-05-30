@@ -1,0 +1,18 @@
+import { AxiosError } from "axios";
+import { ITrainingResults } from "../Models/ITrainingResults";
+import { BaseService } from "./baseService";
+import { UseQueryOptions } from "@tanstack/react-query";
+
+export class PlayerTrainingResultsService extends BaseService {
+    public constructor() {
+        super("api/PlayerTrainingResults");
+    }
+
+    public GetTodayTrainings = (): UseQueryOptions<ITrainingResults[], AxiosError<string, any>> => {
+        return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>("");
+    }
+
+    public GetByTrainingUid = (trainingUid: string): UseQueryOptions<ITrainingResults[], AxiosError<string, any>> => {
+        return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>(`GetByTrainingUid/${trainingUid}`);
+    }
+}

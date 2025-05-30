@@ -137,23 +137,23 @@ namespace Flows.BLL
             }
         }
 
-        public void SendToTraining(PlayerTrainingDTO playerTrainingDto)
+        public void SendToTraining(PlayersTrainingDTO playersTrainingDto)
         {
-            if (playerTrainingDto.PlayerUids.Count() == 0 || playerTrainingDto.TrainingUid == Guid.Empty)
+            if (playersTrainingDto. PlayerUids.Count() == 0 || playersTrainingDto.TrainingUid == Guid.Empty)
             {
                 LogAndThrowValidationException("Both PlayerUid and TrainingUid must be specified.");
             }
 
             try
             {
-                var results = playerTrainingDto.PlayerUids
+                var results = playersTrainingDto.PlayerUids
                 .Select(playerUid => new PlayerTrainingResults
                 {
                     PlayerGUID = playerUid,
                     Player = _bLContext.DALContext.PlayersDAL.GetById(playerUid),
-                    TrainingGUID = playerTrainingDto.TrainingUid,
-                    Training = _bLContext.DALContext.TrainingsDAL.GetById(playerTrainingDto.TrainingUid),
-                    StartTime = playerTrainingDto.StartTime.ToLocalTime()
+                    TrainingGUID = playersTrainingDto.TrainingUid,
+                    Training = _bLContext.DALContext.TrainingsDAL.GetById(playersTrainingDto.TrainingUid),
+                    StartTime = playersTrainingDto.StartTime.ToLocalTime()
                 })
                 .ToList();
 

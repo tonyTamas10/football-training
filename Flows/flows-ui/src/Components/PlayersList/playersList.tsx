@@ -72,14 +72,14 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 
 	useEffect((): void => {
 		if (props.shouldClearSelection) {
-			props.onSelectionChange(new Set<TableRowId>());
+			props.onSelectionChange && props.onSelectionChange(new Set<TableRowId>());
 			setSelectedItemsIds(new Set<TableRowId>());
 		}
 	}, [props.shouldClearSelection]);
 
 	const onSelectionChange = (_: React.MouseEvent | React.KeyboardEvent, data: OnSelectionChangeData): void => {
 		setSelectedItemsIds(data.selectedItems);
-		props.onSelectionChange(data.selectedItems);
+		props.onSelectionChange && props.onSelectionChange(data.selectedItems);
 	};
 
 	return (
@@ -103,7 +103,7 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 						}}
 					>
 						<DataGridHeader>
-							<DataGridRow selectionCell={dataGridRowSelectionCell}>
+							<DataGridRow selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell}>
 								{({ renderHeaderCell }: { renderHeaderCell: () => React.ReactNode; }) => (
 									<DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
 								)}
@@ -111,7 +111,7 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 						</DataGridHeader>
 						<DataGridBody<IPlayer>>
 							{({ item, rowId }: { item: IPlayer; rowId: string | number; }) => (
-								<DataGridRow<IPlayer> key={rowId} selectionCell={dataGridRowSelectionCell}>
+								<DataGridRow<IPlayer> key={rowId} selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell}>
 									{({ renderCell }: { renderCell: (item: IPlayer) => React.ReactNode; }) => (
 										<DataGridCell>{renderCell(item)}</DataGridCell>
 									)}
