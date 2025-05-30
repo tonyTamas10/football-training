@@ -8,10 +8,15 @@ import { useServicesContext } from "../../Services/ServicesContext/servicesConte
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { IPlayer } from "../../Models/IPlayer";
 import { ITrainingResults } from "../../Models/ITrainingResults";
+import { PlayerTrainingResultsPopup } from "../PlayerTrainingResultsPopup/playerTrainingResultsPopup";
+import React from "react";
 
 export const ScheduledTrainingDetails = (): JSX.Element => {
     const { trainingUid } = useParams();
     const toasterId: string = useId(PLAYERS_PAGE_TOASTER_ID);
+
+    const [isPlayerTrainingResultsPopupOpen, setIsPlayerTrainingResultsPopupOpen] = React.useState<boolean>(false);
+    const [selectedPlayer, setSelectedPlayer] = React.useState<IPlayer>();
 
     const service: IServices = useServicesContext();
 
@@ -22,7 +27,12 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
         if (!playerTrainingResults || !players)
             return [];
 
-        return players?.filter((player: IPlayer) => playerTrainingResults.find((playerTraining: ITrainingResults): boolean => playerTraining.PlayerUid === player.PlayerUid) ?? false);
+        return players.filter((player: IPlayer) => playerTrainingResults.find((playerTraining: ITrainingResults): boolean => playerTraining.PlayerUid === player.PlayerUid) ?? false);
+    };
+
+    const onPlayerClick = (playerUid: string): void => {
+        setIsPlayerTrainingResultsPopupOpen(true);
+        setSelectedPlayer(players!.find((player: IPlayer): boolean => player.PlayerUid === playerUid));
     };
 
     return (
@@ -34,8 +44,13 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
             />
             <PlayersList
                 players={getPlayersByTrainingUid()}
-                isLoading={false}
+                isLoading={arePlayersLoading || arePlayerTrainingResultsLoading}
                 shouldShowCheckbox={false}
+                onPlayerClick={onPlayerClick}
+            />
+            <PlayerTrainingResultsPopup 
+                isOpen={isPlayerTrainingResultsPopupOpen}
+                selectedPlayer={selectedPlayer!}
             />
         </div>
     );

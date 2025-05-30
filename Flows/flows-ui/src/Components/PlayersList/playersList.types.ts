@@ -7,4 +7,5 @@ export interface IPlayersListProps {
 	shouldClearSelection?: boolean;
 	shouldShowCheckbox?: boolean;
 	onSelectionChange?: (selectedItems: Set<TableRowId>) => void;
+	onPlayerClick?: (playerUid: string) => void;
 };

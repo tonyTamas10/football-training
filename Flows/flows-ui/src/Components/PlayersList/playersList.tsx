@@ -82,6 +82,13 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 		props.onSelectionChange && props.onSelectionChange(data.selectedItems);
 	};
 
+	const onPlayerClick = (playerUid: string): void => {
+		if (!props.onPlayerClick || !playerUid)
+			return;
+
+		props.onPlayerClick(playerUid);
+	};
+
 	return (
 		<div className={tableContainerClassName}>
 			{
@@ -111,7 +118,7 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 						</DataGridHeader>
 						<DataGridBody<IPlayer>>
 							{({ item, rowId }: { item: IPlayer; rowId: string | number; }) => (
-								<DataGridRow<IPlayer> key={rowId} selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell}>
+								<DataGridRow<IPlayer> key={rowId} onClick={(): void => onPlayerClick(item.PlayerUid)} selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell}>
 									{({ renderCell }: { renderCell: (item: IPlayer) => React.ReactNode; }) => (
 										<DataGridCell>{renderCell(item)}</DataGridCell>
 									)}
