@@ -103,11 +103,11 @@ namespace Flows.DAL.Migrations
 
             modelBuilder.Entity("Flows.DAL.Models.PlayerTrainingResults", b =>
                 {
-                    b.Property<Guid>("PlayerGUID")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("TrainingGUID")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<Guid>("PlayerTrainingResultsGUID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("PlayerTrainingResultsGUID")
+                        .HasDefaultValueSql("NEWID()");
 
                     b.Property<int>("AverageHeartRate")
                         .HasColumnType("int");
@@ -130,18 +130,28 @@ namespace Flows.DAL.Migrations
                     b.Property<decimal>("MaxSpeed")
                         .HasColumnType("decimal(5,2)");
 
+                    b.Property<Guid>("PlayerGUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("TotalDistance")
                         .HasColumnType("decimal(9,2)");
 
+                    b.Property<Guid>("TrainingGUID")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal>("Vo2Max")
                         .HasColumnType("decimal(5,2)");
 
-                    b.HasKey("PlayerGUID", "TrainingGUID");
+                    b.HasKey("PlayerTrainingResultsGUID");
 
                     b.HasIndex("TrainingGUID");
+
+                    b.HasIndex("PlayerGUID", "TrainingGUID", "StartTime")
+                        .IsUnique()
+                        .HasDatabaseName("UX_PlayerTrainingResults_Player_Training_StartTime");
 
                     b.ToTable("TrainingResults");
                 });

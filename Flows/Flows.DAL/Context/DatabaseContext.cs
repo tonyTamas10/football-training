@@ -41,18 +41,29 @@ namespace Flows.DAL.Context
                 .WithOne(p => p.PlayerStats)
                 .HasForeignKey<PlayerStats>(ps => ps.PlayerGUID);
 
-            modelBuilder.Entity<PlayerTrainingResults>()
-                .HasKey(ptr => new { ptr.PlayerGUID, ptr.TrainingGUID });
+            modelBuilder.Entity<PlayerTrainingResults>(entity =>
+            {
+                entity.HasKey(e => e.PlayerTrainingResultsGUID);
 
-            modelBuilder.Entity<PlayerTrainingResults>()
-                .HasOne(ptr => ptr.Player)
-                .WithMany()
-                .HasForeignKey(ptr => ptr.PlayerGUID);
+                entity.Property(e => e.PlayerTrainingResultsGUID)
+                      .HasColumnName("PlayerTrainingResultsGUID")
+                      .HasColumnType("uniqueidentifier")
+                      .HasDefaultValueSql("NEWID()");
 
-            modelBuilder.Entity<PlayerTrainingResults>()
-                .HasOne(ptr => ptr.Training)
-                .WithMany()
-                .HasForeignKey(ptr => ptr.TrainingGUID);
+                entity.HasIndex(e => new { e.PlayerGUID, e.TrainingGUID, e.StartTime })
+                      .IsUnique()
+                      .HasDatabaseName("UX_PlayerTrainingResults_Player_Training_StartTime");
+
+                entity.HasOne(e => e.Player)
+                      .WithMany()
+                      .HasForeignKey(e => e.PlayerGUID)
+                      .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(e => e.Training)
+                      .WithMany()
+                      .HasForeignKey(e => e.TrainingGUID)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
         }
         #endregion Methods
     }

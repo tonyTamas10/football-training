@@ -3,10 +3,10 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Flows.DAL.Models
 {
-    [PrimaryKey(nameof(PlayerGUID), nameof(TrainingGUID))]
     public class PlayerTrainingResults
     {
         #region Properties
+        public Guid PlayerTrainingResultsGUID { get; set; }
         public Guid PlayerGUID { get; set; }
 
         public Player Player { get; set; }

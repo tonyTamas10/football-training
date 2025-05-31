@@ -139,7 +139,7 @@ namespace Flows.BLL
 
         public void SendToTraining(PlayersTrainingDTO playersTrainingDto)
         {
-            if (playersTrainingDto. PlayerUids.Count() == 0 || playersTrainingDto.TrainingUid == Guid.Empty)
+            if (playersTrainingDto.PlayerUids.Count() == 0 || playersTrainingDto.TrainingUid == Guid.Empty)
             {
                 LogAndThrowValidationException("Both PlayerUid and TrainingUid must be specified.");
             }
