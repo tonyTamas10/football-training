@@ -7,6 +7,7 @@ export interface IScheduleListProps {
     isLoading: boolean;
     isFetching: boolean;
     shouldClearSelection: boolean;
+    playersTrainingResults: ITrainingResults[];
     onSelectionChange: (selectedItems: Set<TableRowId>) => void;
     onOpenPlayerTrainingResults: (training: ITrainingResults) => void;
 };

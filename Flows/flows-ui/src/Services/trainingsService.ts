@@ -11,6 +11,10 @@ export class TrainingsService extends BaseService {
     public GetAll = (): UseQueryOptions<ITraining[], AxiosError<string, any>> => {
         return this.CreateGetQuery<ITraining[], AxiosError<string, any>>("");
     };
+
+    public getById = (trainingUid: string): UseQueryOptions<ITraining, AxiosError<string, any>> => {
+        return this.CreateGetQuery<ITraining, AxiosError<string, any>>(`${trainingUid}`);
+    };
     
     public AddTraining = (): UseMutationOptions<string, unknown, ITraining> => {
         return this.CreatePostQuery<string, ITraining>("");

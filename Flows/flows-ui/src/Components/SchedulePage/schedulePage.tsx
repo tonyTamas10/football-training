@@ -53,27 +53,39 @@ export const SchedulePage = (): JSX.Element => {
 	};
 
 	const getCombinedTrainings = React.useCallback((): ITrainingResults[] => {
-		if (!trainingsResult || !scheduleResult)
+		if (!trainingsResult || !scheduleResult) {
 			return [];
+		}
 
-		return scheduleResult
-			.map((scheduleTraining: ITrainingResults): ITrainingResults => {
-				const training = trainingsResult.find(tempTraining => tempTraining.TrainingUid === scheduleTraining.TrainingUid);
+		const combinedMap = new Map<string, ITrainingResults>();
 
-				if (!training)
-					return {} as ITrainingResults;
+		scheduleResult.forEach(scheduleItem => {
+			const matchingTraining = trainingsResult.find(
+				t => t.TrainingUid === scheduleItem.TrainingUid
+			);
 
-				return {
-					PlayerUid: scheduleTraining.PlayerUid,
-					TrainingUid: training.TrainingUid,
-					Name: training.Name,
-					Duration: training.Duration,
-					StartTime: scheduleTraining.StartTime
-				};
-			})
-			.filter((item): item is ITrainingResults => item !== undefined)
-			.sort((a, b): number => Date.parse(a.StartTime.toLocaleString()) - Date.parse(b.StartTime.toLocaleString()));
+			if (!matchingTraining) {
+				return;
+			}
+
+			const mergedEntry: ITrainingResults = {
+				PlayerUid: scheduleItem.PlayerUid,
+				TrainingUid: matchingTraining.TrainingUid,
+				Name: matchingTraining.Name,
+				Duration: matchingTraining.Duration,
+				StartTime: scheduleItem.StartTime
+			};
+
+			combinedMap.set(scheduleItem.TrainingUid, mergedEntry);
+		});
+
+		const combinedArray = Array.from(combinedMap.values()).sort((a, b) => {
+			return Date.parse(a.StartTime.toLocaleString()) - Date.parse(b.StartTime.toLocaleString());
+		});
+
+		return combinedArray;
 	}, [trainingsResult, scheduleResult]);
+
 
 	const toolBarButtons: JSX.Element[] = [
 		<IconLabelButton label={ADD_BUTTON_LABEL} iconName={ADD_BUTTON_ICON} isDisabled={isButtonDisabled(ADD_BUTTON_LABEL)} onClick={() => { }} />,
@@ -104,6 +116,7 @@ export const SchedulePage = (): JSX.Element => {
 			<ScheduleList
 				isLoading={isScheduleResultLoading}
 				trainings={getCombinedTrainings()}
+				playersTrainingResults={scheduleResult!}
 				onSelectionChange={() => { }}
 				shouldClearSelection={false}
 				selectedItems={new Set()}

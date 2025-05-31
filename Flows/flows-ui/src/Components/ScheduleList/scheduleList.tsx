@@ -1,6 +1,6 @@
 import { DataGrid, DataGridBody, DataGridCell, DataGridHeader, DataGridHeaderCell, DataGridRow, OnSelectionChangeData, TableColumnDefinition, TableRowId } from "@fluentui/react-components";
 import { ReactNode, useEffect, useState } from "react";
-import { CHECKBOX_INDICATOR_SIZE, NAME_HEADER, NAME_HEADER_ID, PLAYERS_COUNT_HEADER, PLAYERS_COUNT_HEADER_ID, TIME_HEADER, TIME_HEADER_ID, TYPE_HEADER, TYPE_HEADER_ID } from "../../Library/constants";
+import { CHECKBOX_INDICATOR_SIZE, NAME_HEADER, NAME_HEADER_ID, PLAYERS_COUNT_HEADER, PLAYERS_COUNT_HEADER_ID, TIME_HEADER, TIME_HEADER_ID, TRAINING_TYPE_HEADER, TRAINING_TYPE_HEADER_ID } from "../../Library/constants";
 import { ColumnType } from "../../Library/Enums/ColumnType";
 import { TrainingType } from "../../Library/Enums/TrainingType";
 import { IColumnData, ItemModel } from "../../Library/types";
@@ -11,13 +11,15 @@ import { ITrainingResults } from "../../Models/ITrainingResults";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 import { columnSizingOptions, fieldListContainerClassName } from "./scheduleList.styles";
 import { IScheduleListProps } from "./scheduleList.types";
+import { IServices } from "../../Services/ServicesContext/servicesContext.types";
+import { useFetchQuery } from "../../Services/Hooks/hooks";
+import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
 
 export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
-    const dataGridRowSelectionCell: object = {
-        checkboxIndicator: {
-            size: CHECKBOX_INDICATOR_SIZE
-        }
-    };
+
+    const context: IServices = useServicesContext();
+
+    const { data: trainingsResult, queryKey: trainingsResultKey, isLoading: isTrainingsResultLoading, error: trainingsError } = useFetchQuery(context.trainingsService.GetAll());
 
     const columnsData: IColumnData[] = [
         {
@@ -32,23 +34,43 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
             type: ColumnType.String,
             name: TIME_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): string => new Date((item as ITrainingResults).StartTime).toLocaleTimeString()
+            getValue: (item: ItemModel): string => {
+                const startDate: string = new Date((item as ITrainingResults).StartTime).toLocaleTimeString();
+                const duration: number = (item as ITraining).Duration;
+                const endDate: string = new Date(new Date((item as ITrainingResults).StartTime).getTime() + duration * 1000).toLocaleTimeString();
+                return `${startDate} - ${endDate}`;
+            }
         },
         {
-            columnId: TYPE_HEADER_ID,
+            columnId: TRAINING_TYPE_HEADER_ID,
             type: ColumnType.String,
-            name: TYPE_HEADER,
+            name: TRAINING_TYPE_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): string => TrainingType[(item as ITraining).TrainingType]
+            getValue: (item: ItemModel): string => getTrainingType((item as ITraining).TrainingUid)
         },
         {
             columnId: PLAYERS_COUNT_HEADER_ID,
             type: ColumnType.Number,
             name: PLAYERS_COUNT_HEADER,
             isSortable: false,
-            getValue: (item: ItemModel): string => (item as ITraining).Duration.toString()
+            getValue: (item: ItemModel): string => getPlayersCount((item as ITraining).TrainingUid).toString()
         }
     ];
+
+    const getPlayersCount = (trainingUid: string): number => {
+        if (!props.playersTrainingResults)
+            return 0;
+
+        return props.playersTrainingResults.filter((result: ITrainingResults): boolean => result.TrainingUid === trainingUid).length;
+    };
+
+    const getTrainingType = (trainingUid: string): string => {
+        if (!trainingsResult)
+            return "";
+
+        const training: ITraining | undefined = trainingsResult.find((t: ITraining): boolean => t.TrainingUid === trainingUid);
+        return training ? TrainingType[training.TrainingType] : "";
+    }
 
     const columns: TableColumnDefinition<ITrainingResults>[] = getTableColumns(columnsData);
 

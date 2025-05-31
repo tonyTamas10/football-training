@@ -1,15 +1,15 @@
+import { Title2, Toaster, useId } from "@fluentui/react-components";
+import React from "react";
 import { useParams } from "react-router-dom";
-import PlayersList from "../PlayersList/playersList";
-import { Toaster, useId } from "@fluentui/react-components";
-import { elementsContainerClassName } from "../PlayersPage/playersPage.style";
-import { PLAYERS_PAGE_TOASTER_ID, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
-import { IServices } from "../../Services/ServicesContext/servicesContext.types";
-import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
-import { useFetchQuery } from "../../Services/Hooks/hooks";
+import { PLAYERS_PAGE_TOASTER_ID, TOAST_POSITION, TOAST_TIMEOUT_VALUE, TRAINING_DETAILS_PAGE_TITLE } from "../../Library/constants";
 import { IPlayer } from "../../Models/IPlayer";
 import { ITrainingResults } from "../../Models/ITrainingResults";
+import { useFetchQuery } from "../../Services/Hooks/hooks";
+import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
+import { IServices } from "../../Services/ServicesContext/servicesContext.types";
+import PlayersList from "../PlayersList/playersList";
+import { elementsContainerClassName } from "../PlayersPage/playersPage.style";
 import { PlayerTrainingResultsPopup } from "../PlayerTrainingResultsPopup/playerTrainingResultsPopup";
-import React from "react";
 
 export const ScheduledTrainingDetails = (): JSX.Element => {
     const { trainingUid } = useParams();
@@ -22,6 +22,7 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
 
     const { data: players, isLoading: arePlayersLoading } = useFetchQuery(service.playersService.GetAll());
     const { data: playerTrainingResults, isLoading: arePlayerTrainingResultsLoading } = useFetchQuery(service.playerTrainingResultsService.GetByTrainingUid(trainingUid!));
+    const { data: training, isLoading: isTrainingLoading } = useFetchQuery(service.trainingsService.getById(trainingUid!));
 
     const getPlayersByTrainingUid = (): IPlayer[] => {
         if (!playerTrainingResults || !players)
@@ -42,13 +43,14 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
                 position={TOAST_POSITION}
                 timeout={TOAST_TIMEOUT_VALUE}
             />
+            {!isTrainingLoading && <Title2>{`${TRAINING_DETAILS_PAGE_TITLE}${training!.Name}`}</Title2>}
             <PlayersList
                 players={getPlayersByTrainingUid()}
-                isLoading={arePlayersLoading || arePlayerTrainingResultsLoading}
+                isLoading={arePlayersLoading || arePlayerTrainingResultsLoading || isTrainingLoading}
                 shouldShowCheckbox={false}
                 onPlayerClick={onPlayerClick}
             />
-            <PlayerTrainingResultsPopup 
+            <PlayerTrainingResultsPopup
                 isOpen={isPlayerTrainingResultsPopupOpen}
                 selectedPlayer={selectedPlayer!}
             />
