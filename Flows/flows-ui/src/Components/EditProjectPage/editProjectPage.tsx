@@ -25,7 +25,7 @@ import { editProjectContainerClassName, editProjectPageClassName, toolBarContain
 import { IFieldDisabledState, InputDataTypes, IPageState, statusIconsList } from "./editProjectPage.types";
 
 export const EditProjectPage = (): JSX.Element => {
-    const { projectUid } = useParams();
+    const { playerUid } = useParams();
     const navigate: NavigateFunction = useNavigate();
     const currentUser: IUser = useOutletContext();
 
@@ -48,7 +48,7 @@ export const EditProjectPage = (): JSX.Element => {
         isFieldsError: false
     });
 
-    const { data: projectData, queryKey, isLoading, isError, error } = useFetchQuery<IEditPlayerData>(context.playersService.GetEditPlayer(projectUid!));
+    const { data: projectData, queryKey, isLoading, isError, error } = useFetchQuery<IEditPlayerData>(context.playersService.GetEditPlayer(playerUid!));
 
     useEffect((): void => {
         if (!error)

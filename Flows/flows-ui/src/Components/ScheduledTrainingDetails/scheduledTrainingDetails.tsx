@@ -36,6 +36,14 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
         setSelectedPlayer(players!.find((player: IPlayer): boolean => player.PlayerUid === playerUid));
     };
 
+    const getPlayerTrainingResultsByPlayerUid = (playerUid?: string): ITrainingResults => {
+        if (!playerUid || !playerTrainingResults)
+            return {} as ITrainingResults;
+
+        const trainingResults: ITrainingResults = playerTrainingResults.find((trainingResult: ITrainingResults): boolean => trainingResult.PlayerUid === playerUid) ?? {} as ITrainingResults;
+        return trainingResults;
+    };
+
     return (
         <div className={elementsContainerClassName}>
             <Toaster
@@ -53,6 +61,7 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
             <PlayerTrainingResultsPopup
                 isOpen={isPlayerTrainingResultsPopupOpen}
                 selectedPlayer={selectedPlayer!}
+                playerTrainingResults={getPlayerTrainingResultsByPlayerUid(selectedPlayer?.PlayerUid)}
             />
         </div>
     );

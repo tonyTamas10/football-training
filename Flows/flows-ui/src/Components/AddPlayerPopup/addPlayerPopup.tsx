@@ -4,7 +4,7 @@ import { AxiosError } from "axios";
 import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { popupContentContainerClassName, popupContentItemClassName } from "../../Library/classNameConstants";
-import { ADD_PLAYER_POPUP_TITLE, CLOSE_BUTTON_TEXT, DEFAULT_SAVE_BUTTON_TEXT, REQUIRED_FIELD_ERRORS_TITLE, REQUIRED_FIELD_NAME_MESSAGE, SINGLE_LINE_TEXT_FIELD_MAX_LENGTH, TEXT_INPUT_LENGTH_EXCEEDED_ERROR_MESSAGE, UPDATE_ERROR_KEY } from "../../Library/constants";
+import { ADD_PLAYER_POPUP_TITLE, CLOSE_BUTTON_TEXT, DEFAULT_SAVE_BUTTON_TEXT, REQUIRED_FIELD_ERRORS_TITLE, REQUIRED_FIELD_NAME_MESSAGE, REQUIRED_FIELD_NATIONALITY_MESSAGE, SINGLE_LINE_TEXT_FIELD_MAX_LENGTH, TEXT_INPUT_LENGTH_EXCEEDED_ERROR_MESSAGE, UPDATE_ERROR_KEY } from "../../Library/constants";
 import { BaseFoot } from "../../Library/Enums/BaseFoot";
 import { Position } from "../../Library/Enums/Position";
 import { renderErrorMessageBar } from "../../Library/Utils/errorUtils/errorUtils";
@@ -85,6 +85,10 @@ export const AddPlayerPopup = forwardRef((props: IAddPlayerPopupProps, ref: Forw
 
         if (playerToAdd.Name === "") {
             requiredMessages.push(REQUIRED_FIELD_NAME_MESSAGE);
+        }
+
+        if (playerToAdd.Nationality === "") {
+            requiredMessages.push(REQUIRED_FIELD_NATIONALITY_MESSAGE);
         }
 
         if (requiredMessages.length > 0) {

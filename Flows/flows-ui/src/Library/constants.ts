@@ -185,6 +185,7 @@ export const START_DATE_ERROR_MESSAGE: string = "Start date must be later than o
 export const END_DATE_LATER_THAN_TODAY_ERROR_MESSAGE: string = "End date must be later than or today";
 export const END_DATE_ERROR_MESSAGE: string = "End date must be later than start date";
 export const REQUIRED_FIELD_NAME_MESSAGE: string = "Name";
+export const REQUIRED_FIELD_NATIONALITY_MESSAGE: string = "Nationality";
 export const REQUIRED_FIELD_OWNER_MESSAGE: string = "Owner";
 export const DATE_ERROR_TITLE: string = "Invalid date selection";
 export const LENGTH_ERROR_TITLE: string = "Invalid length";

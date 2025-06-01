@@ -7,6 +7,7 @@ import { IconAppearance } from "./types";
 export const DATE_STRING_OPTIONS: Intl.DateTimeFormatOptions = { month: "long", year: "numeric", day: "numeric" };
 export const DATE_STRING_LOCALES: string = "default";
 export const TRANSPARENT_COLOR: string = "transparent";
+export const DEFAULT_DIALOG_HEIGHT: string = "50vh";
 //#endregion General
 
 //#region Components Styling

@@ -47,6 +47,22 @@ namespace Flows.API.Controllers
             }
         }
 
+        [HttpGet("EditPlayer/{playerGuid}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public IActionResult GetEditPlayer([FromRoute] Guid playerGuid)
+        {
+            try
+            {
+                var player = _blContext.PlayersBL.GetById(playerGuid);
+                return Ok(player);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
         [HttpPost]
         [Consumes("application/json")]
         [ProducesResponseType(StatusCodes.Status201Created)]
