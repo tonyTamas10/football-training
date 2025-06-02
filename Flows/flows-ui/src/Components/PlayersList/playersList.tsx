@@ -18,21 +18,21 @@ export const columnArray: IColumnData[] = [
 		columnId: NAME_HEADER_ID,
 		name: NAME_HEADER,
 		type: ColumnType.String,
-		isSortable: false,
+		isSortable: true,
 		getValue: (item: ItemModel): string => (item as IPlayer).Name
 	},
 	{
 		columnId: AGE_HEADER_ID,
 		name: AGE_HEADER,
 		type: ColumnType.String,
-		isSortable: false,
+		isSortable: true,
 		getValue: (item: ItemModel): string => (item as IPlayer).Age.toString()
 	},
 	{
 		columnId: NATIONALITY_HEADER_ID,
 		name: NATIONALITY_HEADER,
 		type: ColumnType.String,
-		isSortable: false,
+		isSortable: true,
 		getValue: (item: ItemModel): string => (item as IPlayer).Nationality
 	},
 	{
@@ -40,7 +40,7 @@ export const columnArray: IColumnData[] = [
 		name: POSITION_HEADER,
 		columnId: POSITION_HEADER_ID,
 		getValue: (item: ItemModel): string => Position[(item as IPlayer).Position],
-		isSortable: false
+		isSortable: true
 	},
 	{
 		columnId: HEIGHT_HEADER_ID,
@@ -60,7 +60,7 @@ export const columnArray: IColumnData[] = [
 		columnId: BASE_FOOT_HEADER_ID,
 		name: BASE_FOOT_HEADER,
 		type: ColumnType.String,
-		isSortable: false,
+		isSortable: true,
 		getValue: (item: ItemModel): string => BaseFoot[(item as IPlayer).BaseFoot]
 	}
 ];
@@ -110,7 +110,7 @@ const PlayersList: React.FC<IPlayersListProps> = (props: IPlayersListProps): JSX
 						}}
 					>
 						<DataGridHeader>
-							<DataGridRow selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell}>
+							<DataGridRow selectionCell={props.shouldShowCheckbox === false ? null : dataGridRowSelectionCell} >
 								{({ renderHeaderCell }: { renderHeaderCell: () => React.ReactNode; }) => (
 									<DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
 								)}

@@ -28,7 +28,7 @@ export const TrainingsList = (props: ITrainingsListProps): JSX.Element => {
             name: NAME_HEADER,
             columnId: NAME_HEADER_ID,
             getValue: (item: ItemModel): string => (item as ITraining).Name,
-            isSortable: false
+            isSortable: true
         },
         {
             type: ColumnType.String,
@@ -42,14 +42,14 @@ export const TrainingsList = (props: ITrainingsListProps): JSX.Element => {
             name: POSITION_HEADER,
             columnId: POSITION_HEADER_ID,
             getValue: (item: ItemModel): string => Position[(item as ITraining).Position],
-            isSortable: false
+            isSortable: true
         },
         {
             type: ColumnType.String,
             name: TRAINING_TYPE_HEADER,
             columnId: TRAINING_TYPE_HEADER_ID,
             getValue: (item: ItemModel): string => TrainingType[(item as ITraining).TrainingType],
-            isSortable: false
+            isSortable: true
         }
     ];
 
@@ -78,7 +78,7 @@ export const TrainingsList = (props: ITrainingsListProps): JSX.Element => {
                     onSelectionChange={onSelectionChange}
                 >
                     <DataGridHeader>
-                        <DataGridRow selectionCell={dataGridRowSelectionCell}>
+                        <DataGridRow selectionCell={dataGridRowSelectionCell} >
                             {({ renderHeaderCell }: { renderHeaderCell: () => React.ReactNode }) => (
                                 <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
                             )}

@@ -9,8 +9,12 @@ export const MetricCard = (props: IMetricCardProps): JSX.Element => {
         <div className={metricCardStyles.metricCardContainer}>
             <Card className={metricCardStyles.metricCard}>
                 <CardHeader
+                    style={{ fontSize: "1.1rem", fontWeight: "bold" }}
                     header={props.name}
                 />
+                <div className={metricCardStyles.metricCardValue}>
+                    {props.value}
+                </div>
             </Card>
         </div>
     );

@@ -270,6 +270,7 @@ export const SELECT_FIELDS_PLACEHOLDER: string = "Select Fields...";
 export const DEFAULT_SAVE_BUTTON_TEXT: string = "Save";
 export const CLOSE_BUTTON_TEXT: string = "Close";
 export const ADD_PLAYER_POPUP_TITLE: string = "Add Player";
+export const DONE_BUTTON_TEXT: string = "Done";
 //#endregion AddProjectPopup
 
 //#region Add/Edit Popup Buttons

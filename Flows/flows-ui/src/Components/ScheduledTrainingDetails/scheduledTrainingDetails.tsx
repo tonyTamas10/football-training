@@ -44,6 +44,11 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
         return trainingResults;
     };
 
+    const onClosePlayerTrainingResultsPopup = (): void => {
+        setSelectedPlayer(undefined);
+        setIsPlayerTrainingResultsPopupOpen(false);
+    };
+
     return (
         <div className={elementsContainerClassName}>
             <Toaster
@@ -62,6 +67,7 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
                 isOpen={isPlayerTrainingResultsPopupOpen}
                 selectedPlayer={selectedPlayer!}
                 playerTrainingResults={getPlayerTrainingResultsByPlayerUid(selectedPlayer?.PlayerUid)}
+                onClose={onClosePlayerTrainingResultsPopup}
             />
         </div>
     );

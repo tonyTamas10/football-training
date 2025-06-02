@@ -5,4 +5,5 @@ export interface IPlayerTrainingResultsPopupProps {
     isOpen: boolean;
     selectedPlayer: IPlayer;
     playerTrainingResults: ITrainingResults;
+    onClose: () => void;
 }

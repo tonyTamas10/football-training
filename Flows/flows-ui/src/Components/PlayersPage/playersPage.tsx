@@ -92,6 +92,7 @@ export const PlayersPage = (): JSX.Element => {
 
 	const onSendToTraining = (): void => {
 		toggleSendToTrainingPopup();
+		setShouldClearSelection(true);
 
 		notifyMessage({
 			intent: ToastIntentValues.Success,

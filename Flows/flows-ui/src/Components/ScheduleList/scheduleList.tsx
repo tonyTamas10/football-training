@@ -14,6 +14,7 @@ import { IScheduleListProps } from "./scheduleList.types";
 import { IServices } from "../../Services/ServicesContext/servicesContext.types";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
+import React from "react";
 
 export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
 
@@ -33,7 +34,7 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
             columnId: TIME_HEADER_ID,
             type: ColumnType.String,
             name: TIME_HEADER,
-            isSortable: false,
+            isSortable: true,
             getValue: (item: ItemModel): string => {
                 const startDate: string = new Date((item as ITrainingResults).StartTime).toLocaleTimeString();
                 const duration: number = (item as ITraining).Duration;
@@ -88,12 +89,23 @@ export const ScheduleList = (props: IScheduleListProps): JSX.Element => {
         props.onSelectionChange(data.selectedItems);
     };
 
+    const sortedTrainings = React.useMemo(() => {
+        return props.trainings.sort((a, b) => {
+            const aStart = new Date(a.StartTime).getTime();
+            const aEnd = aStart + (a as ITrainingResults).Duration * 1000;
+            const bStart = new Date(b.StartTime).getTime();
+            const bEnd = bStart + (b as ITrainingResults).Duration * 1000;
+
+            return aStart === bStart ? aEnd - bEnd : aStart - bStart;
+        });
+    }, [props.trainings]);
+
     return (
         <div className={fieldListContainerClassName}>
             {props.isLoading || props.isFetching
                 ? <LoadingSpinner />
                 : <DataGrid
-                    items={props.trainings}
+                    items={sortedTrainings}
                     selectedItems={selectedItemsIds}
                     columns={columns}
                     sortable

@@ -207,21 +207,6 @@ export const EditTrainingPopup = (props: ITrainingPopupProps) => {
                                     <Textarea id={DESCRIPTION_INPUT_ID} onChange={onDescriptionChange} value={training.Description} />
                                 </div>
                                 <div className={errorContainerClassName}>
-                                    <Label htmlFor="trainingTypeCombo">Training Type</Label>
-                                    <Combobox
-                                        id="trainingTypeCombo"
-                                        value={TrainingType[training.TrainingType]}
-                                        selectedOptions={[TrainingType[training.TrainingType] ?? TrainingType.Endurance]}
-                                        onOptionSelect={onTrainingTypeChange}
-                                    >
-                                        {Object.keys(TrainingType).filter(key => isNaN(Number(key))).map(option => (
-                                            <Option key={option}>
-                                                {option}
-                                            </Option>
-                                        ))}
-                                    </Combobox>
-                                </div>
-                                <div className={errorContainerClassName}>
                                     <Label htmlFor="positionCombo">Position</Label>
                                     <Combobox
                                         id="positionCombo"
@@ -230,6 +215,21 @@ export const EditTrainingPopup = (props: ITrainingPopupProps) => {
                                         onOptionSelect={onPositionChange}
                                     >
                                         {Object.keys(Position).filter(key => isNaN(Number(key))).map(option => (
+                                            <Option key={option}>
+                                                {option}
+                                            </Option>
+                                        ))}
+                                    </Combobox>
+                                </div>
+                                <div className={errorContainerClassName}>
+                                    <Label htmlFor="trainingTypeCombo">Training Type</Label>
+                                    <Combobox
+                                        id="trainingTypeCombo"
+                                        value={TrainingType[training.TrainingType]}
+                                        selectedOptions={[TrainingType[training.TrainingType] ?? TrainingType.Endurance]}
+                                        onOptionSelect={onTrainingTypeChange}
+                                    >
+                                        {Object.keys(TrainingType).filter(key => isNaN(Number(key))).map(option => (
                                             <Option key={option}>
                                                 {option}
                                             </Option>
