@@ -49,6 +49,23 @@ namespace Flows.BLL
             }
         }
 
+        public List<PlayerTrainingResultsDTO> GetByPlayerUid(Guid playerUid)
+        {
+            try
+            {
+                var results = _bLContext.DALContext.PlayerTrainingResultsDAL
+                    .GetAll()
+                    .Where(r => r.PlayerGUID == playerUid)
+                    .ToList();
+                return _mapper.Map<List<PlayerTrainingResultsDTO>>(results);
+            }
+            catch (Exception ex)
+            {
+                LogAndThrowError(ex, $"Error while retrieving results for player with GUID: {playerUid}.");
+                return null;
+            }
+        }
+
         //public void AddResults(PlayerTrainingResultsDTO playerTrainingResultsDTO)
         //{
         //    if (playerTrainingResultsDTO.PlayerUids == null || !playerTrainingResultsDTO.PlayerUids.Any() || playerTrainingResultsDTO.TrainingUid == Guid.Empty)

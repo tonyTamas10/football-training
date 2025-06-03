@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouteObject } from "react-router-dom";
-import { ACCESS_DENIED_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, SCHEDULE_NAVIGATION_PATH, TRAININGS_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
+import { ACCESS_DENIED_NAVIGATION_PATH, CHARTS_NAVIGATION_PATH, PLAYER_INFO_NAVIGATION_PATH, PLAYERS_NAVIGATION_PATH, SCHEDULE_NAVIGATION_PATH, TRAININGS_NAVIGATION_PATH, USERS_NAVIGATION_PATH } from "../../Library/constants";
 import { Role } from "../../Library/Enums/Role";
 import { AccessDeniedPage } from "../AccessDeniedPage/accessDeniedPage";
 import { EditProjectPage } from "../EditProjectPage/editProjectPage";
@@ -11,6 +11,7 @@ import { Root } from "../Root/root";
 import { TrainingsPage } from "../Trainings/trainingsPage";
 import { UsersPage } from "../UsersPage/usersPage";
 import { ScheduledTrainingDetails } from "../ScheduledTrainingDetails/scheduledTrainingDetails";
+import { ChartsPage } from "../ChartsPage/chartsPage";
 
 const routes: RouteObject[] = [
     {
@@ -37,6 +38,12 @@ const routes: RouteObject[] = [
                 path: TRAININGS_NAVIGATION_PATH, element:
                     <RoleGuard acceptedRoles={[Role.Administrator]}>
                         <TrainingsPage />
+                    </RoleGuard>
+            },
+            {
+                path: CHARTS_NAVIGATION_PATH, element:
+                    <RoleGuard acceptedRoles={[Role.Administrator, Role.Coach, Role.StaffMember]}>
+                        <ChartsPage />
                     </RoleGuard>
             },
             {

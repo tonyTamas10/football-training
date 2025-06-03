@@ -45,5 +45,21 @@ namespace Flows.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet("GetByPlayerUid/{playerUid}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public IActionResult GetByPlayerUid([FromRoute] Guid playerUid)
+        {
+            try
+            {
+                var results = _blContext.PlayerTrainingResultsBL.GetByPlayerUid(playerUid);
+                return Ok(results);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

@@ -112,14 +112,14 @@ namespace Flows.DAL.Migrations
                     b.Property<int>("AverageHeartRate")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("AverageSpeed")
-                        .HasColumnType("decimal(5,2)");
+                    b.Property<double>("AverageSpeed")
+                        .HasColumnType("float");
 
-                    b.Property<decimal>("BodyTemperature")
-                        .HasColumnType("decimal(4,2)");
+                    b.Property<double>("BodyTemperature")
+                        .HasColumnType("float");
 
-                    b.Property<decimal>("CaloriesBurned")
-                        .HasColumnType("decimal(7,2)");
+                    b.Property<double>("CaloriesBurned")
+                        .HasColumnType("float");
 
                     b.Property<TimeSpan>("Duration")
                         .HasColumnType("time");
@@ -127,8 +127,8 @@ namespace Flows.DAL.Migrations
                     b.Property<int>("MaxHeartRate")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("MaxSpeed")
-                        .HasColumnType("decimal(5,2)");
+                    b.Property<double>("MaxSpeed")
+                        .HasColumnType("float");
 
                     b.Property<Guid>("PlayerGUID")
                         .HasColumnType("uniqueidentifier");
@@ -136,14 +136,14 @@ namespace Flows.DAL.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
 
-                    b.Property<decimal>("TotalDistance")
-                        .HasColumnType("decimal(9,2)");
+                    b.Property<double>("TotalDistance")
+                        .HasColumnType("float");
 
                     b.Property<Guid>("TrainingGUID")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("Vo2Max")
-                        .HasColumnType("decimal(5,2)");
+                    b.Property<double>("Vo2Max")
+                        .HasColumnType("float");
 
                     b.HasKey("PlayerTrainingResultsGUID");
 

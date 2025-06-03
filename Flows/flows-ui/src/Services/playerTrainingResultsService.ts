@@ -15,4 +15,8 @@ export class PlayerTrainingResultsService extends BaseService {
     public GetByTrainingUid = (trainingUid: string): UseQueryOptions<ITrainingResults[], AxiosError<string, any>> => {
         return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>(`GetByTrainingUid/${trainingUid}`);
     }
+
+    public GetByPlayerUid = (playerUid: string): UseQueryOptions<ITrainingResults[], AxiosError<string, any>> => {
+        return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>(`GetByPlayerUid/${playerUid}`);
+    }
 }

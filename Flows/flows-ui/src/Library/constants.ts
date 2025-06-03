@@ -386,14 +386,10 @@ export const PLAYER_STATUS_SUBMITTED: string = "Submitted";
 //#endregion PlayersList
 
 //#region TabList
-export const USERS_PER_ROLE_TAB_TITLE: string = "Users per role";
-export const USERS_PER_ROLE_TAB_VALUE: string = "userPerRole";
-export const PLAYER_PER_TRAINING_TAB_TITLE: string = "Projects per training";
-export const PLAYER_PER_TRAINING_TAB_VALUE: string = "playersPerStage";
-export const MEMBERS_PER_PLAYER_TITLE: string = "Members per player";
-export const MEMBERS_PER_PLAYER_VALUE: string = "membersPerProject";
-export const PLAYERS_TIMELINE_STATUS_TAB_TITLE: string = "Projects timeline";
-export const PLAYERS_TIMELINE_STATUS_TAB_VALUE: string = "playersTimelineStatus";
+export const TOP_SPEED_TAB_VALUE: string = "topSpeedTab";
+export const TOP_SPEED_TAB_TITLE: string = "Top Speed";
+export const TOTAL_DISTANCE_TAB_VALUE: string = "totalDistanceTab";
+export const TOTAL_DISTANCE_TAB_TITLE: string = "Total Distance";
 //#endregion TabList
 
 //#region ChartLegend

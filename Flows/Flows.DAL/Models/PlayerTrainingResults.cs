@@ -17,27 +17,21 @@ namespace Flows.DAL.Models
 
         public DateTime StartTime { get; set; }
 
-        [Column(TypeName = "decimal(9,2)")]
-        public decimal TotalDistance { get; set; }
+        public double TotalDistance { get; set; }
 
-        [Column(TypeName = "decimal(5,2)")]
-        public decimal MaxSpeed { get; set; }
+        public double MaxSpeed { get; set; }
 
-        [Column(TypeName = "decimal(5,2)")]
-        public decimal AverageSpeed { get; set; }
+        public double AverageSpeed { get; set; }
 
         public int AverageHeartRate { get; set; }
 
         public int MaxHeartRate { get; set; }
 
-        [Column(TypeName = "decimal(7,2)")]
-        public decimal CaloriesBurned { get; set; }
+        public double CaloriesBurned { get; set; }
 
-        [Column(TypeName = "decimal(4,2)")]
-        public decimal BodyTemperature { get; set; }
+        public double BodyTemperature { get; set; }
 
-        [Column(TypeName = "decimal(5,2)")]
-        public decimal Vo2Max { get; set; }
+        public double Vo2Max { get; set; }
 
         public TimeSpan Duration { get; set; }
         #endregion Properties
