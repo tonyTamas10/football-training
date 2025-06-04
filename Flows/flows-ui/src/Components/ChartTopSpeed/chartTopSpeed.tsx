@@ -1,9 +1,11 @@
-import { IChartDataPoint, IChartProps, LineChart } from "@fluentui/react-charting";
+import { AreaChart, IChartProps, LineChart } from "@fluentui/react-charting";
 import { Toaster, useToastController } from "@fluentui/react-components";
 import { useId } from "@fluentui/react-hooks";
 import { Fragment, useEffect } from "react";
 import { ERROR_TITLE, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/constants";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
+import { CHART_HEIGHT, CHART_WIDTH, lineChartRootStyle } from "../../Library/styleConstants";
+import { IChartMetricsProps } from "../../Library/types";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
 import { ITrainingResults } from "../../Models/ITrainingResults";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
@@ -12,28 +14,13 @@ import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 
 const CHARTS_PAGE_TOASTER_ID = "ChartTopSpeedLast7Days_Toaster";
 
-const CHART_WIDTH = 1000;
-const CHART_HEIGHT = 300;
-const CHART_LINE_COLOR = "#0078D4";
-
-const lineChartRootStyle = {
-    root: {
-        margin: "0 auto",
-        maxWidth: CHART_WIDTH
-    }
-};
-
-interface IChartTopSpeedProps {
-    playerId: string;
-}
-
-export const ChartTopSpeed = ({ playerId }: IChartTopSpeedProps): JSX.Element => {
+export const ChartTopSpeed = (props: IChartMetricsProps): JSX.Element => {
     const toasterId = useId(CHARTS_PAGE_TOASTER_ID);
     const { dispatchToast } = useToastController(toasterId);
 
     const services = useServicesContext();
 
-    const { data: trainingResultsData, isLoading, error } = useFetchQuery<ITrainingResults[]>(services.playerTrainingResultsService.GetByPlayerUid(playerId));
+    const { data: trainingResultsData, isLoading, error } = useFetchQuery<ITrainingResults[]>(services.playerTrainingResultsService.GetByPlayerUid(props.playerId));
 
     useEffect((): void => {
         if (!error) return;
@@ -59,13 +46,12 @@ export const ChartTopSpeed = ({ playerId }: IChartTopSpeedProps): JSX.Element =>
                     .map((trainingResults: ITrainingResults) => ({
                         x: new Date(trainingResults.StartTime),
                         y: trainingResults.MaxSpeed!,
-                        xAxisCalloutData: trainingResults.StartTime.toLocaleString(),
+                        xAxisCalloutData: new Date(trainingResults.StartTime.toLocaleString()).toLocaleDateString("ro-RO")
                     })),
                 legend: "Top Speed",
                 lineOptions: {
                     lineBorderWidth: "4",
-                },
-                color: CHART_LINE_COLOR,
+                }
             },
         ];
 
@@ -86,7 +72,7 @@ export const ChartTopSpeed = ({ playerId }: IChartTopSpeedProps): JSX.Element =>
                 position={TOAST_POSITION}
                 timeout={TOAST_TIMEOUT_VALUE}
             />
-            <LineChart
+            <AreaChart
                 data={getChartProps()}
                 width={CHART_WIDTH}
                 height={CHART_HEIGHT}

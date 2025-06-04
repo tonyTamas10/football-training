@@ -24,3 +24,7 @@ export type IDictionary<K extends string, V> = {
 };
 
 export type ColumnValue = Date | string | FieldType;
+
+export interface IChartMetricsProps {
+    playerId: string;
+};

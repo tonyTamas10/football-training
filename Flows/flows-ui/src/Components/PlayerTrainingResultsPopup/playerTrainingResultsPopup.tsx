@@ -8,10 +8,10 @@ import { IPlayerTrainingResultsPopupProps } from "./playerTrainingResultsPopup.t
 
 export const PlayerTrainingResultsPopup = (props: IPlayerTrainingResultsPopupProps): JSX.Element => {
 
-    const getMetricFromTrainingResults = (metricValue: string, metricName: string): JSX.Element => {
+    const getMetricFromTrainingResults = (metricValue: string, metricName: string, metricDescription: string): JSX.Element => {
         return (
             <div key={metricName} className={popupContentItemClassName}>
-                <MetricCard name={metricName} value={metricValue} />
+                <MetricCard name={metricName} value={metricValue} description={metricDescription} />
             </div>
         );
     };
@@ -27,14 +27,14 @@ export const PlayerTrainingResultsPopup = (props: IPlayerTrainingResultsPopupPro
                     <DialogTitle>{`Player: ${props.selectedPlayer?.Name}`}</DialogTitle>
                     <DialogContent>
                         <div style={{ height: DEFAULT_DIALOG_HEIGHT }} className={popupContentContainerClassName}>
-                            {getMetricFromTrainingResults(props.playerTrainingResults.TotalDistance!.toString(), PlayerMetric.TotalDistance)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.MaxSpeed!.toString(), PlayerMetric.MaxSpeed)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.AverageSpeed!.toString(), PlayerMetric.AverageSpeed)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.MaxHeartRate!.toString(), PlayerMetric.MaxHeartRate)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.AverageHeartRate!.toString(), PlayerMetric.AverageHeartRate)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.BodyTemperature!.toString(), PlayerMetric.BodyTemperature)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.CaloriesBurned!.toString(), PlayerMetric.CaloriesBurned)}
-                            {getMetricFromTrainingResults(props.playerTrainingResults.Vo2Max!.toString(), PlayerMetric.VO2Max)}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.TotalDistance!.toString(), PlayerMetric.TotalDistance, "Total distance covered during the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.MaxSpeed!.toString(), PlayerMetric.MaxSpeed, "Maximum speed achieved during the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.AverageSpeed!.toString(), PlayerMetric.AverageSpeed, "Average speed maintained throughout the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.MaxHeartRate!.toString(), PlayerMetric.MaxHeartRate, "Maximum heart rate recorded during the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.AverageHeartRate!.toString(), PlayerMetric.AverageHeartRate, "Average heart rate maintained throughout the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.BodyTemperature!.toString(), PlayerMetric.BodyTemperature, "Body temperature recorded during the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.CaloriesBurned!.toString(), PlayerMetric.CaloriesBurned, "Total calories burned during the training session.")}
+                            {getMetricFromTrainingResults(props.playerTrainingResults.Vo2Max!.toString(), PlayerMetric.VO2Max, "Maximum oxygen uptake during the training session.")}
                         </div>
                     </DialogContent>
                     <DialogActions>

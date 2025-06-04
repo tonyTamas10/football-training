@@ -11,6 +11,7 @@ export const MetricCard = (props: IMetricCardProps): JSX.Element => {
                 <CardHeader
                     style={{ fontSize: "1.1rem", fontWeight: "bold" }}
                     header={props.name}
+                    description={<div style={{ fontSize: "0.9rem", fontWeight: "lighter"}}>{props.description}</div>}
                 />
                 <div className={metricCardStyles.metricCardValue}>
                     {props.value}

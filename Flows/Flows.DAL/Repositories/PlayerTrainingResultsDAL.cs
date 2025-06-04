@@ -43,7 +43,7 @@ namespace Flows.DAL.Repositories
             var syntheticResults = new List<PlayerTrainingResults>();
 
             // 2. Loop over the past 7 calendar days (including today)
-            for (int daysAgo = 0; daysAgo < 7; daysAgo++)
+            for (int daysAgo = 0; daysAgo < 30; daysAgo++)
             {
                 DateTime sessionDate = DateTime.Today.AddDays(-daysAgo)
                                                      .AddHours(7)    // e.g., all sessions start at 07:00 local time

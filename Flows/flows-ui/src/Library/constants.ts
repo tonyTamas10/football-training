@@ -390,6 +390,16 @@ export const TOP_SPEED_TAB_VALUE: string = "topSpeedTab";
 export const TOP_SPEED_TAB_TITLE: string = "Top Speed";
 export const TOTAL_DISTANCE_TAB_VALUE: string = "totalDistanceTab";
 export const TOTAL_DISTANCE_TAB_TITLE: string = "Total Distance";
+export const MAX_HEART_RATE_TAB_VALUE: string = "maxHeartRateTab";
+export const MAX_HEART_RATE_TAB_TITLE: string = "Max Heart Rate";
+export const AVERAGE_HEART_RATE_TAB_VALUE: string = "averageHeartRateTab";
+export const AVERAGE_HEART_RATE_TAB_TITLE: string = "Average Heart Rate";
+export const BODY_TEMPERATURE_TAB_VALUE: string = "bodyTemperatureTab";
+export const BODY_TEMPERATURE_TAB_TITLE: string = "Body Temperature";
+export const CALORIES_BURNED_TAB_VALUE: string = "caloriesBurnedTab";
+export const CALORIES_BURNED_TAB_TITLE: string = "Calories Burned";
+export const VO2_MAX_TAB_VALUE: string = "vo2MaxTab";
+export const VO2_MAX_TAB_TITLE: string = "VO2 Max";
 //#endregion TabList
 
 //#region ChartLegend

@@ -21,14 +21,15 @@ export const ScheduledTrainingDetails = (): JSX.Element => {
     const service: IServices = useServicesContext();
 
     const { data: players, isLoading: arePlayersLoading } = useFetchQuery(service.playersService.GetAll());
-    const { data: playerTrainingResults, isLoading: arePlayerTrainingResultsLoading } = useFetchQuery(service.playerTrainingResultsService.GetByTrainingUid(trainingUid!));
+    const { data: playerTrainingResults, isLoading: arePlayerTrainingResultsLoading } = useFetchQuery(service.playerTrainingResultsService.GetTodayTrainings());
     const { data: training, isLoading: isTrainingLoading } = useFetchQuery(service.trainingsService.getById(trainingUid!));
 
     const getPlayersByTrainingUid = (): IPlayer[] => {
         if (!playerTrainingResults || !players)
             return [];
 
-        return players.filter((player: IPlayer) => playerTrainingResults.find((playerTraining: ITrainingResults): boolean => playerTraining.PlayerUid === player.PlayerUid) ?? false);
+        const filteredTrainingResults = playerTrainingResults.filter((playerTraining: ITrainingResults): boolean => playerTraining.TrainingUid === trainingUid);
+        return players.filter((player: IPlayer) => filteredTrainingResults.find((playerTraining: ITrainingResults): boolean => playerTraining.PlayerUid === player.PlayerUid) ?? false);
     };
 
     const onPlayerClick = (playerUid: string): void => {

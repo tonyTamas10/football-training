@@ -76,8 +76,15 @@ export const CHART_USERS_PER_ROLE_PROJECT_MEMBER_COLOR: string = "#e9c46a";
 
 //#region Chart Styles
 export const CHART_HEIGHT: number = 500;
-export const CHART_WIDTH: number = 400;
+export const CHART_WIDTH: number = 1400;
 export const CHART_INNER_RADIUS: number = 100;
+
+export const lineChartRootStyle = {
+    root: {
+        margin: "0 auto",
+        maxWidth: CHART_WIDTH
+    }
+};
 //#endregion Chart Styles
 
 //#region ColorPalette

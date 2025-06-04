@@ -17,6 +17,7 @@ export const useMetricCardStyles = makeStyles({
     metricCardValue: {
         fontSize: "1.5rem",
         fontWeight: "bold",
-        paddingRight: "20px"
+        paddingRight: "20px",
+        color: "#107c10"
     }
 });

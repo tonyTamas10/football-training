@@ -22,3 +22,10 @@ export const tabListContainerClassName: string = mergeStyles({
     margin: "2rem 2vw 2rem 2vw",
     overflowY: 'hidden'
 });
+
+export const comboboxContainerClassName: string = mergeStyles({
+    width: '20vw',
+    margin: '10px 2rem 0 2rem',
+    display: 'flex',
+    alignItems: 'center',
+});
