@@ -19,6 +19,7 @@ string? allowedOrigins = corsSettings["AllowedOrigins"];
 builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
         .AddNegotiate();
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddHttpClient();
 //builder.Services.AddScoped<IAuthorizationHandler, GetProjectHandler>();
 //builder.Services.AddScoped<IAuthorizationHandler, UpdateFieldValuesHandler>();
 //builder.Services.AddScoped<IAuthorizationHandler, UpdateProjectStatusHandler>();

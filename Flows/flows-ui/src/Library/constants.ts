@@ -446,3 +446,10 @@ export const ASSIGN_BUTTON_TEXT: string = "Assign";
 export const REQUIRED_SELECT_ERROR_KEY: string = "requiredSelect";
 export const REQUIRED_SELECT_MESSAGE: string = "Please select a training.";
 export const DEFAULT_ASSIGN_ERROR: string = "Failed to assign player to training.";
+
+export const PLAYER_INSIGHTS_BUTTON_TEXT: string = "Player Insights";
+export const CURRENT_PROGRESS_TEXT: string = "Current progress: ";
+export const PLAYER_INSIGHTS_TOP_PERFORMER_SUGGESTION: string = "Player’s performance shows steady gains. Maintain current workload and consider adding a slight volume increase or a new drill to keep them challenged.";
+export const PLAYER_INSIGHTS_FLAT_PERFORMANCE_SUGGESTION: string = "Player’s progress has leveled off. Revisit their weekly load—consider adding a recovery session midweek or swapping in a different type of workout to stimulate adaptation.";
+export const PLAYER_INSIGHTS_REGRESSING_PERFORMANCE_SUGGESTION: string = "Player’s metrics are trending downward. Reduce intensity, schedule a full recovery day, and reassess before loading back in.";
+export const PLAYER_INSIGHTS_NO_DATA_SUGGESTION: string = "No clear pattern detected. Continue collecting data and adjust once more information is available.";

@@ -61,5 +61,23 @@ namespace Flows.API.Controllers
                 return BadRequest(ex.Message);
             }
         }
+
+        [HttpGet("TrajectoryCluster/{playerUid}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<IActionResult> GetTrajectoryCluster([FromRoute] Guid playerUid)
+        {
+            try
+            {
+                var result = await _blContext.PlayerTrainingResultsBL.GetTrajectoryClusterAsync(playerUid);
+
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
     }
 }

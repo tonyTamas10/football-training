@@ -38,8 +38,6 @@ export const PlayersPage = (): JSX.Element => {
 
 	const { data: players = [], queryKey: getPlayersQueryKey, isLoading, error } = useFetchQuery(context.playersService.GetAll());
 
-	const navigate: NavigateFunction = useNavigate();
-
 	useEffect((): void => {
 		if (!error)
 			return;
@@ -109,10 +107,6 @@ export const PlayersPage = (): JSX.Element => {
 		setShouldClearSelection(false);
 	};
 
-	const onEdit = (): void => {
-		navigate(`${PLAYERS_NAVIGATION_PATH}${PLAYER_INFO_NAVIGATION_PATH}/${selectedPlayer!.PlayerUid}`);
-	};
-
 	const handleDelete = async (): Promise<void> => {
 		playersDeleteMutation.mutate(selectedPlayers);
 		setShouldClearSelection(true);
@@ -122,8 +116,6 @@ export const PlayersPage = (): JSX.Element => {
 		switch (buttonName) {
 			case ADD_BUTTON_LABEL:
 				return currentUser.Role !== Role.Administrator;
-			case EDIT_BUTTON_LABEL:
-				return selectedPlayers.length !== 1;
 			case SEND_TO_TRAINING_BUTTON_LABEL:
 				return selectedPlayers.length === 0;
 			case DELETE_BUTTON_LABEL:
@@ -135,7 +127,6 @@ export const PlayersPage = (): JSX.Element => {
 
 	const toolbarButtons: JSX.Element[] = [
 		<IconLabelButton label={ADD_BUTTON_LABEL} iconName={ADD_BUTTON_ICON} onClick={toggleAddPopup} isDisabled={isButtonDisabled(ADD_BUTTON_LABEL)} />,
-		<IconLabelButton label={EDIT_BUTTON_LABEL} iconName={EDIT_BUTTON_ICON} onClick={onEdit} isDisabled={isButtonDisabled(EDIT_BUTTON_LABEL)} />,
 		<IconLabelButton label={SEND_TO_TRAINING_BUTTON_LABEL} iconName={SEND_TO_TRAINING_BUTTON_ICON} onClick={toggleSendToTrainingPopup} isDisabled={isButtonDisabled(SEND_TO_TRAINING_BUTTON_LABEL)} />,
 		<ConfirmationDialog
 			content={DELETE_CONFIRMATION_MESSAGE}

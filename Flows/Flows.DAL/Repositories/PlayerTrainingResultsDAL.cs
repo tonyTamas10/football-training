@@ -15,12 +15,29 @@ namespace Flows.DAL.Repositories
             DatabaseContext.SaveChanges();
         }
 
+        public List<PlayerTrainingResults> FetchLast30DaysSessionsByPlayerUid(Guid playerUid)
+        {
+            DateTime cutoff = DateTime.UtcNow.Date.AddDays(-30);
+            return DatabaseContext.TrainingResults
+                .Where(r => r.PlayerGUID == playerUid && r.StartTime >= cutoff)
+                .OrderBy(r => r.StartTime.Date)
+                .Select(r => new PlayerTrainingResults
+                {
+                    PlayerGUID = r.PlayerGUID,
+                    StartTime = r.StartTime,
+                    TotalDistance = r.TotalDistance,
+                    MaxSpeed = r.MaxSpeed,
+                    Vo2Max = r.Vo2Max
+                })
+                .ToList();
+        }
+
         public List<PlayerTrainingResults> GetAll()
         {
+            //ExportPlayerTrajectoriesCsv("D:\\Facultate Tony\\Licenta\\player_trajectories.csv");
             //SeedLast7DaysOfTrainingResults();
             return DatabaseContext.TrainingResults.ToList();
         }
-
 
         public void SeedLast7DaysOfTrainingResults()
         {
@@ -133,6 +150,52 @@ namespace Flows.DAL.Repositories
         private static double RandomDouble(Random rng, double min, double max)
         {
             return min + rng.NextDouble() * (max - min);
+        }
+
+        public void ExportPlayerTrajectoriesCsv(string outputPath)
+        {
+            var points = FetchLast30DaysSessionsByPlayerUid(Guid.NewGuid());
+            var grouped = points
+                .GroupBy(p => p.PlayerGUID)
+                .ToList();
+
+            using var writer = new StreamWriter(outputPath);
+            writer.WriteLine("PlayerGUID,SlopeTotalDistance,SlopeMaxSpeed,SlopeVo2Max");
+
+            foreach (var group in grouped)
+            {
+                var ordered = group
+                    .OrderBy(p => p.StartTime)
+                    .ToList();
+
+                int n = ordered.Count;
+                if (n < 2) continue; // skip players with fewer than 2 sessions
+
+                var xs = Enumerable.Range(0, n).Select(i => (double)i).ToArray();
+                var ysTD = ordered.Select(p => p.TotalDistance).ToArray();
+                var ysMS = ordered.Select(p => p.MaxSpeed).ToArray();
+                var ysVO = ordered.Select(p => p.Vo2Max).ToArray();
+
+                double slopeTD = LinearSlope(xs, ysTD);
+                double slopeMS = LinearSlope(xs, ysMS);
+                double slopeVO = LinearSlope(xs, ysVO);
+
+                writer.WriteLine($"{group.Key},{slopeTD},{slopeMS},{slopeVO}");
+            }
+        }
+
+        // Compute slope via least‐squares fit of y = m·x + b
+        private static double LinearSlope(double[] x, double[] y)
+        {
+            int n = x.Length;
+            double sumX = x.Sum();
+            double sumY = y.Sum();
+            double sumXY = x.Zip(y, (xi, yi) => xi * yi).Sum();
+            double sumXX = x.Select(xi => xi * xi).Sum();
+
+            double numerator = (n * sumXY) - (sumX * sumY);
+            double denominator = (n * sumXX) - (sumX * sumX);
+            return denominator == 0 ? 0 : numerator / denominator;
         }
     }
 }

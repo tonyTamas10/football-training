@@ -1,6 +1,7 @@
 ﻿using Flows.DAL.Context;
 using Flows.DAL.Repositories;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Extensions.Configuration;
 using NLog;
 
 namespace Flows.BLL.Context
@@ -15,10 +16,11 @@ namespace Flows.BLL.Context
         private Lazy<PlayerTrainingResultsBL> _playerTrainingResultsBL;
         private Lazy<Logger> _logger;
         private readonly Lazy<IHttpContextAccessor> _httpContextAccessor;
+        private readonly Lazy<IConfiguration> _configuration;
         #endregion Members
 
         #region Constructor
-        public BLContext(IHttpContextAccessor httpContextAccessor)
+        public BLContext(IHttpContextAccessor httpContextAccessor, IConfiguration configuration)
         {
             _dalContext = new Lazy<DALContext>(() => new DALContext());
             _usersBL = new Lazy<UsersBL>(() => new UsersBL(this));
@@ -27,6 +29,7 @@ namespace Flows.BLL.Context
             _playerTrainingResultsBL = new Lazy<PlayerTrainingResultsBL>(() => new PlayerTrainingResultsBL(this));
             _logger = new Lazy<Logger>(() => LogManager.GetCurrentClassLogger());
             _httpContextAccessor = new Lazy<IHttpContextAccessor>(httpContextAccessor);
+            _configuration = new Lazy<IConfiguration>(() => configuration);
         }
         #endregion Constructor
 
@@ -40,6 +43,7 @@ namespace Flows.BLL.Context
         public Logger Logger => _logger.Value;
 
         public IHttpContextAccessor HttpContextAccessor => _httpContextAccessor.Value;
+        public IConfiguration Configuration => _configuration.Value;
         #endregion Properties
 
         #region Methods

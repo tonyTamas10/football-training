@@ -1,7 +1,8 @@
+import { UseQueryOptions } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { ITrainingResults } from "../Models/ITrainingResults";
+import { ITrajectoryClusterResult } from "../Models/ITrajectoryClusterResult";
 import { BaseService } from "./baseService";
-import { UseQueryOptions } from "@tanstack/react-query";
 
 export class PlayerTrainingResultsService extends BaseService {
     public constructor() {
@@ -18,5 +19,9 @@ export class PlayerTrainingResultsService extends BaseService {
 
     public GetByPlayerUid = (playerUid: string): UseQueryOptions<ITrainingResults[], AxiosError<string, any>> => {
         return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>(`GetByPlayerUid/${playerUid}`);
+    }
+
+    public TrajectoryCluster = (playerUid: string): UseQueryOptions<ITrajectoryClusterResult, AxiosError<string, any>> => {
+        return this.CreateGetQuery<ITrajectoryClusterResult, AxiosError<string, any>>(`TrajectoryCluster/${playerUid}`);
     }
 }
