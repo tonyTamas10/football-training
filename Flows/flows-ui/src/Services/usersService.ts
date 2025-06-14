@@ -1,9 +1,8 @@
 import { UseMutationOptions, UseQueryOptions } from "@tanstack/react-query";
-import { IUser } from "../Models/IUser";
-import { BaseService } from "./baseService";
-import { IOwnersAndMembers } from "../Models/IOwnersAndMembers";
 import { AxiosError } from "axios";
 import { IDictionary } from "../Library/types";
+import { IUser } from "../Models/IUser";
+import { BaseService } from "./baseService";
 
 export class UsersService extends BaseService {
     constructor() {
@@ -20,10 +19,6 @@ export class UsersService extends BaseService {
 
     public GetUsersPerRole = (): UseQueryOptions<IDictionary<string, number>, AxiosError<string, any>> => {
         return this.CreateGetQuery<IDictionary<string, number>, AxiosError<string, any>>("GetUsersPerRole");
-    };
-
-    public GetOwnersAndMembers = (): UseQueryOptions<IOwnersAndMembers, AxiosError<string, any>> => {
-        return this.CreateGetQuery<IOwnersAndMembers, AxiosError<string, any>>("OwnersAndMembers");
     };
 
     public AddUser = (): UseMutationOptions<string, unknown, IUser> => {

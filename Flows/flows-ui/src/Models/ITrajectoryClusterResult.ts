@@ -1,4 +1,4 @@
 export interface ITrajectoryClusterResult {
-  ClusterId: number;
-  ClusterName: string;
+	ClusterId: number;
+	ClusterName: string;
 }

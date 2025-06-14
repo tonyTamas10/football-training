@@ -6,5 +6,6 @@ export enum TrainingType {
     Passing = 4,
     Shooting = 5,
     Positioning = 6,
-    TeamShape = 7
+    TeamShape = 7,
+    Recovery = 8
 } 

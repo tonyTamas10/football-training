@@ -5,10 +5,9 @@ import { MessageBarIntent } from "@fluentui/react-message-bar";
 import { DataGridFocusMode } from "@fluentui/react-table";
 import { SelectionMode } from "@fluentui/react-utilities";
 import { GoogleChartWrapperChartType, GoogleVizEventName } from "react-google-charts";
+import { IPlayer } from "../Models/IPlayer";
 import { FieldType } from "./Enums/FieldType";
 import { Role } from "./Enums/Role";
-import { IStage } from "../Models/IStage";
-import { IPlayer } from "../Models/IPlayer";
 
 //#region Headers
 export const NAME_HEADER: string = "Name";
@@ -75,7 +74,6 @@ export const SCHEDULE_BUTTON_NAVBAR: string = 'Schedule';
 //#endregion Navbar Buttons Label
 
 //#region Others
-export const TRAINING_FIELDS_KEY: keyof IStage = "Fields";
 export const TEAM_NAME: string = "FC Barcelona";
 export const ADD_TRAINING_TITLE: string = "Add a training";
 export const EDIT_TRAINING_TITLE: string = "Edit a training";
@@ -407,24 +405,8 @@ export const PLAYER_STATUS_CHART_TITLE: string = "Projects by status";
 export const PLAYER_STATUS_DATA_HEADER: (string | number)[] = ['Status', 'Number of Projects for each status'];
 export const PLAYER_STATUS_CHART_TYPE: GoogleChartWrapperChartType | undefined = "PieChart";
 export const PLAYER_TIMELINE_CHART_TYPE: GoogleChartWrapperChartType | undefined = "Timeline";
-export const CHART_LEGEND_ADMINISTRATOR: string = "Administrator";
-export const CHART_LEGEND_PLAYER_OWNER: string = "Project Owner";
-export const CHART_LEGEND_PLAYER_MEMBER: string = "Project Member";
 export const CHART_MEMBERS_PER_PLAYER_DROPDOWN_PLACEHOLDER: string = "Select a player";
 //#endregion ChartLegend
-
-//#region LandingPage
-const RAUL_IMAGE_SRC: string = "Images/raul.png";
-const DENISA_IMAGE_SRC: string = "Images/denisa.png";
-const MALINA_IMAGE_SRC: string = "Images/malina.png";
-const MARTON_IMAGE_SRC: string = "Images/marton.png";
-const TONY_IMAGE_SRC: string = "Images/tony.png";
-const DARIA_IMAGE_SRC: string = "Images/daria.png";
-export const CENTER_IMAGE_SRC: string = "Images/internstellar-logo.png";
-export const CENTER_IMAGE_HEIGHT: number = 200;
-export const CENTER_IMAGE_WIDTH: number = 300;
-export const teamImagePaths: string[] = [RAUL_IMAGE_SRC, DENISA_IMAGE_SRC, DARIA_IMAGE_SRC, MALINA_IMAGE_SRC, MARTON_IMAGE_SRC, TONY_IMAGE_SRC];
-//#endregion LandingPage
 
 //#region Projects Timeline Chart
 export const CHART_PLAYERS_TIMELINE_PLACEHOLDER: string = "Select players...";

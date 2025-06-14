@@ -2,7 +2,7 @@ import { TableRowId, Title2, Toaster, useId, useToastController } from "@fluentu
 import { QueryClient, useMutation, UseMutationResult, useQueryClient } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
-import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, MOVE_DOWN_BUTTON_ICON, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_ICON, MOVE_UP_BUTTON_LABEL, SAVE_BUTTON_LABEL_TOOLBAR, SAVE_PLAYER_BUTTON_ICON, TOAST_POSITION, TOAST_TIMEOUT_VALUE, TRAINING_ADD_SUCCESS_MESSAGE, TRAINING_UPDATE_SUCCESS_MESSAGE, TRAININGS_DELETE_DEFAULT_ERROR_MESSAGE, TRAININGS_LOAD_DEFAULT_ERROR_MESSAGE, TRAININGS_PAGE_TITLE, TRAININGS_PAGE_TOASTER_ID, TRAININGS_UPDATE_BULK_DEFAULT_ERROR_MESSAGE } from "../../Library/constants";
+import { ADD_BUTTON_ICON, ADD_BUTTON_LABEL, CANCEL_BUTTON_LABEL, DELETE_BUTTON_ICON, DELETE_BUTTON_LABEL, DELETE_CONFIRMATION_MESSAGE, EDIT_BUTTON_ICON, EDIT_BUTTON_LABEL, ERROR_TITLE, MOVE_DOWN_BUTTON_LABEL, MOVE_UP_BUTTON_LABEL, SAVE_BUTTON_LABEL_TOOLBAR, TOAST_POSITION, TOAST_TIMEOUT_VALUE, TRAINING_ADD_SUCCESS_MESSAGE, TRAINING_UPDATE_SUCCESS_MESSAGE, TRAININGS_DELETE_DEFAULT_ERROR_MESSAGE, TRAININGS_LOAD_DEFAULT_ERROR_MESSAGE, TRAININGS_PAGE_TITLE, TRAININGS_PAGE_TOASTER_ID, TRAININGS_UPDATE_BULK_DEFAULT_ERROR_MESSAGE } from "../../Library/constants";
 import { DialogState } from "../../Library/Enums/DialogState";
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
@@ -14,8 +14,8 @@ import { ConfirmationDialog } from "../ConfirmationDialog/confirmationDialog";
 import { EditTrainingPopup } from "../EditTrainingPopup/editTrainingPopup";
 import { IconLabelButton } from "../IconLabelButton/iconLabelButton";
 import { ToolBar } from "../ToolBar/toolBar";
-import { containerClassName, titleClassName } from "./trainingsPage.styles";
 import { TrainingsList } from "../TrainingsList/trainingsList";
+import { containerClassName, titleClassName } from "./trainingsPage.styles";
 
 export const TrainingsPage = (): JSX.Element => {
     const queryClient: QueryClient = useQueryClient();
@@ -98,50 +98,10 @@ export const TrainingsPage = (): JSX.Element => {
         setShouldClearSelection(true);
     };
 
-    const onSave = async (): Promise<void> => {
-        const trainingsArray: ITraining[] = Array.from(modifiedTrainings);
-        trainingsBulkUpdateOrderMutation.mutate(trainingsArray);
-        setModifiedTrainings([]);
-        setShouldClearSelection(true);
-    };
-
     const onDelete = async (): Promise<void> => {
         const trainingUids: string[] = Array.from(selectedTrainings).map((trainingUid: TableRowId): string => trainingUid.toString());
         deleteMutation.mutate(trainingUids);
         setShouldClearSelection(true);
-    };
-
-    // const onChangeSelectedStageOrderClick = (direction: number): void => {
-    //     const currentIndex: number = getStageIndex(getSelectedItemId());
-    //     const swapIndex: number = currentIndex + direction;
-
-    //     if (swapIndex < 0 || swapIndex >= trainings.length) {
-    //         return;
-    //     }
-
-    //     const updatedTrainings: ITraining[] = [...trainings];
-    //     updatedTrainings[currentIndex].Order += direction;
-    //     updatedTrainings[swapIndex].Order -= direction;
-
-    //     [updatedTrainings[currentIndex], updatedTrainings[swapIndex]] = [updatedTrainings[swapIndex], updatedTrainings[currentIndex]];
-    //     updateModifiedTrainings([updatedTrainings[currentIndex], updatedTrainings[swapIndex]]);
-
-    //     setTrainings(updatedTrainings);
-    // };
-
-    const updateModifiedTrainings = (trainings: ITraining[]): void => {
-        setModifiedTrainings(prev => {
-            const newModifiedTrainings: ITraining[] = [...prev];
-
-            trainings.forEach((trainingToUpdate: ITraining): void => {
-                const index: number = newModifiedTrainings.findIndex((training: ITraining): boolean => training.TrainingUid === trainingToUpdate.TrainingUid);
-                if (index === -1) {
-                    newModifiedTrainings.push(trainingToUpdate);
-                }
-            });
-
-            return newModifiedTrainings;
-        });
     };
 
     const displayErrorMessage = (errorMessage: string) => {
@@ -187,9 +147,6 @@ export const TrainingsPage = (): JSX.Element => {
     const toolbarButtons: JSX.Element[] = [
         <IconLabelButton label={ADD_BUTTON_LABEL} iconName={ADD_BUTTON_ICON} onClick={onOpenAddPopup} isDisabled={isButtonDisabled(ADD_BUTTON_LABEL)} />,
         <IconLabelButton label={EDIT_BUTTON_LABEL} iconName={EDIT_BUTTON_ICON} onClick={onOpenEditPopup} isDisabled={isButtonDisabled(EDIT_BUTTON_LABEL)} />,
-        <IconLabelButton label={""} iconName={MOVE_UP_BUTTON_ICON} onClick={(): void => {}} isDisabled={isButtonDisabled(MOVE_UP_BUTTON_LABEL)} />,
-        <IconLabelButton label={""} iconName={MOVE_DOWN_BUTTON_ICON} onClick={(): void => {}} isDisabled={isButtonDisabled(MOVE_DOWN_BUTTON_LABEL)} />,
-        <IconLabelButton label={SAVE_BUTTON_LABEL_TOOLBAR} iconName={SAVE_PLAYER_BUTTON_ICON} onClick={onSave} isDisabled={isButtonDisabled(SAVE_BUTTON_LABEL_TOOLBAR)} />,
         <ConfirmationDialog
             content={DELETE_CONFIRMATION_MESSAGE}
             confirmButtonLabel={DELETE_BUTTON_LABEL}
@@ -215,7 +172,7 @@ export const TrainingsPage = (): JSX.Element => {
                     queryKey={queryKey}
                     onSaveSuccess={onSaveSuccess}
                 />}
-            <TrainingsList 
+            <TrainingsList
                 shouldClearSelection={shouldClearSelection}
                 trainings={trainings}
                 isLoading={isLoading}

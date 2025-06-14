@@ -1,21 +1,20 @@
-import { Button, Card, CardHeader, Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, DialogTrigger, Dropdown, Label, Option, OptionOnSelectData, Text } from "@fluentui/react-components";
+import { Button, Dialog, DialogActions, DialogBody, DialogContent, DialogSurface, DialogTitle, DialogTrigger, Dropdown, Label, Option, OptionOnSelectData } from "@fluentui/react-components";
 import { DatePicker } from "@fluentui/react-datepicker-compat";
 import { TimePicker, TimeSelectionData, TimeSelectionEvents } from "@fluentui/react-timepicker-compat";
 import { UseMutationResult, useMutation } from "@tanstack/react-query";
 import { AxiosError } from "axios";
 import React from "react";
 import { popupContentContainerClassName, popupContentItemClassName } from "../../Library/classNameConstants";
-import { ASSIGN_BUTTON_TEXT, CLOSE_BUTTON_TEXT, CURRENT_PROGRESS_TEXT, DIALOG_MODAL_TYPE, ERROR_TITLE, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE, PLAYER_INSIGHTS_BUTTON_TEXT, PLAYER_INSIGHTS_FLAT_PERFORMANCE_SUGGESTION, PLAYER_INSIGHTS_NO_DATA_SUGGESTION, PLAYER_INSIGHTS_REGRESSING_PERFORMANCE_SUGGESTION, PLAYER_INSIGHTS_TOP_PERFORMER_SUGGESTION, REQUIRED_FIELDS_TITLE, REQUIRED_SELECT_ERROR_KEY, REQUIRED_SELECT_MESSAGE, SEND_TO_TRAINING_TITLE, TRAINING_DATE_FIELD_LABEL, TRAINING_LABEL, TRAINING_TIME_FIELD_LABEL, TRAINING_TYPE_HEADER } from "../../Library/constants";
+import { ASSIGN_BUTTON_TEXT, CLOSE_BUTTON_TEXT, DIALOG_MODAL_TYPE, ERROR_TITLE, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_KEY, PLAYER_ALREADY_ASSIGNED_TO_TRAINING_ERROR_MESSAGE, PLAYER_INSIGHTS_BUTTON_TEXT, REQUIRED_FIELDS_TITLE, REQUIRED_SELECT_ERROR_KEY, REQUIRED_SELECT_MESSAGE, SEND_TO_TRAINING_TITLE, TRAINING_DATE_FIELD_LABEL, TRAINING_LABEL, TRAINING_TIME_FIELD_LABEL, TRAINING_TYPE_HEADER } from "../../Library/constants";
 import { TrainingType } from "../../Library/Enums/TrainingType";
 import { renderErrorMessageBar } from "../../Library/Utils/errorUtils/errorUtils";
 import { ITraining } from "../../Models/ITraining";
-import { ITrajectoryClusterResult } from "../../Models/ITrajectoryClusterResult";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
 import { IServices } from "../../Services/ServicesContext/servicesContext.types";
+import { PlayerInsightsCard } from "../PlayerInsightsCard/playerInsightsCard";
 import { SkeletonCluster } from "../SkeletonCluster/skeletonCluster";
 import { ISendToTrainingPopupProps } from "./sendToTrainingPopup.types";
-import { PlayerInsightsCard } from "../PlayerInsightsCard/playerInsightsCard";
 
 export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopupProps, ref: React.ForwardedRef<any>): JSX.Element => {
     const trainingTypeKeys: string[] = Object.keys(TrainingType).filter((key: string): boolean => isNaN(Number(key)));
@@ -172,6 +171,7 @@ export const SendToTrainingPopup = React.forwardRef((props: ISendToTrainingPopup
                                 </Label>
                                 <TimePicker
                                     id="trainingTime"
+                                    placeholder="Select start time..."
                                     selectedTime={selectedTrainingTime}
                                     startHour={5}
                                     endHour={18}

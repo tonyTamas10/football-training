@@ -2,7 +2,6 @@ import { createTableColumn, TableCellLayout, TableColumnDefinition, Tooltip } fr
 import { tooltipContainerClassName, tooltipContentClassName } from "../classNameConstants";
 import { TOOLTIP_POSITIONING, TOOLTIP_RELATIONSHIP, USER_ROLE_ADMINISTRATOR, USER_ROLE_COACH, USER_ROLE_STAFF_MEMBER } from "../constants";
 import { ColumnType } from "../Enums/ColumnType";
-import { ProjectStatus } from "../Enums/ProjectStatus";
 import { Role } from "../Enums/Role";
 import { ColumnValue, IColumnData, ItemModel } from "../types";
 import { onFormatDate } from "./dateUtils";

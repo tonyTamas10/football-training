@@ -1,6 +1,6 @@
 import { UseMutationOptions, UseQueryOptions } from "@tanstack/react-query";
 import { AxiosError } from "axios";
-import { IEditPlayerData } from "../Models/IEditProjectData";
+import { IEditPlayerData } from "../Models/IEditPlayerData";
 import { IPlayer } from "../Models/IPlayer";
 import { BaseService } from "./baseService";
 
