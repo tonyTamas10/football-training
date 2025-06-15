@@ -71,6 +71,7 @@ export const TRAININGS_BUTTON_NAVBAR: string = 'Trainings';
 export const USERS_BUTTON_NAVBAR: string = 'Users';
 export const CHARTS_BUTTON_NAVBAR: string = 'Charts';
 export const SCHEDULE_BUTTON_NAVBAR: string = 'Schedule';
+export const CLUSTER_CHART_BUTTON_NAVBAR: string = 'Cluster Chart';
 //#endregion Navbar Buttons Label
 
 //#region Others
@@ -114,6 +115,7 @@ export const TRAININGS_BUTTON_VALUE: string = '2';
 export const USERS_BUTTON_VALUE: string = '3';
 export const CHARTS_BUTTON_VALUE: string = '4';
 export const SCHEDULE_BUTTON_VALUE: string = '5';
+export const CLUSTER_CHART_BUTTON_VALUE: string = '6';
 export const BAR_WIDTH_VALUE: number = 30;
 export const X_AXIS_INNER_PADDING_VALUE: number = 10;
 export const X_AXIS_OUTER_PADDING_VALUE: number = 20;
@@ -244,6 +246,7 @@ export const TRAININGS_NAVIGATION_PATH: string = "/trainings";
 export const USERS_NAVIGATION_PATH: string = "/users";
 export const SCHEDULE_NAVIGATION_PATH: string = "/schedule";
 export const CHARTS_NAVIGATION_PATH: string = "/charts";
+export const CLUSTER_CHART_NAVIGATION_PATH: string = "/cluster-chart";
 export const ACCESS_DENIED_NAVIGATION_PATH: string = "/access-denied";
 //#endregion NavBar Routing Paths
 

@@ -62,22 +62,21 @@ namespace Flows.API.Controllers
             }
         }
 
-        [HttpGet("TrajectoryCluster/{playerUid}")]
+        [HttpGet("MetricClusters/{metricKey}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public async Task<IActionResult> GetTrajectoryCluster([FromRoute] Guid playerUid)
+        public async Task<IActionResult> GetMetricClusters(string metricKey)
         {
             try
             {
-                var result = await _blContext.PlayerTrainingResultsBL.GetTrajectoryClusterAsync(playerUid);
-
-                return Ok(result);
+                var list = await _blContext.PlayerTrainingResultsBL.GetMetricClustersAsync(metricKey);
+                return Ok(list);
             }
             catch (Exception ex)
             {
                 return BadRequest(ex.Message);
             }
         }
+
     }
 }

@@ -99,86 +99,86 @@ namespace Flows.BLL
         //    }
         //}
 
-        public async Task<TrajectoryClusterResultDTO> GetTrajectoryClusterAsync(Guid playerUid)
-        {
-            try
-            {
-                // 1. Fetch the last 30 days for this player (DAL call)
-                var sessions = _bLContext.DALContext.PlayerTrainingResultsDAL
-                    .FetchLast30DaysSessionsByPlayerUid(playerUid);
+        //public async Task<TrajectoryClusterResultDTO> GetTrajectoryClusterAsync(Guid playerUid)
+        //{
+        //    try
+        //    {
+        //        // 1. Fetch the last 30 days for this player (DAL call)
+        //        var sessions = _bLContext.DALContext.PlayerTrainingResultsDAL
+        //            .FetchLast30DaysSessionsByPlayerUid(playerUid);
 
-                if (sessions == null || sessions.Count < 2)
-                    return null; // or throw a specific NotEnoughData exception
+        //        if (sessions == null || sessions.Count < 2)
+        //            return null; // or throw a specific NotEnoughData exception
 
-                // 2. Build arrays for slope computation
-                int n = sessions.Count;
-                double[] xs = Enumerable.Range(0, n).Select(i => (double)i).ToArray();
-                double[] ysTD = sessions.Select(r => r.TotalDistance).ToArray();
-                double[] ysMS = sessions.Select(r => r.MaxSpeed).ToArray();
-                double[] ysVO = sessions.Select(r => r.Vo2Max).ToArray();
+        //        // 2. Build arrays for slope computation
+        //        int n = sessions.Count;
+        //        double[] xs = Enumerable.Range(0, n).Select(i => (double)i).ToArray();
+        //        double[] ysTD = sessions.Select(r => r.TotalDistance).ToArray();
+        //        double[] ysMS = sessions.Select(r => r.MaxSpeed).ToArray();
+        //        double[] ysVO = sessions.Select(r => r.Vo2Max).ToArray();
 
-                double slopeTD = ComputeSlope(xs, ysTD);
-                double slopeMS = ComputeSlope(xs, ysMS);
-                double slopeVO = ComputeSlope(xs, ysVO);
+        //        double slopeTD = ComputeSlope(xs, ysTD);
+        //        double slopeMS = ComputeSlope(xs, ysMS);
+        //        double slopeVO = ComputeSlope(xs, ysVO);
 
-                // 3. Call the Python service via HttpClient
-                //    Assume you have "PythonService:BaseUrl" in appsettings.json
-                using var http = new HttpClient();
-                http.BaseAddress = new Uri(_bLContext.Configuration["PythonService:BaseUrl"]);
+        //        // 3. Call the Python service via HttpClient
+        //        //    Assume you have "PythonService:BaseUrl" in appsettings.json
+        //        using var http = new HttpClient();
+        //        http.BaseAddress = new Uri(_bLContext.Configuration["PythonService:BaseUrl"]);
 
-                var payload = new
-                {
-                    SlopeTotalDistance = (float)slopeTD,
-                    SlopeMaxSpeed = (float)slopeMS,
-                    SlopeVo2Max = (float)slopeVO
-                };
+        //        var payload = new
+        //        {
+        //            SlopeTotalDistance = (float)slopeTD,
+        //            SlopeMaxSpeed = (float)slopeMS,
+        //            SlopeVo2Max = (float)slopeVO
+        //        };
 
-                var response = await http.PostAsJsonAsync(
-                    "/predict-trajectory-cluster", payload);
+        //        var response = await http.PostAsJsonAsync(
+        //            "/predict-trajectory-cluster", payload);
 
-                response.EnsureSuccessStatusCode();
-                var clusterResponse = await response.Content
-                    .ReadFromJsonAsync<ClusterResponse>();
+        //        response.EnsureSuccessStatusCode();
+        //        var clusterResponse = await response.Content
+        //            .ReadFromJsonAsync<ClusterResponse>();
 
-                int clusterId = clusterResponse.ClusterId;
-                string clusterName = MapClusterToName(clusterId);
+        //        int clusterId = clusterResponse.ClusterId;
+        //        string clusterName = MapClusterToName(clusterId);
 
-                return new TrajectoryClusterResultDTO
-                {
-                    ClusterId = clusterId,
-                    ClusterName = clusterName
-                };
-            }
-            catch (Exception ex)
-            {
-                LogAndThrowError(ex, $"Error computing trajectory cluster for player {playerUid}");
-                return null;
-            }
-        }
+        //        return new MetricClusterPointDTO
+        //        {
+        //            ClusterId = clusterId,
+        //            ClusterName = clusterName
+        //        };
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LogAndThrowError(ex, $"Error computing trajectory cluster for player {playerUid}");
+        //        return null;
+        //    }
+        //}
 
-        private static double ComputeSlope(double[] x, double[] y)
-        {
-            int m = x.Length;
-            double sumX = x.Sum();
-            double sumY = y.Sum();
-            double sumXY = x.Zip(y, (xi, yi) => xi * yi).Sum();
-            double sumXX = x.Select(xi => xi * xi).Sum();
+        //private static double ComputeSlope(double[] x, double[] y)
+        //{
+        //    int m = x.Length;
+        //    double sumX = x.Sum();
+        //    double sumY = y.Sum();
+        //    double sumXY = x.Zip(y, (xi, yi) => xi * yi).Sum();
+        //    double sumXX = x.Select(xi => xi * xi).Sum();
 
-            double num = (m * sumXY) - (sumX * sumY);
-            double den = (m * sumXX) - (sumX * sumX);
-            return Math.Abs(den) < 1e-6 ? 0 : num / den;
-        }
+        //    double num = (m * sumXY) - (sumX * sumY);
+        //    double den = (m * sumXX) - (sumX * sumX);
+        //    return Math.Abs(den) < 1e-6 ? 0 : num / den;
+        //}
 
-        private static string MapClusterToName(int id)
-        {
-            return id switch
-            {
-                0 => "Rapid Improver",
-                1 => "Flat Performer",
-                2 => "Regressing",
-                _ => "Unknown"
-            };
-        }
+        //private static string MapClusterToName(int id)
+        //{
+        //    return id switch
+        //    {
+        //        0 => "Rapid Improver",
+        //        1 => "Flat Performer",
+        //        2 => "Regressing",
+        //        _ => "Unknown"
+        //    };
+        //}
 
         // Reuse or add this small private class for deserializing the Python response
         private class ClusterResponse
@@ -193,6 +193,67 @@ namespace Flows.BLL
                 cfg.AddProfile<PlayerTrainingResultsMapperProfile>();
             });
             _mapper = config.CreateMapper();
+        }
+
+        public async Task<List<MetricClusterPointDTO>> GetMetricClustersAsync(string metricKey, int nClusters = 3)
+        {
+            // 1) get all players & latest session
+            var players = _bLContext.DALContext.PlayersDAL.GetAll();
+            var sessions = _bLContext.DALContext.PlayerTrainingResultsDAL.FetchLatestTrainingResultsForAllPlayers();
+            var sessionByPlayer = sessions.ToDictionary(r => r.PlayerGUID);
+
+            // 2) build payload list + metadata
+            var values = new List<float>();
+            var metadata = new List<(Guid uid, string name)>();
+            foreach (var p in players)
+            {
+                if (!sessionByPlayer.TryGetValue(p.PlayerGUID, out var s))
+                    continue;
+                double raw = metricKey switch
+                {
+                    nameof(s.MaxSpeed) => s.MaxSpeed,
+                    nameof(s.MaxHeartRate) => s.MaxHeartRate,
+                    nameof(s.TotalDistance) => s.TotalDistance,
+                    nameof(s.AverageSpeed) => s.AverageSpeed,
+                    nameof(s.AverageHeartRate) => s.AverageHeartRate,
+                    nameof(s.CaloriesBurned) => s.CaloriesBurned,
+                    nameof(s.Vo2Max) => s.Vo2Max,
+                    nameof(s.BodyTemperature) => s.BodyTemperature,
+                    _ => throw new ArgumentException($"Unknown metric: {metricKey}")
+                };
+                values.Add((float)raw);
+                metadata.Add((p.PlayerGUID, p.Name));
+            }
+
+            // 3) call Python
+            var pythonUrl = _bLContext.Configuration["PythonService:BaseUrl"];
+            using var http = new HttpClient { BaseAddress = new Uri(pythonUrl) };
+            var req = new { Values = values.ToArray(), NClusters = nClusters };
+            var resp = await http.PostAsJsonAsync("/predict-metric-cluster", req);
+            resp.EnsureSuccessStatusCode();
+            var body = await resp.Content.ReadFromJsonAsync<MetricClusterResponse>();
+
+            // 4) assemble DTOs
+            var outList = new List<MetricClusterPointDTO>();
+            for (int i = 0; i < body.Labels.Length; i++)
+            {
+                outList.Add(new MetricClusterPointDTO
+                {
+                    PlayerUid = metadata[i].uid,
+                    PlayerName = metadata[i].name,
+                    Value = values[i],
+                    ClusterId = body.Labels[i],
+                    Centroid = body.Centroids[body.Labels[i]]
+                });
+            }
+            return outList;
+        }
+
+        // helper types
+        private class MetricClusterResponse
+        {
+            public int[] Labels { get; set; }
+            public float[] Centroids { get; set; }
         }
     }
 }

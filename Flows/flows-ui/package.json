@@ -6,7 +6,7 @@
     "@csstools/normalize.css": "^12.1.1",
     "@fluentui/merge-styles": "^8.6.12",
     "@fluentui/react": "^8.119.2",
-    "@fluentui/react-charting": "^5.22.0",
+    "@fluentui/react-charting": "^5.24.4",
     "@fluentui/react-components": "^9.54.5",
     "@fluentui/react-datepicker-compat": "^0.4.46",
     "@fluentui/react-icons": "^2.0.249",
