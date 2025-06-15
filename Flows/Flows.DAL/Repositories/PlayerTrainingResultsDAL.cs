@@ -15,6 +15,16 @@ namespace Flows.DAL.Repositories
             DatabaseContext.SaveChanges();
         }
 
+        public List<PlayerTrainingResults> FetchLast30DaysSessionsForAllPlayers()
+        {
+            DateTime cutoff = DateTime.UtcNow.Date.AddDays(-30);
+            return DatabaseContext.TrainingResults
+                .Where(r => r.StartTime >= cutoff)
+                .OrderBy(r => r.PlayerGUID)
+                .ThenBy(r => r.StartTime)
+                .ToList();
+        }
+
         public List<PlayerTrainingResults> FetchLast30DaysSessionsByPlayerUid(Guid playerUid)
         {
             DateTime cutoff = DateTime.UtcNow.Date.AddDays(-30);
@@ -123,9 +133,6 @@ namespace Flows.DAL.Repositories
             DatabaseContext.SaveChanges();
         }
 
-        /// <summary>
-        /// Returns a random double between min (inclusive) and max (inclusive)
-        /// </summary>
         private static double RandomDouble(Random rng, double min, double max)
         {
             return min + rng.NextDouble() * (max - min);

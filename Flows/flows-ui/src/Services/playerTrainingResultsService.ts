@@ -21,7 +21,7 @@ export class PlayerTrainingResultsService extends BaseService {
         return this.CreateGetQuery<ITrainingResults[], AxiosError<string, any>>(`GetByPlayerUid/${playerUid}`);
     }
 
-    public GetMetricCluster = (metricKey: string): UseQueryOptions<IMetricClusterPoint[], AxiosError<string, any>> => {
-        return this.CreateGetQuery<IMetricClusterPoint[], AxiosError<string, any>>(`MetricClusters/${metricKey}`);
+    public GetMetricCluster = (metricKey: string): UseQueryOptions<IMetricClusterPoint, AxiosError<string, any>> => {
+        return this.CreateGetQuery<IMetricClusterPoint, AxiosError<string, any>>(`MetricClusters/${metricKey}`);
     }
 }

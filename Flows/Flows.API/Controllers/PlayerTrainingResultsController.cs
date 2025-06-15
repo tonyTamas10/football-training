@@ -69,7 +69,7 @@ namespace Flows.API.Controllers
         {
             try
             {
-                var list = await _blContext.PlayerTrainingResultsBL.GetMetricClustersAsync(metricKey);
+                var list = await _blContext.PlayerTrainingResultsBL.GetTrajectoryClustersAsync(metricKey);
                 return Ok(list);
             }
             catch (Exception ex)

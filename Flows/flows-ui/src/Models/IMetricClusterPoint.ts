@@ -1,7 +1,12 @@
 export interface IMetricClusterPoint {
+	Centroids: Map<number, Array<number>>;
+	PlayerPoints: IPlayerPoints[];
+}
+
+export interface IPlayerPoints {
 	PlayerUid: string;
 	PlayerName: string;
-	Value: number;
 	ClusterId: number;
-	Centroid: number;
+	X_Component: number;
+	Y_Component: number;
 }

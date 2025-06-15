@@ -6,11 +6,11 @@ import { ERROR_TITLE, TOAST_POSITION, TOAST_TIMEOUT_VALUE } from "../../Library/
 import { ToastIntentValues } from "../../Library/Enums/ToastIntentValues";
 import { CHART_HEIGHT, CHART_WIDTH, lineChartRootStyle } from "../../Library/styleConstants";
 import { notifyMessage } from "../../Library/Utils/toastMessageUtils";
-import { IMetricClusterPoint } from "../../Models/IMetricClusterPoint";
 import { useFetchQuery } from "../../Services/Hooks/hooks";
 import { useServicesContext } from "../../Services/ServicesContext/servicesContext";
 import { LoadingSpinner } from "../LoadingSpinner/loadingSpinner";
 import { IClusterChartProps } from "./clusterChart.types";
+import { IMetricClusterPoint, IPlayerPoints } from "../../Models/IMetricClusterPoint";
 
 const CHARTS_PAGE_TOASTER_ID = "ClusterChart_Toaster";
 const CLUSTER_COLORS = ["#0078D4", "#107C10", "#D83B01", "#FF8C00", "#5C2D91"];
@@ -20,7 +20,7 @@ export const ClusterChart = ({ metricKey, metricLabel }: IClusterChartProps): JS
     const { dispatchToast } = useToastController(toasterId);
     const services = useServicesContext();
 
-    const { data: points, isLoading, error } = useFetchQuery<IMetricClusterPoint[]>(services.playerTrainingResultsService.GetMetricCluster(metricKey));
+    const { data: points, isLoading, error } = useFetchQuery<IMetricClusterPoint>(services.playerTrainingResultsService.GetMetricCluster(metricKey));
 
     useEffect(() => {
         if (!error)
@@ -35,12 +35,12 @@ export const ClusterChart = ({ metricKey, metricLabel }: IClusterChartProps): JS
     }, [error]);
 
     const getChartProps = (): IChartProps => {
-        if (!points || points.length === 0) {
+        if (!points || points.PlayerPoints.length === 0) {
             return { scatterChartData: [] };
         }
 
-        const groups = new Map<number, IMetricClusterPoint[]>();
-        points!.forEach(pt => {
+        const groups = new Map<number, IPlayerPoints[]>();
+        points.PlayerPoints.forEach(pt => {
             const cid = pt.ClusterId;
             if (!groups.has(cid)) {
                 groups.set(cid, []);
@@ -52,11 +52,10 @@ export const ClusterChart = ({ metricKey, metricLabel }: IClusterChartProps): JS
             ([clusterId, pts]) => {
                 const color = CLUSTER_COLORS[clusterId % CLUSTER_COLORS.length];
                 const data: IScatterChartDataPoint[] = pts.map(pt => ({
-                    x: pt.Value!,
-                    y: pt.Value!,
+                    x: pt.X_Component!,
+                    y: pt.Y_Component!,
                     xAxisCalloutData: pt.PlayerName,
-                    yAxisCalloutData: `${metricLabel}: ${pt.Value!.toFixed(2)}`,
-                    markerSize: 50
+                    markerSize: 10
                 }));
                 return {
                     legend: `Cluster ${clusterId}`,
@@ -67,14 +66,13 @@ export const ClusterChart = ({ metricKey, metricLabel }: IClusterChartProps): JS
         );
         const centroidSeries: IScatterChartPoints = {
             legend: "Centroid",
-            data: Array.from(groups.entries()).map(([clusterId, pts]) => {
-                const centroid = pts[0].Centroid!;
+            data: Array.from(points.Centroids.entries()).map(([clusterId, pts]) => {
+                const centroid = pts;
                 return {
-                    x: centroid,
-                    y: centroid,
+                    x: centroid[0],
+                    y: centroid[1],
                     xAxisCalloutData: `Centroid ${clusterId}`,
-                    yAxisCalloutData: `${metricLabel} centroid: ${centroid.toFixed(2)}`,
-                    markerSize: 70
+                    markerSize: 30
                 };
             }),
             color: "#4f52b2"
@@ -98,6 +96,7 @@ export const ClusterChart = ({ metricKey, metricLabel }: IClusterChartProps): JS
                 width={CHART_WIDTH}
                 height={CHART_HEIGHT}
                 styles={lineChartRootStyle}
+                yMinValue={-10}
             />
         </Fragment>
     );
